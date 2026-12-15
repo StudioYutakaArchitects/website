@@ -27,3 +27,19 @@
 | faith-1〜5.jpg | RIGHT / APART（メインパース・内部透け・フィルター内部・円段差・ベッドルーム） | 個人\Faith Design Competition 2026\パース |
 
 ※ 図面（断面図・平面比較図など）は `_dg` を付けて後半に追加予定。
+
+## 図面（2026-12 追加）— 写真の後ろに表示、キャプションは index.html の CAPS で管理
+| ファイル | 種類 | 出典 |
+|---|---|---|
+| tsw-7〜9_dg | 平面図・北立面図・断面図 | IDD\TSW\04_Submission\Thimphu\Drawings\Stockpile_Architectural Drawing.pdf（p5・p8・p11） |
+| tsw-10_dg | 断面図（計画初期） | IDD\TSW\01_Schematic\Seet Items\Aplan |
+| tsw-11_dg | 構造ダイアグラム | IDD\TSW\Structure Diagram\構造ダイアグラム完成形.png |
+| omsaal-8〜11_dg | 平面図・南立面図・A-A'／B-B'断面図 | 実務ポートフォリオPDF p1 から切り出し |
+| psh-6_dg | 平面構成図 | IDD\PSH\01_Basic\Paro Student Hostel for deaf.pdf（p32） |
+| pss-5〜7_dg | 平面図・立面図・断面図 | IDD\PSS\01_Concept\261204ConceptPlan\ConceptPlan_PSS.pdf |
+| syc-3_dg / syc-4_dg | 配置・平面図／着彩平面図 | IDD\SYC\SYC_SchematicPlan_yutaka.pdf／presen\in IDD\plan_painting\plan_drawn.jpg |
+| faith-6_dg / faith-7_dg | 断面図／比較図 | 個人\Faith Design Competition 2026\図面着色・説明図 |
+| pil-6_dg | 配置検討スケッチ | Desktop\PIL スライド素材\配置検討.jpeg |
+| kyc-3_dg | 配置図・平面図 | IDD\RCSC活動報告\Kabesa Youth Centre_yutaka-Layout1.pdf |
+| idmt-4_dg / idmt-5_dg | 計画シート／平面パース | IDD\IDMT\Layout\ |
+| toype_dg / shelf_dg | プロダクト図面（ホバーで表示） | 個人\TOYpe Stand\図面／IDD\TSW\10_Shelf |
