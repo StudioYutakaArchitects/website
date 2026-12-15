@@ -70,6 +70,7 @@ body,.side,.fig,.modal-box{transition:background-color .6s ease,color .6s ease;}
 
 /* mobile header */
 .mhead{display:none;}
+.m-jp{display:none;}
 
 /* ════════════════════════════════
    MAIN
@@ -249,6 +250,7 @@ footer .sns a:hover{color:var(--ink);}
   .side .logo{display:none;}
   .mhead{display:flex;position:fixed;inset:0 0 auto 0;height:60px;align-items:center;justify-content:space-between;padding:0 20px;z-index:120;background:var(--bg);}
   .mhead .logo span{display:inline;font-size:15px;}
+  .mhead .m-jp{display:block;font-family:var(--jp);font-size:9px;color:var(--gray);letter-spacing:.1em;line-height:1.4;}
   .burger{width:30px;height:18px;position:relative;background:none;border:none;cursor:pointer;}
   .burger i{position:absolute;left:0;right:0;height:1px;background:var(--accent);transition:transform .3s,top .3s;}
   .burger i:nth-child(1){top:4px;}.burger i:nth-child(2){top:13px;}
@@ -283,7 +285,7 @@ footer .sns a:hover{color:var(--ink);}
 
 <!-- ══════ MOBILE HEADER ══════ -->
 <header class="mhead">
-  <a href="#top" class="logo"><span class="l-studio">STUDIO</span> <span class="l-yutaka">YUTAKA</span> <span class="l-arch">ARCHITECTS</span></a>
+  <a href="#top" class="logo"><span class="l-studio">STUDIO</span> <span class="l-yutaka">YUTAKA</span> <span class="l-arch">ARCHITECTS</span><small class="m-jp">スタジオ ユタカ アーキテクツ</small></a>
   <button class="burger" aria-label="メニュー" onclick="document.body.classList.toggle('menu-open')"><i></i><i></i></button>
 </header>
 
@@ -295,7 +297,7 @@ footer .sns a:hover{color:var(--ink);}
       <span class="l-yutaka">YUTAKA</span>
       <span class="l-arch">ARCHITECTS</span>
     </a>
-    <p class="logo-sub">齋藤裕建築設計<span class="bp-toggle" id="bp" title="Blueprint mode"></span></p>
+    <p class="logo-sub">スタジオ ユタカ アーキテクツ<span class="bp-toggle" id="bp" title="Blueprint mode"></span></p>
     <ul class="menu" id="menu">
       <li><a href="#works">WORKS<small>作品</small></a></li>
       <li><a href="#thought">THOUGHT<small>思考</small></a></li>
@@ -386,7 +388,7 @@ footer .sns a:hover{color:var(--ink);}
     <div class="about">
       <div class="rv">
         <!-- ↓ 顔写真： images/portrait.jpg を置くと自動で表示されます -->
-        <div class="portrait fig" data-img="images/portrait.jpg" data-dg="portrait"></div>
+        <div class="portrait fig" data-img="" data-dg="portrait"></div>
       </div>
       <div class="rv">
         <div class="name-jp">齋藤 裕</div>
@@ -449,7 +451,7 @@ footer .sns a:hover{color:var(--ink);}
   </section>
 
   <footer>
-    <span>© 2024–2027 Studio Yutaka Architects</span>
+    <span>© 2024–2027 Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
     <span class="sns">
       <a href="#" target="_blank" rel="noopener">Instagram</a>
       <a href="#" target="_blank" rel="noopener">note</a>
@@ -497,7 +499,7 @@ const PROJECTS = [
     descEn:'With neither site nor inventory fixed, the project started as a template that can absorb “minor adjustments” once a site is chosen. A symmetrical plan that can be mirrored, a floor raised 1.5 m above recent flood levels and adjustable by the number of steps, and a double brick skin protecting supplies from temperature, humidity, rockfall and pests. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
     thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
-    images:['images/tsw-1.jpg','images/tsw-2.jpg','images/tsw-3.jpg']
+    images:['images/tsw-1.jpg','images/tsw-2_dg.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5.jpg','images/tsw-6_dg.jpg']
   },
   {
     id:'psh', cat:'design', hero:true, dg:'psh',
@@ -508,7 +510,7 @@ const PROJECTS = [
     descEn:'A hostel for around 68 students with hearing impairments. Colour-coded “tubes” rotated by 30° reduce blind corners and keep sightlines open; a triangular void through three floors brings in light and lets students communicate visually across levels. Interaction fades gradually from the central void to quiet rooms at the edges.',
     thought:'ろうは障がいであると同時に「視覚優位」とも言える。目と手が主役になる空間を、DeafSpace の知見とブータンの景観規制（外はアースカラー、内はRGBの色彩）のあいだで探っている。',
     data:[['Client','MoESD（教育・技能開発省）'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC造（一部S造）／地上3階'],['Building area','約 671.9 ㎡'],['Total floor','約 2,015.7 ㎡'],['Status','基本設計（2026年2月〜）']],
-    images:['images/psh-1.jpg','images/psh-2.jpg','images/psh-3.jpg']
+    images:['images/psh-1.jpg','images/psh-2_dg.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-5_dg.jpg']
   },
   {
     id:'pss', cat:'design', hero:true, dg:'pss',
@@ -519,7 +521,7 @@ const PROJECTS = [
     descEn:'A single-storey emergency shelter and humanitarian logistics hub, larger than the Thimphu warehouse. Started without a confirmed site; a hybrid of timber and steel frames with insulated panels and translucent roof sections, dressed with Bhutanese window and column elements.',
     thought:'冷蔵倉庫は必要か、フォークリフトは入るか、何人が避難し何人分を備蓄するのか。決まっていないことを問いとして並べ、決まった順にルールを書き換えていく設計。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC基礎／木造＋S造（H-300×150）'],['Roof','PUFサンドイッチパネル／一部透明パネル'],['Status','コンセプト設計（2026年8月〜）']],
-    images:['images/pss-1.jpg','images/pss-2.jpg']
+    images:['images/pss-1.jpg','images/pss-2.jpg','images/pss-3.jpg','images/pss-4.jpg']
   },
   {
     id:'syc', cat:'proposal', hero:true, dg:'syc',
@@ -530,7 +532,7 @@ const PROJECTS = [
     descEn:'A “third place” for young people in southern Bhutan. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them — a figure–ground arrangement that invites chance encounters.',
     thought:'1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長を促すと考えた。',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
-    images:['images/syc-1.jpg','images/syc-2.jpg','images/syc-3.jpg']
+    images:['images/syc-1.jpg','images/syc-2_dg.jpg']
   },
   {
     id:'pil', cat:'design', dg:'pil',
@@ -541,7 +543,7 @@ const PROJECTS = [
     descEn:'A new science building for Drukgyel School, designed through trend analysis (OECD, UNESCO), field measurement of existing schools and questionnaires with teachers. An architecture workshop with students and teachers is planned to feed back into the design.',
     thought:'トレンド分析 → 実測調査 → アンケート → 設計 → ワークショップ。使う人と一緒に問いを立てるプロセスそのものを設計している。',
     data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','調査・設計中（2026年9月〜）']],
-    images:['images/pil-1.jpg','images/pil-2.jpg']
+    images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
   },
   {
     id:'moca', cat:'research', dg:'moca',
@@ -552,7 +554,7 @@ const PROJECTS = [
     descEn:'A self-initiated proposal for a contemporary art museum in Thimphu, aligned with Bhutan’s “High Value, Low Volume” tourism policy. The museum shop acts as an outpost connecting visitors to craft institutions across the city; siting and plan draw on the author’s research into Dzong configuration.',
     thought:'ゾンは「設計図を描かず、宗教的指導者の指示や聖地性によって建てられた」。その平面構成と立地の関係を読み解き、現代の公共建築へと翻訳する試み。',
     data:[['Type','自主提案（構想）'],['Site','RBG Cricket Ground, Dechencholing'],['Program','常設・企画展示室／ショップ／カフェ／屋外シアター'],['Status','構想中']],
-    images:['images/moca-1.jpg']
+    images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
   },
   {
     id:'kyc', cat:'proposal', dg:'kyc',
@@ -563,7 +565,7 @@ const PROJECTS = [
     descEn:'A proposal that uses the mountainous, sloping site so that the spatial experience itself — independent of any program — becomes a reason to visit.',
     thought:'プログラムより先に、斜面を歩くこと自体を設計する。',
     data:[['Client','MoESD'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,721.58 ㎡'],['Status','提案（2025年）']],
-    images:['images/kyc-1.jpg']
+    images:['images/kyc-1.jpg','images/kyc-2.jpg']
   },
   {
     id:'idmt', cat:'built', dg:'idmt',
@@ -574,7 +576,7 @@ const PROJECTS = [
     descEn:'Part of a renovation for important government guests: a modern interior that keeps the existing fabric while improving cleaning, fixtures and windows.',
     thought:'小さな改修ほど、毎日使う人の振舞いを丁寧に観察する。',
     data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
-    images:['images/idmt-1.jpg']
+    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3.jpg']
   },
   {
     id:'liminal', cat:'research', dg:'liminal',
@@ -585,15 +587,15 @@ const PROJECTS = [
     descEn:'Fieldwork along Norzin Lam, Thimphu’s main street, shows how colonnades mandated by strict façade regulations are tactically occupied by citizens and turned into everyday living space — regulation not as a fixative of culture but as a condition for producing it.',
     thought:'スウェット姿で歩く人のそばで、伝統衣装の人々がドマを嗜みながら腰掛けて談笑する。規制の産物でも文化の刷り込みでもない、両者の恒常的な調整の場。',
     data:[['Type','論考'],['Field','Norzin Lam, Thimphu（59棟を調査）'],['Keywords','コロネード／リミナリティ／公私境界']],
-    images:['images/liminal-1.jpg']
+    images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
   }
 ];
 
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
-  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'images/toype.jpg',
+  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'',
    desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。'},
-  {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', img:'images/lamp.jpg',
+  {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', img:'',
    desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ない。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
   {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', img:'images/shelf.jpg',
    desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'}
@@ -668,7 +670,8 @@ function fillFig(el, src, dg){
   el.innerHTML = dgSVG(dg);
   if(!src) return;
   const img = new Image();
-  img.alt=''; img.loading='lazy';
+  img.alt=''; img.decoding='async';
+  if(/_dg\./.test(src)){ img.style.objectFit='contain'; img.style.background='#fff'; img.style.padding='4%'; }
   img.onload = ()=>{ el.innerHTML=''; el.appendChild(img); };
   img.src = src;
 }
