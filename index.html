@@ -167,7 +167,7 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 
 /* ════ ABOUT ════ */
 .about{display:grid;grid-template-columns:260px 1fr;gap:64px;}
-.portrait{aspect-ratio:3/4;}
+.portrait{aspect-ratio:505/465;height:auto;align-self:start;}
 .name-jp{font-family:var(--round);font-size:clamp(26px,3vw,40px);font-weight:300;letter-spacing:.1em;}
 .name-en{font-family:var(--round);font-size:13px;color:var(--gray);letter-spacing:.12em;margin-bottom:24px;}
 .bio{font-size:13px;color:var(--mid);line-height:2.2;max-width:680px;}
@@ -230,6 +230,8 @@ footer .sns a:hover{color:var(--ink);}
 .m-desc{font-size:13px;line-height:2.1;color:var(--mid);margin-top:20px;}
 .m-desc-en{font-family:var(--round);font-size:12px;line-height:1.9;color:var(--gray);margin-top:10px;}
 .m-thought{margin-top:24px;padding:16px 18px;background:var(--paper);border-left:2px solid var(--warm);font-size:12px;line-height:2;color:var(--mid);}
+.m-idea{display:block;font-size:14px;color:var(--ink);font-weight:500;margin-bottom:6px;line-height:1.8;}
+.work-idea{grid-column:2;display:block;margin-top:6px;font-size:11.5px;line-height:1.8;color:var(--ink);border-left:2px solid var(--accent);padding-left:8px;}
 .m-thought b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--warm);font-weight:400;margin-bottom:4px;}
 .m-data{margin-top:24px;display:grid;grid-template-columns:110px 1fr;font-size:12px;border-top:1px solid var(--line);}
 .m-data dt,.m-data dd{padding:7px 0;border-bottom:1px solid var(--line);}
@@ -388,7 +390,7 @@ footer .sns a:hover{color:var(--ink);}
     <div class="about">
       <div class="rv">
         <!-- ↓ 顔写真： images/portrait.jpg を置くと自動で表示されます -->
-        <div class="portrait fig" data-img="" data-dg="portrait"></div>
+        <div class="portrait fig" data-img="images/portrait.jpg" data-dg="portrait"></div>
       </div>
       <div class="rv">
         <div class="name-jp">齋藤 裕</div>
@@ -491,7 +493,7 @@ footer .sns a:hover{color:var(--ink);}
    ═══════════════════════════════════════════════════════════════ */
 const PROJECTS = [
   {
-    id:'tsw', cat:'built', hero:true, dg:'tsw',
+    id:'tsw', cat:'built', hero:true, dg:'tsw', idea:'決まっていないことを前提に、変更できる「型」を設計する。',
     type:'WAREHOUSE / 備蓄倉庫', year:'2025–2026', place:'Babesa, Thimphu / Tsirang, Bhutan',
     title:'ブータンの備蓄倉庫（バベサ・チラン）',
     en:'Template plan for Stockpile Warehouse (TSW)',
@@ -499,10 +501,21 @@ const PROJECTS = [
     descEn:'With neither site nor inventory fixed, the project started as a template that can absorb “minor adjustments” once a site is chosen. A symmetrical plan that can be mirrored, a floor raised 1.5 m above recent flood levels and adjustable by the number of steps, and a double brick skin protecting supplies from temperature, humidity, rockfall and pests. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
     thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
-    images:['images/tsw-1.jpg','images/tsw-2_dg.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5.jpg','images/tsw-6_dg.jpg']
+    images:['images/tsw-1.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5.jpg','images/tsw-2_dg.jpg','images/tsw-6_dg.jpg']
   },
   {
-    id:'psh', cat:'design', hero:true, dg:'psh',
+    id:'omsaal', cat:'built', dg:'omsaal', idea:'街の潜在的な要素を、人工地盤と小屋で都市に結び直す。',
+    type:'HOUSE + MUSIC HALL / 音楽練習室兼用住宅', year:'2021–2024', place:'Inagi, Tokyo, Japan',
+    title:'OM Saal // 人工地盤 // 小屋',
+    en:'OM Saal // Artificial Ground // Hut (MTM Project)',
+    desc:'駅に近い工場跡地・駐車場だった角地に、五角形平面をもつピアノホール付住宅と、さまざまな用途に対応する張弦梁の小屋、それらを結ぶ人工地盤を計画した。人工地盤と小屋の下は駐車場と車の転回スペースとなり、地上を街に開いたまま、上空に新しい地面をつくる。ピアノホールは厚さ270mmのRC壁によるボックス・イン・ボックスとし、平行な面をもたない五角形平面で音の定在波を抑えた。300mmの紙管型枠で打設したハーフボイドスラブ、1〜12段をRC・それより上を鉄骨とし、EPS型枠で三次元曲面の段裏を打ち出した螺旋階段など、素材ごとの施工方法から形を決めている。小屋は静岡県産材の木造張弦梁屋根による約60㎡の無柱空間で、南面の大きなシャッターを開けると3つの建物がひとつにつながる。',
+    descEn:'A house with a pentagonal piano hall, a timber string-beam hut and the artificial ground that links them, on a former factory lot near a station. Parking runs beneath the new ground; the piano hall is an RC box-in-box with no parallel walls; a spiral stair shifts from concrete to steel; and a large south shutter opens the column-free hut to join all three buildings. Published in Shinkenchiku, July 2024 (worked on at a Tokyo atelier).',
+    thought:'建築を完成形として閉じるのではなく、街との関係を育みながら、街の発展と共に伴走していく器としてつくること。工場跡地という土地の記憶と、駅前の人の流れ、施主の音楽を、人工地盤という「新しい地面」で結び直した。',
+    data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて担当'],['Photo','実務ポートフォリオより']],
+    images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg','images/omsaal-5.jpg','images/omsaal-6.jpg','images/omsaal-7.jpg']
+  },
+  {
+    id:'psh', cat:'design', hero:true, dg:'psh', idea:'「角」をなくし、目と手で通じ合える見通しをつくる。',
     type:'DORMITORY / 学生寮', year:'2026–', place:'Drugyel, Paro, Bhutan',
     title:'パロ ろう学生のための寄宿舎',
     en:'Paro Student Hostel for deaf students (PSH)',
@@ -510,10 +523,10 @@ const PROJECTS = [
     descEn:'A hostel for around 68 students with hearing impairments. Colour-coded “tubes” rotated by 30° reduce blind corners and keep sightlines open; a triangular void through three floors brings in light and lets students communicate visually across levels. Interaction fades gradually from the central void to quiet rooms at the edges.',
     thought:'ろうは障がいであると同時に「視覚優位」とも言える。目と手が主役になる空間を、DeafSpace の知見とブータンの景観規制（外はアースカラー、内はRGBの色彩）のあいだで探っている。',
     data:[['Client','MoESD（教育・技能開発省）'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC造（一部S造）／地上3階'],['Building area','約 671.9 ㎡'],['Total floor','約 2,015.7 ㎡'],['Status','基本設計（2026年2月〜）']],
-    images:['images/psh-1.jpg','images/psh-2_dg.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-5_dg.jpg']
+    images:['images/psh-1.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-2_dg.jpg','images/psh-5_dg.jpg']
   },
   {
-    id:'pss', cat:'design', hero:true, dg:'pss',
+    id:'pss', cat:'design', hero:true, dg:'pss', idea:'問いを並べ、決まった順にルールを書き換えていく。',
     type:'EMERGENCY LOGISTICS / 防災拠点', year:'2026–', place:'Paro, Bhutan',
     title:'パロ 緊急避難施設・人道支援物資備蓄センター',
     en:'Paro Stockpile Shelter (PSS)',
@@ -524,7 +537,7 @@ const PROJECTS = [
     images:['images/pss-1.jpg','images/pss-2.jpg','images/pss-3.jpg','images/pss-4.jpg']
   },
   {
-    id:'syc', cat:'proposal', hero:true, dg:'syc',
+    id:'syc', cat:'proposal', hero:true, dg:'syc', idea:'大きな屋根の下に、居場所を自分で選べる余白を。',
     type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Samtse, Bhutan',
     title:'屋根の下で根を張る — サムツェ青少年センター',
     en:'Grow Roots, Below the Roof — Samtse Youth Center (SYC)',
@@ -535,7 +548,18 @@ const PROJECTS = [
     images:['images/syc-1.jpg','images/syc-2_dg.jpg']
   },
   {
-    id:'pil', cat:'design', dg:'pil',
+    id:'faith', cat:'proposal', dg:'faith', idea:'人と人、人と自然のあいだに「適切な距離」を設計する。',
+    type:'HOUSING / 集合住宅', year:'2026', place:'Kyodo, Setagaya, Tokyo',
+    title:'RIGHT / APART — 離れる権利',
+    en:'RIGHT / APART — Faith Design Competition 2026',
+    desc:'E.O.ウィルソン『Biophilia』に始まる「生命志向」を無条件に肯定せず、気候や過密、近隣との摩擦といった「人的環境」も含めて、人と環境の距離を調整する建築を考えた。壁一枚で隣戸の音や匂い、気配が伝わる従来の集合住宅は、物理的には近いのに心理的には人を引き離している。そこで住戸をあえて「離す」ことで、隙間に光や風、植栽を引き込み、居住者同士が関係を自分の意思で選べる余白をつくった。RCラーメンの「骨」に、球体を基にした規格化した曲面パンチングメタルの「衣」を部分的に纏わせ、光や視線を濾過しながら内外の境界を溶かす。建物中央には経堂ゆかりの榎を据え、一つとして同じ間取りのない住戸群が、緩やかな「エン」で結ばれる。',
+    descEn:'A housing proposal for Kyodo, Tokyo, that questions unconditional biophilia. Units are deliberately set apart; the gaps draw in light, wind and planting and give residents room to choose their relationships. A perforated-metal “garment” over an RC frame filters light and sightlines, blurring inside and outside, around a young enoki tree at the centre. No two unit plans are alike.',
+    thought:'集合住宅の合理性は、人と人、人と自然を近づけすぎてきた。“離れる”という贅沢を導入し、「裸」の建築に部分的に「衣」を纏わせることで、都市の過負荷を豊かさへと変調する。',
+    data:[['Competition','Faith Design Competition 2026'],['Program','集合住宅（10ユニット／16室、うち事務所転用可4室）'],['Site','東京都世田谷区経堂'],['Structure','RCラーメン造＋パンチングメタルの「衣」'],['Period','2026.4–5'],['Result','落選'],['Team','個人']],
+    images:['images/faith-1.jpg','images/faith-2.jpg','images/faith-3.jpg','images/faith-4.jpg','images/faith-5.jpg']
+  },
+  {
+    id:'pil', cat:'design', dg:'pil', idea:'使う人と一緒に問いを立てるプロセスを設計する。',
     type:'SCHOOL / 学校', year:'2026–', place:'Drukgyel, Paro, Bhutan',
     title:'パロ 統合学習センター（理科校舎）',
     en:'Paro Integrated Learning Centre (PIL)',
@@ -543,10 +567,10 @@ const PROJECTS = [
     descEn:'A new science building for Drukgyel School, designed through trend analysis (OECD, UNESCO), field measurement of existing schools and questionnaires with teachers. An architecture workshop with students and teachers is planned to feed back into the design.',
     thought:'トレンド分析 → 実測調査 → アンケート → 設計 → ワークショップ。使う人と一緒に問いを立てるプロセスそのものを設計している。',
     data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','調査・設計中（2026年9月〜）']],
-    images:['images/pil-1.jpg','images/pil-2_dg.jpg','images/pil-3.jpg','images/pil-4.jpg','images/pil-5_dg.jpg']
+    images:['images/pil-1.jpg','images/pil-3.jpg','images/pil-4.jpg','images/pil-2_dg.jpg','images/pil-5_dg.jpg']
   },
   {
-    id:'moca', cat:'research', dg:'moca',
+    id:'moca', cat:'research', dg:'moca', idea:'設計図の無いゾンの構成を、現代の公共建築へ翻訳する。',
     type:'MUSEUM (SELF-INITIATED) / 美術館構想', year:'2025–', place:'Dechencholing, Thimphu, Bhutan',
     title:'MoCA, Thimphu — ティンプー現代美術館構想',
     en:'Museum of Contemporary Art, Thimphu',
@@ -557,7 +581,7 @@ const PROJECTS = [
     images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
   },
   {
-    id:'kyc', cat:'proposal', dg:'kyc',
+    id:'kyc', cat:'proposal', dg:'kyc', idea:'プログラムより先に、斜面を歩く体験を設計する。',
     type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Kabesa, Thimphu, Bhutan',
     title:'カベサ青少年センター',
     en:'Kabesa Youth Center (KYC)',
@@ -568,7 +592,7 @@ const PROJECTS = [
     images:['images/kyc-1.jpg','images/kyc-2.jpg']
   },
   {
-    id:'idmt', cat:'built', dg:'idmt',
+    id:'idmt', cat:'built', dg:'idmt', idea:'小さな改修ほど、毎日使う人の振舞いを観察する。',
     type:'INTERIOR / インテリア', year:'2025', place:'MoIT, Thimphu, Bhutan',
     title:'インフラ運輸省 トイレ改修',
     en:'Interior Design of MoIT Toilet (IDMT)',
@@ -579,7 +603,7 @@ const PROJECTS = [
     images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3.jpg']
   },
   {
-    id:'liminal', cat:'research', dg:'liminal',
+    id:'liminal', cat:'research', dg:'liminal', idea:'規制は文化を固定する枠ではなく、生み出す条件になりうる。',
     type:'URBAN RESEARCH / 都市研究', year:'2025–2026', place:'Norzin Lam, Thimphu, Bhutan',
     title:'規制と日常実践のあいだのリミナル・ゾーン',
     en:'The Liminal Zone — Colonnades of Norzin Lam',
@@ -587,7 +611,7 @@ const PROJECTS = [
     descEn:'Fieldwork along Norzin Lam, Thimphu’s main street, shows how colonnades mandated by strict façade regulations are tactically occupied by citizens and turned into everyday living space — regulation not as a fixative of culture but as a condition for producing it.',
     thought:'スウェット姿で歩く人のそばで、伝統衣装の人々がドマを嗜みながら腰掛けて談笑する。規制の産物でも文化の刷り込みでもない、両者の恒常的な調整の場。',
     data:[['Type','論考'],['Field','Norzin Lam, Thimphu（59棟を調査）'],['Keywords','コロネード／リミナリティ／公私境界']],
-    images:['images/liminal-1.jpg','images/liminal-2_dg.jpg','images/liminal-3.jpg','images/liminal-4.jpg','images/liminal-5.jpg']
+    images:['images/liminal-1.jpg','images/liminal-3.jpg','images/liminal-4.jpg','images/liminal-5.jpg','images/liminal-2_dg.jpg']
   }
 ];
 
@@ -657,6 +681,16 @@ function dgSVG(key){
       <rect x="40" y="200" width="540" height="80" fill="${a}" opacity=".18" stroke="none"/>
       ${[[110,250],[190,262],[300,246],[355,258],[460,250],[520,262]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${w}" stroke="none"/>`).join('')}
       <text x="48" y="196" font-family="DM Mono" font-size="11" fill="${a}" stroke="none">LIMINAL ZONE</text>`,'NORZIN LAM — COLONNADE');
+    case 'omsaal': return base(`
+      <path d="M150 260 L190 150 L290 140 L320 240 L230 300 Z" stroke="${k}" stroke-width="1.6"/>
+      <path d="M162 256 L198 160 L284 152 L310 238 L232 288 Z" stroke="${a}" stroke-width="1.2"/>
+      <line x1="320" y1="200" x2="470" y2="200" stroke="${w}" stroke-width="2"/>
+      <path d="M380 200 V120 H500 V200" stroke="${k}" stroke-width="1.6"/>
+      <path d="M380 120 Q440 150 500 120" stroke="${a}" stroke-dasharray="4 5"/>
+      <text x="330" y="222" font-family="DM Mono" font-size="11" fill="${w}" stroke="none">ARTIFICIAL GROUND</text>`,'OM SAAL — PENTAGON / GROUND / HUT');
+    case 'faith': return base(`
+      ${[[140,120],[260,90],[380,130],[180,230],[340,240]].map(([x,y])=>`<rect x="${x}" y="${y}" width="80" height="60" stroke="${k}" stroke-width="1.4"/><circle cx="${x+40}" cy="${y+30}" r="52" stroke="${a}" stroke-dasharray="3 5"/>`).join('')}
+      <circle cx="300" cy="200" r="14" fill="${a}" opacity=".5" stroke="none"/>`,'RIGHT / APART — DISTANCE / GARMENT');
     case 'toype': return base(`<circle cx="300" cy="190" r="70" stroke="${k}" stroke-width="1.6"/><circle cx="300" cy="190" r="22" stroke="${a}" stroke-width="1.6"/><path d="M220 300 Q300 240 380 300" stroke="${w}" stroke-width="2"/>`,'TOYpe');
     case 'lamp': return base(`<path d="M240 120 H360 L400 260 H200 Z" stroke="${k}" stroke-width="1.6"/><circle cx="300" cy="200" r="60" fill="${w}" opacity=".25" stroke="none"/><line x1="300" y1="260" x2="300" y2="320" stroke="${k}"/><line x1="260" y1="320" x2="340" y2="320" stroke="${k}"/>`,'LAMPSHADE — DESHO PAPER');
     case 'shelf': return base(`${[0,1,2,3].map(i=>`<line x1="200" y1="${110+i*60}" x2="400" y2="${110+i*60}" stroke="${k}" stroke-width="1.6"/>`).join('')}<line x1="200" y1="90" x2="200" y2="310" stroke="${a}" stroke-width="2"/><line x1="400" y1="90" x2="400" y2="310" stroke="${a}" stroke-width="2"/><path d="M200 110 L400 290 M400 110 L200 290" stroke="${w}" stroke-dasharray="4 6"/>`,'SHELF — BRACED');
@@ -684,7 +718,7 @@ PROJECTS.forEach((p,i)=>{
   el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i;
   el.innerHTML = `<div class="fig-wrap"><div class="fig"></div></div>
     <div class="work-cap"><span class="work-no">${pad(i+1)}</span><span class="work-title">${p.title}</span>
-    <span class="work-en">${p.en}</span><span class="work-meta">${p.type} — ${p.year} — ${p.place}</span></div>`;
+    <span class="work-en">${p.en}</span><span class="work-meta">${p.type} — ${p.year} — ${p.place}</span>${p.idea?`<span class="work-idea">${p.idea}</span>`:''}</div>`;
   fillFig(el.querySelector('.fig'), p.images[0], p.dg);
   el.addEventListener('click',()=>openModal(i));
   list.appendChild(el);
@@ -795,7 +829,7 @@ function openModal(i){
   document.getElementById('m-en').textContent = p.en+' / '+p.place;
   document.getElementById('m-desc').textContent = p.desc;
   document.getElementById('m-desc-en').textContent = p.descEn;
-  document.getElementById('m-thought').innerHTML = '<b>THOUGHT — 考えたこと</b>'+p.thought;
+  document.getElementById('m-thought').innerHTML = '<b>THOUGHT — 建築思想</b>'+(p.idea?`<strong class="m-idea">${p.idea}</strong>`:'')+p.thought;
   document.getElementById('m-data').innerHTML = p.data.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('');
   const sl=document.getElementById('m-slides'), nv=document.getElementById('m-nav');
   sl.innerHTML=''; nv.innerHTML='';
