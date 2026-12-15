@@ -53,7 +53,7 @@ body,.side,.fig,.modal-box{transition:background-color .6s ease,color .6s ease;}
 .bp-toggle:hover{transform:scale(1.6);}
 
 .menu{list-style:none;margin-top:44px;}
-.menu li{font-family:var(--round);font-size:19px;letter-spacing:.12em;font-weight:400;line-height:2.05;}
+.menu li{font-family:var(--round);font-size:17px;white-space:nowrap;letter-spacing:.12em;font-weight:400;line-height:2.05;}
 .menu a{position:relative;color:var(--accent);transition:color .2s,padding .25s;}
 .menu a small{font-family:var(--jp);font-size:10px;letter-spacing:.08em;color:var(--gray);margin-left:10px;}
 .menu a:hover,.menu a.active{color:var(--ink);padding-left:10px;}
@@ -543,7 +543,7 @@ const PROJECTS = [
     descEn:'A new science building for Drukgyel School, designed through trend analysis (OECD, UNESCO), field measurement of existing schools and questionnaires with teachers. An architecture workshop with students and teachers is planned to feed back into the design.',
     thought:'トレンド分析 → 実測調査 → アンケート → 設計 → ワークショップ。使う人と一緒に問いを立てるプロセスそのものを設計している。',
     data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','調査・設計中（2026年9月〜）']],
-    images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
+    images:['images/pil-1.jpg','images/pil-2_dg.jpg','images/pil-3.jpg','images/pil-4.jpg','images/pil-5_dg.jpg']
   },
   {
     id:'moca', cat:'research', dg:'moca',
@@ -587,15 +587,15 @@ const PROJECTS = [
     descEn:'Fieldwork along Norzin Lam, Thimphu’s main street, shows how colonnades mandated by strict façade regulations are tactically occupied by citizens and turned into everyday living space — regulation not as a fixative of culture but as a condition for producing it.',
     thought:'スウェット姿で歩く人のそばで、伝統衣装の人々がドマを嗜みながら腰掛けて談笑する。規制の産物でも文化の刷り込みでもない、両者の恒常的な調整の場。',
     data:[['Type','論考'],['Field','Norzin Lam, Thimphu（59棟を調査）'],['Keywords','コロネード／リミナリティ／公私境界']],
-    images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
+    images:['images/liminal-1.jpg','images/liminal-2_dg.jpg','images/liminal-3.jpg','images/liminal-4.jpg','images/liminal-5.jpg']
   }
 ];
 
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
-  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'',
+  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'images/toype.jpg',
    desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。'},
-  {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', img:'',
+  {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', img:'images/lamp.jpg',
    desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ない。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
   {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', img:'images/shelf.jpg',
    desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'}
