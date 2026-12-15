@@ -133,7 +133,7 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .cursor.on{opacity:1;transform:translate(-50%,-50%) scale(1);}
 .cursor-label{position:absolute;left:0;bottom:-22px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink);background:var(--warm);padding:1px 8px;}
 
-/* ════ THOUGHT（思考を売る） ════ */
+/* ════ THOUGHT（思考を手渡す） ════ */
 .thought-main{font-family:var(--round);font-size:clamp(22px,3vw,40px);font-weight:300;line-height:1.6;letter-spacing:.04em;max-width:900px;}
 .thought-main em{font-style:normal;color:var(--accent);}
 .thought-lead{max-width:640px;margin-top:28px;font-size:13px;color:var(--mid);line-height:2.2;}
@@ -213,10 +213,10 @@ footer .sns a:hover{color:var(--ink);}
 /* ════ MODAL ════ */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(30,30,28,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:32px;}
 .modal.open{display:flex;}
-.modal-box{background:var(--bg);width:100%;max-width:1180px;max-height:92vh;height:92vh;grid-template-rows:minmax(0,1fr);display:grid;grid-template-columns:58% 1fr;overflow:hidden;animation:pop .45s cubic-bezier(.2,.8,.2,1);}
+.modal-box{background:var(--bg);width:100%;max-width:1180px;max-height:94vh;display:block;overflow-y:auto;overscroll-behavior:contain;animation:pop .45s cubic-bezier(.2,.8,.2,1);}
 @keyframes pop{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
-.m-left{display:flex;flex-direction:column;background:var(--paper);min-height:0;}
-.m-slides{position:relative;flex:1;min-height:340px;}
+.m-left{display:flex;flex-direction:column;background:var(--paper);}
+.m-slides{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 120px);}
 .m-slide{position:absolute;inset:0;opacity:0;transition:opacity .4s;}
 .m-slide.on{opacity:1;}
 .m-cap{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;letter-spacing:.06em;padding:4px 10px;background:rgba(255,255,255,.9);color:var(--ink);border-left:2px solid var(--gray);}
@@ -229,7 +229,10 @@ footer .sns a:hover{color:var(--ink);}
 .m-nav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;color:var(--ink);}
 .m-nav button.on,.m-nav button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
 .m-nav .cap{margin-left:auto;}
-.m-body{padding:36px 34px;overflow-y:auto;}
+.m-body{padding:40px 48px 48px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px;}
+.m-main{min-width:0;}
+.m-side{min-width:0;}
+.m-side .m-thought{margin-top:0;}
 .m-type{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent);}
 .m-title{font-size:22px;font-weight:400;line-height:1.4;margin-top:6px;}
 .m-en{font-family:var(--round);font-size:13px;color:var(--gray);}
@@ -277,8 +280,10 @@ footer .sns a:hover{color:var(--ink);}
   .news a,.news div{grid-template-columns:80px 1fr;}
   .news .k,.news .ar{display:none;}
   .modal{padding:0;}
-  .modal-box{grid-template-columns:1fr;max-height:100vh;height:100vh;overflow-y:auto;grid-template-rows:auto;}
-  .m-slides{min-height:56vw;}
+  .modal-box{max-height:100vh;height:100vh;}
+  .m-slides{aspect-ratio:4/3;max-height:none;}
+  .m-body{grid-template-columns:1fr;padding:28px 22px 40px;}
+  .m-side .m-thought{margin-top:24px;}
   .gl{display:none;}
 }
 @media(max-width:520px){
@@ -353,7 +358,7 @@ footer .sns a:hover{color:var(--ink);}
   <!-- ══════ THOUGHT ══════ -->
   <section id="thought">
     <div class="sec-head rv"><span class="sec-en">Thought</span><span class="sec-jp">思考</span></div>
-    <p class="thought-main rv">作品を売るのではなく、<em>思考</em>を売る。</p>
+    <p class="thought-main rv">かたちの奥にある、<em>思考</em>を手渡したい。</p>
     <p class="thought-lead rv">建物は完成した瞬間から、使う人や時間によって意味を変えていきます。だから私たちは「かたち」そのものよりも、そのかたちに至った問いと手順を大切にしています。図面、現場写真、そして思考のダイアグラム。このサイトでは、それらを並べて見ていただけるようにしました。</p>
     <div class="formula rv">
       形態は機能に従う、<b>機能は振舞に従う</b>、<b>振舞は形態に従う</b>。<b>振舞は環境に影響される</b>。
@@ -474,13 +479,17 @@ footer .sns a:hover{color:var(--ink);}
   <div class="modal-box">
     <div class="m-left"><div class="m-slides" id="m-slides"></div><div class="m-nav" id="m-nav"></div></div>
     <div class="m-body">
-      <div class="m-type" id="m-type"></div>
-      <h3 class="m-title" id="m-title"></h3>
-      <div class="m-en" id="m-en"></div>
-      <p class="m-desc" id="m-desc"></p>
-      <p class="m-desc-en" id="m-desc-en"></p>
-      <div class="m-thought" id="m-thought"></div>
-      <dl class="m-data" id="m-data"></dl>
+      <div class="m-main">
+        <div class="m-type" id="m-type"></div>
+        <h3 class="m-title" id="m-title"></h3>
+        <div class="m-en" id="m-en"></div>
+        <p class="m-desc" id="m-desc"></p>
+        <p class="m-desc-en" id="m-desc-en"></p>
+      </div>
+      <div class="m-side">
+        <div class="m-thought" id="m-thought"></div>
+        <dl class="m-data" id="m-data"></dl>
+      </div>
     </div>
   </div>
 </div>
@@ -764,7 +773,7 @@ heroItems.forEach((p,i)=>{
   s.style.cursor='pointer'; s.onclick=()=>openModal(PROJECTS.indexOf(p));
   hero.appendChild(s);
 });
-const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent='作品を売るのではなく、思考を売る。'; hero.appendChild(copy);
+const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent='かたちの奥にある、思考を手渡したい。'; hero.appendChild(copy);
 let hi=0;
 function setHero(n){
   const slides=hero.querySelectorAll('.hero-slide');
@@ -863,7 +872,7 @@ function openModal(i){
     nv.appendChild(b);
   });
   const cap=document.createElement('span'); cap.className='cap'; cap.textContent=pad(i+1)+' / '+pad(PROJECTS.length); nv.appendChild(cap);
-  mi=i; modal.classList.add('open'); document.body.style.overflow='hidden';
+  mi=i; modal.classList.add('open'); document.querySelector('.modal-box').scrollTop=0; document.body.style.overflow='hidden';
 }
 function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('m-x').onclick=closeModal;
