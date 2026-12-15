@@ -213,12 +213,18 @@ footer .sns a:hover{color:var(--ink);}
 /* ════ MODAL ════ */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(30,30,28,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:32px;}
 .modal.open{display:flex;}
-.modal-box{background:var(--bg);width:100%;max-width:1180px;max-height:92vh;display:grid;grid-template-columns:58% 1fr;overflow:hidden;animation:pop .45s cubic-bezier(.2,.8,.2,1);}
+.modal-box{background:var(--bg);width:100%;max-width:1180px;max-height:92vh;height:92vh;grid-template-rows:minmax(0,1fr);display:grid;grid-template-columns:58% 1fr;overflow:hidden;animation:pop .45s cubic-bezier(.2,.8,.2,1);}
 @keyframes pop{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
 .m-left{display:flex;flex-direction:column;background:var(--paper);min-height:0;}
 .m-slides{position:relative;flex:1;min-height:340px;}
 .m-slide{position:absolute;inset:0;opacity:0;transition:opacity .4s;}
 .m-slide.on{opacity:1;}
+.m-cap{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;letter-spacing:.06em;padding:4px 10px;background:rgba(255,255,255,.9);color:var(--ink);border-left:2px solid var(--gray);}
+.m-cap.dw{border-left-color:var(--accent);}
+.prod .fig-wrap{position:relative;}
+.prod .fig.alt{position:absolute;inset:0;opacity:0;transition:opacity .35s;}
+.prod:hover .fig.alt,.prod.show-dw .fig.alt{opacity:1;}
+.prod .dw-tag{position:absolute;right:8px;top:8px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--gray);background:rgba(255,255,255,.85);padding:2px 6px;}
 .m-nav{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--gray);}
 .m-nav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;color:var(--ink);}
 .m-nav button.on,.m-nav button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
@@ -271,7 +277,7 @@ footer .sns a:hover{color:var(--ink);}
   .news a,.news div{grid-template-columns:80px 1fr;}
   .news .k,.news .ar{display:none;}
   .modal{padding:0;}
-  .modal-box{grid-template-columns:1fr;max-height:100vh;height:100vh;overflow-y:auto;}
+  .modal-box{grid-template-columns:1fr;max-height:100vh;height:100vh;overflow-y:auto;grid-template-rows:auto;}
   .m-slides{min-height:56vw;}
   .gl{display:none;}
 }
@@ -501,7 +507,7 @@ const PROJECTS = [
     descEn:'With neither site nor inventory fixed, the project started as a template that can absorb “minor adjustments” once a site is chosen. A symmetrical plan that can be mirrored, a floor raised 1.5 m above recent flood levels and adjustable by the number of steps, and a double brick skin protecting supplies from temperature, humidity, rockfall and pests. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
     thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
-    images:['images/tsw-1.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5.jpg','images/tsw-2_dg.jpg','images/tsw-6_dg.jpg']
+    images:['images/tsw-1.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5.jpg','images/tsw-2_dg.jpg','images/tsw-6_dg.jpg','images/tsw-7_dg.jpg','images/tsw-8_dg.jpg','images/tsw-9_dg.jpg','images/tsw-10_dg.jpg','images/tsw-11_dg.jpg']
   },
   {
     id:'omsaal', cat:'built', dg:'omsaal', idea:'街の潜在的な要素を、人工地盤と小屋で都市に結び直す。',
@@ -512,7 +518,7 @@ const PROJECTS = [
     descEn:'A house with a pentagonal piano hall, a timber string-beam hut and the artificial ground that links them, on a former factory lot near a station. Parking runs beneath the new ground; the piano hall is an RC box-in-box with no parallel walls; a spiral stair shifts from concrete to steel; and a large south shutter opens the column-free hut to join all three buildings. Published in Shinkenchiku, July 2024 (worked on at a Tokyo atelier).',
     thought:'建築を完成形として閉じるのではなく、街との関係を育みながら、街の発展と共に伴走していく器としてつくること。工場跡地という土地の記憶と、駅前の人の流れ、施主の音楽を、人工地盤という「新しい地面」で結び直した。',
     data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて担当'],['Photo','実務ポートフォリオより']],
-    images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg','images/omsaal-5.jpg','images/omsaal-6.jpg','images/omsaal-7.jpg']
+    images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg','images/omsaal-5.jpg','images/omsaal-6.jpg','images/omsaal-7.jpg','images/omsaal-8_dg.jpg','images/omsaal-9_dg.jpg','images/omsaal-10_dg.jpg','images/omsaal-11_dg.jpg']
   },
   {
     id:'psh', cat:'design', hero:true, dg:'psh', idea:'「角」をなくし、目と手で通じ合える見通しをつくる。',
@@ -523,7 +529,7 @@ const PROJECTS = [
     descEn:'A hostel for around 68 students with hearing impairments. Colour-coded “tubes” rotated by 30° reduce blind corners and keep sightlines open; a triangular void through three floors brings in light and lets students communicate visually across levels. Interaction fades gradually from the central void to quiet rooms at the edges.',
     thought:'ろうは障がいであると同時に「視覚優位」とも言える。目と手が主役になる空間を、DeafSpace の知見とブータンの景観規制（外はアースカラー、内はRGBの色彩）のあいだで探っている。',
     data:[['Client','MoESD（教育・技能開発省）'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC造（一部S造）／地上3階'],['Building area','約 671.9 ㎡'],['Total floor','約 2,015.7 ㎡'],['Status','基本設計（2026年2月〜）']],
-    images:['images/psh-1.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-2_dg.jpg','images/psh-5_dg.jpg']
+    images:['images/psh-1.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-2_dg.jpg','images/psh-5_dg.jpg','images/psh-6_dg.jpg']
   },
   {
     id:'pss', cat:'design', hero:true, dg:'pss', idea:'問いを並べ、決まった順にルールを書き換えていく。',
@@ -534,7 +540,7 @@ const PROJECTS = [
     descEn:'A single-storey emergency shelter and humanitarian logistics hub, larger than the Thimphu warehouse. Started without a confirmed site; a hybrid of timber and steel frames with insulated panels and translucent roof sections, dressed with Bhutanese window and column elements.',
     thought:'冷蔵倉庫は必要か、フォークリフトは入るか、何人が避難し何人分を備蓄するのか。決まっていないことを問いとして並べ、決まった順にルールを書き換えていく設計。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC基礎／木造＋S造（H-300×150）'],['Roof','PUFサンドイッチパネル／一部透明パネル'],['Status','コンセプト設計（2026年8月〜）']],
-    images:['images/pss-1.jpg','images/pss-2.jpg','images/pss-3.jpg','images/pss-4.jpg']
+    images:['images/pss-1.jpg','images/pss-2.jpg','images/pss-3.jpg','images/pss-4.jpg','images/pss-5_dg.jpg','images/pss-6_dg.jpg','images/pss-7_dg.jpg']
   },
   {
     id:'syc', cat:'proposal', hero:true, dg:'syc', idea:'大きな屋根の下に、居場所を自分で選べる余白を。',
@@ -545,7 +551,7 @@ const PROJECTS = [
     descEn:'A “third place” for young people in southern Bhutan. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them — a figure–ground arrangement that invites chance encounters.',
     thought:'1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長を促すと考えた。',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
-    images:['images/syc-1.jpg','images/syc-2_dg.jpg']
+    images:['images/syc-1.jpg','images/syc-2_dg.jpg','images/syc-3_dg.jpg','images/syc-4_dg.jpg']
   },
   {
     id:'faith', cat:'proposal', dg:'faith', idea:'人と人、人と自然のあいだに「適切な距離」を設計する。',
@@ -556,7 +562,7 @@ const PROJECTS = [
     descEn:'A housing proposal for Kyodo, Tokyo, that questions unconditional biophilia. Units are deliberately set apart; the gaps draw in light, wind and planting and give residents room to choose their relationships. A perforated-metal “garment” over an RC frame filters light and sightlines, blurring inside and outside, around a young enoki tree at the centre. No two unit plans are alike.',
     thought:'集合住宅の合理性は、人と人、人と自然を近づけすぎてきた。“離れる”という贅沢を導入し、「裸」の建築に部分的に「衣」を纏わせることで、都市の過負荷を豊かさへと変調する。',
     data:[['Competition','Faith Design Competition 2026'],['Program','集合住宅（10ユニット／16室、うち事務所転用可4室）'],['Site','東京都世田谷区経堂'],['Structure','RCラーメン造＋パンチングメタルの「衣」'],['Period','2026.4–5'],['Result','落選'],['Team','個人']],
-    images:['images/faith-1.jpg','images/faith-2.jpg','images/faith-3.jpg','images/faith-4.jpg','images/faith-5.jpg']
+    images:['images/faith-1.jpg','images/faith-2.jpg','images/faith-3.jpg','images/faith-4.jpg','images/faith-5.jpg','images/faith-6_dg.jpg','images/faith-7_dg.jpg']
   },
   {
     id:'pil', cat:'design', dg:'pil', idea:'使う人と一緒に問いを立てるプロセスを設計する。',
@@ -567,7 +573,7 @@ const PROJECTS = [
     descEn:'A new science building for Drukgyel School, designed through trend analysis (OECD, UNESCO), field measurement of existing schools and questionnaires with teachers. An architecture workshop with students and teachers is planned to feed back into the design.',
     thought:'トレンド分析 → 実測調査 → アンケート → 設計 → ワークショップ。使う人と一緒に問いを立てるプロセスそのものを設計している。',
     data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','調査・設計中（2026年9月〜）']],
-    images:['images/pil-1.jpg','images/pil-3.jpg','images/pil-4.jpg','images/pil-2_dg.jpg','images/pil-5_dg.jpg']
+    images:['images/pil-1.jpg','images/pil-3.jpg','images/pil-4.jpg','images/pil-2_dg.jpg','images/pil-5_dg.jpg','images/pil-6_dg.jpg']
   },
   {
     id:'moca', cat:'research', dg:'moca', idea:'設計図の無いゾンの構成を、現代の公共建築へ翻訳する。',
@@ -589,7 +595,7 @@ const PROJECTS = [
     descEn:'A proposal that uses the mountainous, sloping site so that the spatial experience itself — independent of any program — becomes a reason to visit.',
     thought:'プログラムより先に、斜面を歩くこと自体を設計する。',
     data:[['Client','MoESD'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,721.58 ㎡'],['Status','提案（2025年）']],
-    images:['images/kyc-1.jpg','images/kyc-2.jpg']
+    images:['images/kyc-1.jpg','images/kyc-2.jpg','images/kyc-3_dg.jpg']
   },
   {
     id:'idmt', cat:'built', dg:'idmt', idea:'小さな改修ほど、毎日使う人の振舞いを観察する。',
@@ -600,7 +606,7 @@ const PROJECTS = [
     descEn:'Part of a renovation for important government guests: a modern interior that keeps the existing fabric while improving cleaning, fixtures and windows.',
     thought:'小さな改修ほど、毎日使う人の振舞いを丁寧に観察する。',
     data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
-    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3.jpg']
+    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3.jpg','images/idmt-4_dg.jpg','images/idmt-5_dg.jpg']
   },
   {
     id:'liminal', cat:'research', dg:'liminal', idea:'規制は文化を固定する枠ではなく、生み出す条件になりうる。',
@@ -615,13 +621,27 @@ const PROJECTS = [
   }
 ];
 
+/* 図面・ダイアグラムのキャプション（ファイル名 → 種類）。_dg 以外は竣工・研究・PILは「写真」、それ以外は「パース」と表示 */
+const CAPS = {
+  'tsw-2_dg':'ダイアグラム（平面構成）','tsw-6_dg':'3Dアイソメトリック','tsw-7_dg':'平面図（実施設計）','tsw-8_dg':'立面図（北）','tsw-9_dg':'断面図','tsw-10_dg':'断面図（計画初期・浸水高の検討）','tsw-11_dg':'構造ダイアグラム（分解アイソメ）',
+  'omsaal-8_dg':'平面図（1F〜3F）S=1/300','omsaal-9_dg':'南立面図 S=1/200','omsaal-10_dg':'A-A\u2019断面図 S=1/200','omsaal-11_dg':'B-B\u2019断面図 S=1/200',
+  'psh-2_dg':'ダイアグラム（ボイドと視線）','psh-5_dg':'2F平面図','psh-6_dg':'平面構成図（GFL／1・2FL）',
+  'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
+  'syc-2_dg':'ダイアグラム（図と地）','syc-3_dg':'配置図・平面図（基本計画）','syc-4_dg':'平面図（着彩）',
+  'faith-6_dg':'断面図','faith-7_dg':'比較図（従来の集合住宅と本提案／GFL・1FL）',
+  'pil-2_dg':'スクールモジュール平面図','pil-5_dg':'調査対象校の位置図','pil-6_dg':'配置検討スケッチ',
+  'kyc-3_dg':'配置図・平面図','idmt-4_dg':'計画シート（パース・平面図）','idmt-5_dg':'平面パース',
+  'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype_dg':'図面','shelf_dg':'図面'
+};
+const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; if(/_dg$/.test(k)) return CAPS[k]||'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?'写真':'パース'; };
+
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
-  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'images/toype.jpg',
+  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'images/toype.jpg', dwg:'images/toype_dg.jpg',
    desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。'},
   {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', img:'images/lamp.jpg',
    desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ない。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
-  {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', img:'images/shelf.jpg',
+  {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', img:'images/shelf.jpg', dwg:'images/shelf_dg.jpg',
    desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'}
 ];
 
@@ -727,8 +747,9 @@ PROJECTS.forEach((p,i)=>{
 const prodList = document.getElementById('prod-list');
 PRODUCTS.forEach(p=>{
   const el=document.createElement('div'); el.className='prod rv';
-  el.innerHTML=`<div class="fig-wrap"><div class="fig"></div></div><h4>${p.title}</h4><div class="en">${p.en}</div><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
+  el.innerHTML=`<div class="fig-wrap"><div class="fig"></div>${p.dwg?'<div class="fig alt"></div><span class="dw-tag">HOVER → DRAWING</span>':''}</div><h4>${p.title}</h4><div class="en">${p.en}</div><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
   fillFig(el.querySelector('.fig'), p.img, p.dg);
+  if(p.dwg){ fillFig(el.querySelector('.fig.alt'), p.dwg, p.dg); el.addEventListener('click',()=>el.classList.toggle('show-dw')); }
   prodList.appendChild(el);
 });
 
@@ -835,7 +856,7 @@ function openModal(i){
   sl.innerHTML=''; nv.innerHTML='';
   const imgs = p.images.length ? p.images : [''];
   imgs.forEach((src,k)=>{
-    const s=document.createElement('div'); s.className='m-slide'+(k===0?' on':''); s.innerHTML='<div class="fig"></div>';
+    const s=document.createElement('div'); s.className='m-slide'+(k===0?' on':''); s.innerHTML='<div class="fig"></div>'+(capOf(src,p)?`<span class="m-cap${/_dg\./.test(src)?' dw':''}">${capOf(src,p)}</span>`:'');
     fillFig(s.firstChild, src, p.dg); sl.appendChild(s);
     const b=document.createElement('button'); b.textContent=k+1; if(k===0) b.className='on';
     b.onclick=()=>{sl.querySelectorAll('.m-slide').forEach((x,j)=>x.classList.toggle('on',j===k));nv.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',j===k));};
