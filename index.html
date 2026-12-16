@@ -222,10 +222,15 @@ footer .sns a:hover{color:var(--ink);}
 .m-cap{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;letter-spacing:.06em;padding:4px 10px;background:rgba(255,255,255,.9);color:var(--ink);border-left:2px solid var(--gray);}
 .m-cap.dw{border-left-color:var(--accent);}
 .prod .fig-wrap{position:relative;}
-.prod .fig.alt{position:absolute;inset:0;opacity:0;transition:opacity .35s;}
-.prod:hover .fig.alt,.prod.show-dw .fig.alt{opacity:1;}
-.prod .dw-tag{position:absolute;right:8px;top:8px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--gray);background:rgba(255,255,255,.85);padding:2px 6px;}
-.m-nav{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--gray);}
+.prod .fig-wrap{cursor:pointer;}
+.prod .pf{position:absolute;inset:0;opacity:0;transition:opacity .4s;}
+.prod .pf.on{opacity:1;}
+.prod .pnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;opacity:0;transition:opacity .25s;}
+.prod .pnav.prev{left:8px;}.prod .pnav.next{right:8px;}
+.prod:hover .pnav{opacity:1;}
+.prod .pcount{position:absolute;right:8px;bottom:8px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--mid);background:rgba(255,255,255,.9);padding:2px 6px;}
+@media(hover:none){.prod .pnav{opacity:1;}}
+.m-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--gray);}
 .m-nav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;color:var(--ink);}
 .m-nav button.on,.m-nav button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
 .m-nav .cap{margin-left:auto;}
@@ -540,7 +545,7 @@ const PROJECTS = [
     descEn:'A hostel for around 68 students with hearing impairments. Colour-coded “tubes” rotated by 30° reduce blind corners and keep sightlines open; a triangular void through three floors brings in light and lets students communicate visually across levels. Interaction fades gradually from the central void to quiet rooms at the edges.',
     thought:'ろうは障がいであると同時に「視覚優位」とも言える。目と手が主役になる空間を、DeafSpace の知見とブータンの景観規制（外はアースカラー、内はRGBの色彩）のあいだで探っている。',
     data:[['Client','MoESD（教育・技能開発省）'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC造（一部S造）／地上3階'],['Building area','約 671.9 ㎡'],['Total floor','約 2,015.7 ㎡'],['Status','基本設計（2026年2月〜）']],
-    images:['images/psh-1.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-2_dg.jpg','images/psh-5_dg.jpg','images/psh-6_dg.jpg']
+    images:['images/psh-1.jpg','images/psh-2.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-5.jpg','images/psh-6.jpg','images/psh-7_dg.jpg','images/psh-8_dg.jpg']
   },
   {
     id:'pss', cat:'design', hero:true, dg:'pss', idea:'問いを並べ、決まった順にルールを書き換えていく。',
@@ -562,7 +567,7 @@ const PROJECTS = [
     descEn:'A “third place” for young people in southern Bhutan. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them — a figure–ground arrangement that invites chance encounters.',
     thought:'1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長を促すと考えた。',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
-    images:['images/syc-1.jpg','images/syc-2_dg.jpg','images/syc-3_dg.jpg','images/syc-4_dg.jpg']
+    images:['images/syc-1_dg.jpg','images/syc-2.jpg','images/syc-3.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8_dg.jpg','images/syc-9_dg.jpg']
   },
   {
     id:'faith', cat:'proposal', dg:'faith', idea:'人と人、人と自然のあいだに「適切な距離」を設計する。',
@@ -573,7 +578,7 @@ const PROJECTS = [
     descEn:'A housing proposal for Kyodo, Tokyo, that questions unconditional biophilia. Units are deliberately set apart; the gaps draw in light, wind and planting and give residents room to choose their relationships. A perforated-metal “garment” over an RC frame filters light and sightlines, blurring inside and outside, around a young enoki tree at the centre. No two unit plans are alike.',
     thought:'集合住宅の合理性は、人と人、人と自然を近づけすぎてきた。“離れる”という贅沢を導入し、「裸」の建築に部分的に「衣」を纏わせることで、都市の過負荷を豊かさへと変調する。',
     data:[['Competition','Faith Design Competition 2026'],['Program','集合住宅（10ユニット／16室、うち事務所転用可4室）'],['Site','東京都世田谷区経堂'],['Structure','RCラーメン造＋パンチングメタルの「衣」'],['Period','2026.4–5'],['Result','落選'],['Team','個人']],
-    images:['images/faith-1.jpg','images/faith-2.jpg','images/faith-3.jpg','images/faith-4.jpg','images/faith-5.jpg','images/faith-6_dg.jpg','images/faith-7_dg.jpg']
+    images:['images/faith-1.jpg','images/faith-2.jpg','images/faith-3.jpg','images/faith-4.jpg','images/faith-5.jpg','images/faith-6.jpg','images/faith-7.jpg','images/faith-8.jpg','images/faith-9.jpg','images/faith-10_dg.jpg','images/faith-11_dg.jpg','images/faith-12_dg.jpg','images/faith-13_dg.jpg','images/faith-14_dg.jpg','images/faith-15_dg.jpg','images/faith-16_dg.jpg','images/faith-17_dg.jpg','images/faith-18_dg.jpg','images/faith-19_dg.jpg','images/faith-20_dg.jpg','images/faith-22_dg.jpg','images/faith-23_dg.jpg']
   },
   {
     id:'pil', cat:'design', dg:'pil', idea:'使う人と一緒に問いを立てるプロセスを設計する。',
@@ -636,23 +641,23 @@ const PROJECTS = [
 const CAPS = {
   'tsw-5_dg':'平面図','tsw-6_dg':'アクソメ（完成形）','tsw-7_dg':'構造ダイアグラム','tsw-8_dg':'概念図','tsw-9_dg':'展開図（着彩）','tsw-10':'棚のイメージ',
   'omsaal-8_dg':'平面図（1F〜3F）S=1/300','omsaal-9_dg':'南立面図 S=1/200','omsaal-10_dg':'A-A\u2019断面図 S=1/200','omsaal-11_dg':'B-B\u2019断面図 S=1/200',
-  'psh-2_dg':'ダイアグラム（ボイドと視線）','psh-5_dg':'2F平面図','psh-6_dg':'平面構成図（GFL／1・2FL）',
+  'psh-1':'敷地（航空写真）','psh-7_dg':'平面図','psh-8_dg':'ダイアグラム',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
-  'syc-2_dg':'ダイアグラム（図と地）','syc-3_dg':'配置図・平面図（基本計画）','syc-4_dg':'平面図（着彩）',
-  'faith-6_dg':'断面図','faith-7_dg':'比較図（従来の集合住宅と本提案／GFL・1FL）',
+  'syc-1_dg':'概念図','syc-8_dg':'平面パース','syc-9_dg':'配置図・平面図（着彩）',
+  'faith-10_dg':'「衣」と構造フレームの位置関係','faith-11_dg':'平面図（GFL・1FL）','faith-12_dg':'平面図（2FL）','faith-13_dg':'平面図（3FL）','faith-14_dg':'立面図','faith-15_dg':'断面図','faith-16_dg':'住戸図（3A号室 平・立・断）','faith-17_dg':'俯瞰（真上から）','faith-18_dg':'断面詳細図','faith-19_dg':'接合部詳細図','faith-20_dg':'エキスパンドメタル施工詳細','faith-22_dg':'斜線・日影検討図 1','faith-23_dg':'斜線・日影検討図 2',
   'pil-2_dg':'スクールモジュール平面図','pil-5_dg':'調査対象校の位置図','pil-6_dg':'配置検討スケッチ',
   'kyc-3_dg':'配置図・平面図','idmt-3_dg':'既存平面図','idmt-4_dg':'平面パース（モデル）',
-  'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype_dg':'図面','shelf_dg':'図面'
+  'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype-4_dg':'図面','shelf_dg':'図面'
 };
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; if(CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return '図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?'写真':'パース'; };
 
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
-  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', img:'images/toype.jpg', dwg:'images/toype_dg.jpg',
+  {title:'TOYpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', imgs:['images/toype-1.jpg','images/toype-2.jpg','images/toype-3.jpg','images/toype-4_dg.jpg'],
    desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。'},
-  {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', img:'images/lamp.jpg',
+  {title:'和紙とデショのランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', imgs:['images/lamp-1.jpg','images/lamp-2.jpg','images/lamp-3.jpg','images/lamp-4.jpg','images/lamp-5.jpg','images/lamp-6.jpg'],
    desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ない。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
-  {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', img:'images/shelf.jpg', dwg:'images/shelf_dg.jpg',
+  {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', imgs:['images/shelf.jpg','images/shelf_dg.jpg'],
    desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'}
 ];
 
@@ -758,9 +763,12 @@ PROJECTS.forEach((p,i)=>{
 const prodList = document.getElementById('prod-list');
 PRODUCTS.forEach(p=>{
   const el=document.createElement('div'); el.className='prod rv';
-  el.innerHTML=`<div class="fig-wrap"><div class="fig"></div>${p.dwg?'<div class="fig alt"></div><span class="dw-tag">HOVER → DRAWING</span>':''}</div><h4>${p.title}</h4><div class="en">${p.en}</div><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
-  fillFig(el.querySelector('.fig'), p.img, p.dg);
-  if(p.dwg){ fillFig(el.querySelector('.fig.alt'), p.dwg, p.dg); el.addEventListener('click',()=>el.classList.toggle('show-dw')); }
+  const n=p.imgs.length;
+  el.innerHTML=`<div class="fig-wrap">${p.imgs.map((_,k)=>`<div class="fig pf${k===0?' on':''}"></div>`).join('')}${n>1?`<button class="pnav prev" aria-label="前の画像">‹</button><button class="pnav next" aria-label="次の画像">›</button><span class="pcount">1 / ${n}</span>`:''}</div><h4>${p.title}</h4><div class="en">${p.en}</div><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
+  const figs=el.querySelectorAll('.pf'); figs.forEach((f,k)=>fillFig(f,p.imgs[k],p.dg));
+  if(n>1){ let c=0; const go=d=>{figs[c].classList.remove('on'); c=(c+d+n)%n; figs[c].classList.add('on'); el.querySelector('.pcount').textContent=(c+1)+' / '+n;};
+    el.querySelector('.prev').onclick=e=>{e.stopPropagation();go(-1);}; el.querySelector('.next').onclick=e=>{e.stopPropagation();go(1);};
+    el.querySelector('.fig-wrap').addEventListener('click',()=>go(1)); }
   prodList.appendChild(el);
 });
 
@@ -771,7 +779,7 @@ const heroItems = PROJECTS.filter(p=>p.hero);
 const hero = document.getElementById('hero');
 heroItems.forEach((p,i)=>{
   const s=document.createElement('div'); s.className='hero-slide'+(i===0?' on':'');
-  s.innerHTML='<div class="fig"></div>'; fillFig(s.firstChild, p.images[0], p.dg);
+  s.innerHTML='<div class="fig"></div>'; fillFig(s.firstChild, p.images.find(x=>!/_dg\./.test(x))||p.images[0], p.dg);
   s.style.cursor='pointer'; s.onclick=()=>openModal(PROJECTS.indexOf(p));
   hero.appendChild(s);
 });

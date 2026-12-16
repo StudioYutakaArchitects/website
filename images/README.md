@@ -49,3 +49,11 @@
 - tsw-1〜4（写真）、tsw-5_dg 平面図、tsw-6_dg アクソメ、tsw-7_dg 構造ダイアグラム、tsw-8_dg 概念図、tsw-9_dg 展開図、tsw-10 棚のイメージ
 - idmt-1〜2（写真）、idmt-3_dg 既存平面図、idmt-4_dg 平面パース
 ※ 上の表にある旧 tsw-*・idmt-* のファイルは置き換え済み。
+
+## 2026-12-16 差し替え（Faith・PSH・SYC・TOYpe・ランプ）
+個人\建築事務所HP\<作品> の番号順。ファイル名の数字＝フォルダの番号（Faith は 21 番が無いため欠番）。
+- faith-1〜9 パース、faith-10〜23_dg 図面・説明図（22・23 は斜線・日影検討図PDFを画像化）
+- psh-1〜6、psh-7_dg 平面図、psh-8_dg ダイアグラム
+- syc：番号付きは「1_SYC概念図」のみ。2 以降は メイン→lobby→gym→spectator→lecture→meeting→平面パース→drawn plan の順に仮で並べた
+- toype-1〜3、toype-4_dg 図面（「TOYpe部屋」「図面」は番号なしのため末尾）／lamp-1〜6
+- MTM フォルダは空のため OM Saal は変更なし
