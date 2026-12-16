@@ -967,7 +967,14 @@ addEventListener('keydown',e=>{
   box.getBoundingClientRect(); box.style.transition='';
   const finish=()=>{ if(!intro.isConnected) return; document.body.classList.remove('intro-on'); target.classList.remove('logo-hide'); sub&&sub.classList.remove('logo-hide'); intro.remove(); };
   let skipped=false;
-  const go=()=>{ if(skipped) return; skipped=true; intro.classList.add('go'); box.style.transform=endT; document.body.classList.remove('intro-on'); setTimeout(finish,1150); };
+  const fitEnd=()=>{ // 移動先を「実際のロゴの SYA 文字」に正確に合わせる（フォント読み込み後の寸法で計算）
+    const start=box.style.transform; box.style.transition='none'; box.style.transform='none';
+    const ob=box.getBoundingClientRect(), gs=box.querySelector('.sya').getBoundingClientRect(), ts=target.querySelector('.sya').getBoundingClientRect();
+    box.style.transform=start; box.getBoundingClientRect(); box.style.transition='';
+    if(!gs.width||!ts.width) return endT;
+    const kk=ts.width/gs.width, tx=ts.left-(ob.left+kk*(gs.left-ob.left)), ty=ts.top-(ob.top+kk*(gs.top-ob.top));
+    return `translate(${tx}px,${ty}px) scale(${kk})`; };
+  const go=()=>{ if(skipped) return; skipped=true; intro.classList.add('go'); box.style.transform=fitEnd(); document.body.classList.remove('intro-on'); setTimeout(finish,1150); };
   requestAnimationFrame(()=>box.classList.remove('hold'));
   const t=setTimeout(go,1500);
   intro.addEventListener('click',()=>{ clearTimeout(t); go(); });
