@@ -908,7 +908,7 @@ function openModal(i, srcEl){
   if(first.complete&&first.naturalWidth) requestAnimationFrame(run); else { first.onload=()=>requestAnimationFrame(run); setTimeout(()=>{ if(!gal.classList.contains('ready')) done(); },1500); }
 }
 function updPg(){
-  const items=[...gTrack.children]; const L=gTrack.scrollLeft+8;
+  const items=[...gTrack.children]; const L=gTrack.scrollLeft+(parseFloat(getComputedStyle(gTrack).scrollPaddingLeft)||0)+8;
   let k=0; items.forEach((it,j)=>{ if(it.offsetLeft-gTrack.offsetLeft<=L) k=j; });
   if(gTrack.scrollLeft+gTrack.clientWidth>=gTrack.scrollWidth-4) k=items.length-1;
   document.getElementById('gal-pg').textContent=pad(k+1)+' / '+pad(items.length);
