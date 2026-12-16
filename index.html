@@ -7,7 +7,7 @@
 <meta name="description" content="Studio Yutaka Architects — 齋藤裕が主宰する建築設計事務所。日本とブータンを拠点に、プロダクトから公共建築まで、思考を設計する。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Quicksand:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Jost:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Quicksand:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Jost:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════
    色・書体の設定（ここを変えると全体が変わります）
@@ -75,7 +75,6 @@ body,.side,.fig,.modal-box{transition:background-color .6s ease,color .6s ease;}
 
 /* mobile header */
 .mhead{display:none;}
-.m-jp{display:none;}
 
 /* ════════════════════════════════
    MAIN
@@ -113,16 +112,19 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .filters{display:flex;flex-wrap:wrap;gap:6px 22px;margin:-20px 0 40px;font-family:var(--round);font-size:13px;letter-spacing:.1em;}
 .filters button{background:none;border:none;color:var(--gray);cursor:pointer;font:inherit;padding:2px 0;border-bottom:1px solid transparent;}
 .filters button.on,.filters button:hover{color:var(--ink);border-bottom-color:var(--accent);}
-.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px 40px;}
+.works{display:flex;flex-direction:column;gap:96px;max-width:1120px;}
 .work{cursor:none;}
-.work .fig-wrap{aspect-ratio:3/2;overflow:hidden;}
+.work .fig-wrap{aspect-ratio:16/9;overflow:hidden;}
 .work .fig{transition:opacity .4s;}
 .work:hover .fig{opacity:.88;}
-.work-cap{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:baseline;}
-.work-no{font-family:var(--mono);font-size:10px;color:var(--gray);letter-spacing:.1em;}
-.work-title{font-size:14px;font-weight:400;}
-.work-en{grid-column:2;font-family:var(--round);font-size:12px;color:var(--gray);letter-spacing:.04em;}
-.work-meta{grid-column:2;font-family:var(--mono);font-size:10px;color:var(--gray);letter-spacing:.08em;margin-top:2px;}
+/* 文字組み（big.dk 風：グロテスク体・番号／作品名／場所・年を一列で） */
+.work-cap{margin-top:18px;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.9fr);gap:4px 24px;align-items:baseline;font-family:'Inter',var(--jp);}
+.work-no{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--ink);letter-spacing:0;}
+.work-title{grid-column:2;font-size:20px;font-weight:500;line-height:1.35;letter-spacing:-.005em;color:var(--ink);}
+.work-en{grid-column:2;font-family:'Inter',sans-serif;font-size:14px;font-weight:400;color:var(--mid);letter-spacing:0;line-height:1.5;}
+.work-meta{grid-column:3;grid-row:1 / span 2;font-family:'Inter',var(--jp);font-size:13px;line-height:1.7;color:var(--gray);letter-spacing:0;text-align:right;}
+.work-meta span{display:block;}
+.work .work-idea{grid-column:2 / span 2;}
 .work.hide{display:none;}
 /* 一覧はすべて同じ大きさ・3:2 で整列（2026-12 散らし配置を廃止） */
 
@@ -210,17 +212,6 @@ footer .sns a:hover{color:var(--ink);}
 .gl i{display:block;width:1px;height:40px;background:var(--line);position:relative;}
 .gl i b{position:absolute;left:-3px;width:7px;height:1px;background:var(--warm);}
 
-/* ════ MODAL ════ */
-.modal{position:fixed;inset:0;z-index:300;background:rgba(30,30,28,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:32px;}
-.modal.open{display:flex;}
-.modal-box{background:var(--bg);width:100%;max-width:1180px;max-height:94vh;display:block;overflow-y:auto;overscroll-behavior:contain;animation:pop .45s cubic-bezier(.2,.8,.2,1);}
-@keyframes pop{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
-.m-left{display:flex;flex-direction:column;background:var(--bg);}
-.m-slides{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 120px);}
-.m-slide{position:absolute;inset:0;opacity:0;transition:opacity .4s;}
-.m-slide.on{opacity:1;}
-.m-cap{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;letter-spacing:.06em;padding:4px 10px;background:rgba(255,255,255,.9);color:var(--ink);border-left:2px solid var(--gray);}
-.m-cap.dw{border-left-color:var(--accent);}
 .prod .fig-wrap{position:relative;}
 .prod .fig-wrap{cursor:pointer;}
 .prod .pf{position:absolute;inset:0;opacity:0;transition:opacity .4s;}
@@ -230,28 +221,56 @@ footer .sns a:hover{color:var(--ink);}
 .prod:hover .pnav{opacity:1;}
 .prod .pcount{position:absolute;right:8px;bottom:8px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--mid);background:rgba(255,255,255,.9);padding:2px 6px;}
 @media(hover:none){.prod .pnav{opacity:1;}}
-.m-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--gray);}
-.m-nav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;color:var(--ink);}
-.m-nav button.on,.m-nav button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
-.m-nav .cap{margin-left:auto;}
-.m-body{padding:40px 48px 48px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px;}
-.m-main{min-width:0;}
-.m-side{min-width:0;}
-.m-side .m-thought{margin-top:0;}
-.m-type{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent);}
-.m-title{font-size:22px;font-weight:400;line-height:1.4;margin-top:6px;}
-.m-en{font-family:var(--round);font-size:13px;color:var(--gray);}
-.m-desc{font-size:13px;line-height:2.1;color:var(--mid);margin-top:20px;}
-.m-desc-en{font-family:var(--round);font-size:12px;line-height:1.9;color:var(--gray);margin-top:10px;}
-.m-thought{margin-top:24px;padding:16px 18px;background:var(--paper);border-left:2px solid var(--warm);font-size:12px;line-height:2;color:var(--mid);}
-.m-idea{display:block;font-size:14px;color:var(--ink);font-weight:500;margin-bottom:6px;line-height:1.8;}
 .work-idea{grid-column:2;display:block;margin-top:6px;font-size:11.5px;line-height:1.8;color:var(--ink);border-left:2px solid var(--accent);padding-left:8px;}
-.m-thought b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--warm);font-weight:400;margin-bottom:4px;}
-.m-data{margin-top:24px;display:grid;grid-template-columns:110px 1fr;font-size:12px;border-top:1px solid var(--line);}
-.m-data dt,.m-data dd{padding:7px 0;border-bottom:1px solid var(--line);}
-.m-data dt{font-family:var(--mono);font-size:10px;color:var(--gray);letter-spacing:.1em;}
-.m-x{position:fixed;top:20px;right:24px;width:42px;height:42px;border-radius:50%;border:none;background:var(--bg);font-size:16px;cursor:pointer;z-index:310;color:var(--ink);transition:transform .3s;}
-.m-x:hover{transform:rotate(90deg);}
+
+/* ════ WORKS ギャラリー（クリックで拡大 → 左右スクロール） ════ */
+.gal{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;flex-direction:column;}
+.gal.open{display:flex;}
+.gal-bar{display:flex;align-items:baseline;gap:20px;padding:22px 96px 14px 40px;font-family:'Inter',var(--jp);opacity:0;transition:opacity .5s .25s;}
+.gal.ready .gal-bar,.gal.ready .gal-ctl{opacity:1;}
+.gal-bar .no{font-size:13px;font-weight:500;}
+.gal-bar .t{font-size:18px;font-weight:500;color:var(--ink);}
+.gal-bar .e{font-size:13px;color:var(--gray);}
+.gal-x{position:absolute;top:16px;right:24px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:16px;cursor:pointer;color:var(--ink);transition:transform .3s;z-index:2;}
+.gal-x:hover{transform:rotate(90deg);}
+.gal-track{flex:1;display:flex;gap:24px;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:0 40px 20px;scroll-snap-type:x proximity;scroll-padding-inline:40px;overscroll-behavior:contain;scrollbar-width:thin;}
+.gal-item{position:relative;flex:0 0 auto;height:100%;scroll-snap-align:start;margin:0;}
+.gal-item img{width:auto;height:100%;max-width:none;object-fit:contain;}
+.gal-item.dw img{background:#fff;}
+.gal-item figcaption{position:absolute;left:0;bottom:-2px;transform:translateY(100%);font-family:'Inter',var(--jp);font-size:11px;color:var(--gray);padding-top:4px;}
+.gal-item.fl img{transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:0 0;}
+.gal-item:not(.first){opacity:0;transition:opacity .5s .3s;}
+.gal.ready .gal-item{opacity:1;}
+.gal-text{flex:0 0 min(520px,82vw);height:100%;overflow-y:auto;padding:0 8px 0 0;font-family:'Inter',var(--jp);scroll-snap-align:start;opacity:0;transition:opacity .5s .3s;}
+.gal.ready .gal-text{opacity:1;}
+.gal-text .ty{font-size:12px;color:var(--gray);}
+.gal-text h3{font-size:24px;font-weight:500;line-height:1.4;margin-top:6px;color:var(--ink);}
+.gal-text .en{font-size:15px;color:var(--mid);margin-top:2px;}
+.gal-text .pl{font-size:13px;color:var(--gray);margin-top:6px;}
+.gal-text .d{font-size:13.5px;line-height:2;color:var(--ink);margin-top:22px;}
+.gal-text .de{font-size:13px;line-height:1.75;color:var(--mid);margin-top:12px;}
+.gal-text .th{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.95;color:var(--mid);}
+.gal-text .th b{display:block;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.04em;margin-bottom:4px;}
+.gal-text .th strong{display:block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px;}
+.gal-text dl{margin-top:20px;display:grid;grid-template-columns:110px 1fr;font-size:12.5px;border-top:1px solid var(--line);}
+.gal-text dt,.gal-text dd{padding:7px 0;border-bottom:1px solid var(--line);}
+.gal-text dt{color:var(--gray);}
+.gal-ctl{display:flex;align-items:center;gap:14px;padding:6px 40px 22px;font-family:'Inter',sans-serif;font-size:12px;color:var(--gray);opacity:0;transition:opacity .5s .25s;}
+.gal-ctl button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer;}
+.gal-ctl button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.gal-ctl .pg{margin-left:auto;}
+.gal-ctl .hint{letter-spacing:.02em;}
+
+/* ════ 導入演出（社名が中央 → 左上へ） ════ */
+.intro{position:fixed;inset:0;z-index:2000;}
+body:not(.intro-on) .intro:empty{display:none;}
+.intro{background:var(--bg);transition:background-color .8s ease .1s;pointer-events:auto;}
+.intro.go{background:rgba(255,255,255,0);pointer-events:none;}
+.intro .ghost{position:fixed;margin:0;transform-origin:0 0;transition:transform 1.05s cubic-bezier(.65,0,.25,1),opacity .4s;}
+.intro .ghost.hold{opacity:0;}
+body.intro-on main,body.intro-on footer,body.intro-on .side>div>.menu,body.intro-on .clock,body.intro-on .gl{opacity:0;}
+main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
+.logo-hide{visibility:hidden;}
 
 /* ════ RESPONSIVE ════ */
 @media(max-width:1100px){
@@ -279,7 +298,6 @@ footer .sns a:hover{color:var(--ink);}
   main{margin-left:0;padding:76px 20px 0;}
   section{padding:72px 0 24px;}
   .works{grid-template-columns:1fr;gap:56px;}
-  .work,.works.filtered .work{grid-column:1 !important;margin-top:0 !important;}
   .work{cursor:pointer;}
   .cursor{display:none;}
   .prods{grid-template-columns:1fr 1fr;}
@@ -288,12 +306,19 @@ footer .sns a:hover{color:var(--ink);}
   .contact{grid-template-columns:1fr;}
   .news a,.news div{grid-template-columns:80px 1fr;}
   .news .k,.news .ar{display:none;}
-  .modal{padding:0;}
-  .modal-box{max-height:100vh;height:100vh;}
-  .m-slides{aspect-ratio:4/3;max-height:none;}
-  .m-body{grid-template-columns:1fr;padding:28px 22px 40px;}
-  .m-side .m-thought{margin-top:24px;}
   .gl{display:none;}
+  .works{gap:64px;}
+  .work-cap{grid-template-columns:36px minmax(0,1fr);}
+  .work-title{font-size:17px;}
+  .work-meta{grid-column:2;grid-row:auto;text-align:left;font-size:12px;}
+  .work .work-idea{grid-column:2;}
+  .gal-bar{padding:18px 70px 10px 20px;flex-wrap:wrap;gap:4px 12px;}
+  .gal-bar .t{font-size:15px;}
+  .gal-track{padding:0 20px 20px;gap:14px;scroll-padding-inline:20px;}
+  .gal-item{height:auto;align-self:center;}
+  .gal-item img{height:auto;max-height:62vh;width:auto;max-width:88vw;}
+  .gal-ctl{padding:6px 20px 18px;}
+  .gal-ctl .hint{display:none;}
 }
 @media(max-width:520px){
   .pillars,.prods{grid-template-columns:1fr;}
@@ -303,7 +328,8 @@ footer .sns a:hover{color:var(--ink);}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}.rv{opacity:1;transform:none;}}
 </style>
 </head>
-<body>
+<body class="intro-on">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.remove('intro-on');</script>
 
 <!-- ══════ MOBILE HEADER ══════ -->
 <header class="mhead">
@@ -478,25 +504,13 @@ footer .sns a:hover{color:var(--ink);}
 </main>
 
 <!-- ══════ MODAL ══════ -->
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <button class="m-x" id="m-x" aria-label="閉じる">✕</button>
-  <div class="modal-box">
-    <div class="m-left"><div class="m-slides" id="m-slides"></div><div class="m-nav" id="m-nav"></div></div>
-    <div class="m-body">
-      <div class="m-main">
-        <div class="m-type" id="m-type"></div>
-        <h3 class="m-title" id="m-title"></h3>
-        <div class="m-en" id="m-en"></div>
-        <p class="m-desc" id="m-desc"></p>
-        <p class="m-desc-en" id="m-desc-en"></p>
-      </div>
-      <div class="m-side">
-        <div class="m-thought" id="m-thought"></div>
-        <dl class="m-data" id="m-data"></dl>
-      </div>
-    </div>
-  </div>
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="作品ギャラリー">
+  <button class="gal-x" id="gal-x" aria-label="閉じる">✕</button>
+  <div class="gal-bar" id="gal-bar"></div>
+  <div class="gal-track" id="gal-track"></div>
+  <div class="gal-ctl"><button id="gal-prev" aria-label="前へ">‹</button><button id="gal-next" aria-label="次へ">›</button><span class="hint">スクロール・ドラッグで左右に移動 / Scroll to browse</span><span class="pg" id="gal-pg"></span></div>
 </div>
+<div class="intro" id="intro" aria-hidden="true"></div>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -751,9 +765,9 @@ PROJECTS.forEach((p,i)=>{
   el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i;
   el.innerHTML = `<div class="fig-wrap"><div class="fig"></div></div>
     <div class="work-cap"><span class="work-no">${pad(i+1)}</span><span class="work-title">${p.title}</span>
-    <span class="work-en">${p.en}</span><span class="work-meta">${p.type} — ${p.year} — ${p.place}</span>${p.idea?`<span class="work-idea">${p.idea}</span>`:''}</div>`;
+    <span class="work-en">${p.en}</span><span class="work-meta"><span>${p.place}</span><span>${p.type}</span><span>${p.year}</span></span>${p.idea?`<span class="work-idea">${p.idea}</span>`:''}</div>`;
   fillFig(el.querySelector('.fig'), p.images[0], p.dg);
-  el.addEventListener('click',()=>openModal(i));
+  el.addEventListener('click',()=>openModal(i, el.querySelector('.fig')));
   list.appendChild(el);
 });
 
@@ -856,40 +870,108 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* モバイル：メニューを押したら閉じる */
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
 
-/* ═══════════ モーダル ═══════════ */
-const modal=document.getElementById('modal');
+/* ═══════════ WORKS ギャラリー：クリックした写真が拡大 → 左右スクロール ═══════════ */
+const gal=document.getElementById('gal'), gTrack=document.getElementById('gal-track');
 let mi=0;
-function openModal(i){
-  const p=PROJECTS[i];
-  document.getElementById('m-type').textContent = p.type+' — '+p.year;
-  document.getElementById('m-title').textContent = p.title;
-  document.getElementById('m-en').textContent = p.en+' / '+p.place;
-  document.getElementById('m-desc').textContent = p.desc;
-  document.getElementById('m-desc-en').textContent = p.descEn;
-  document.getElementById('m-thought').innerHTML = '<b>THOUGHT — 建築思想</b>'+(p.idea?`<strong class="m-idea">${p.idea}</strong>`:'')+p.thought;
-  document.getElementById('m-data').innerHTML = p.data.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('');
-  const sl=document.getElementById('m-slides'), nv=document.getElementById('m-nav');
-  sl.innerHTML=''; nv.innerHTML='';
-  const imgs = p.images.length ? p.images : [''];
-  imgs.forEach((src,k)=>{
-    const s=document.createElement('div'); s.className='m-slide'+(k===0?' on':''); s.innerHTML='<div class="fig"></div>'+(capOf(src,p)?`<span class="m-cap${/_dg\./.test(src)?' dw':''}">${capOf(src,p)}</span>`:'');
-    fillFig(s.firstChild, src, p.dg); sl.appendChild(s);
-    const b=document.createElement('button'); b.textContent=k+1; if(k===0) b.className='on';
-    b.onclick=()=>{sl.querySelectorAll('.m-slide').forEach((x,j)=>x.classList.toggle('on',j===k));nv.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',j===k));};
-    nv.appendChild(b);
-  });
-  const cap=document.createElement('span'); cap.className='cap'; cap.textContent=pad(i+1)+' / '+pad(PROJECTS.length); nv.appendChild(cap);
-  mi=i; modal.classList.add('open'); document.querySelector('.modal-box').scrollTop=0; document.body.style.overflow='hidden';
+function openModal(i, srcEl){
+  const p=PROJECTS[i]; mi=i;
+  document.getElementById('gal-bar').innerHTML=`<span class="no">${pad(i+1)}</span><span class="t">${p.title}</span><span class="e">${p.en}</span>`;
+  const imgs=p.images.length?p.images:[];
+  const textPanel=`<section class="gal-text"><div class="ty">${p.type} — ${p.year}</div><h3>${p.title}</h3><div class="en">${p.en}</div><div class="pl">${p.place}</div>
+    <p class="d">${p.desc||''}</p><p class="de">${p.descEn||''}</p>
+    <div class="th"><b>建築思想 — Thought</b>${p.idea?`<strong>${p.idea}</strong>`:''}${p.thought||''}</div>
+    <dl>${(p.data||[]).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></section>`;
+  const fig=(src,k)=>`<figure class="gal-item${k===0?' first fl':''}${/_dg\./.test(src)?' dw':''}"><img src="${src}" alt="" decoding="async"><figcaption>${capOf(src,p)}</figcaption></figure>`;
+  let html='';
+  if(imgs.length){ html+=fig(imgs[0],0)+textPanel+imgs.slice(1).map((s,k)=>fig(s,k+1)).join(''); }
+  else { html+=`<figure class="gal-item first" style="aspect-ratio:4/3"><div class="fig" style="position:absolute;inset:0"></div></figure>`+textPanel; }
+  gTrack.innerHTML=html; gTrack.scrollLeft=0;
+  if(!imgs.length) fillFig(gTrack.querySelector('.fig'),'',p.dg);
+  gal.classList.remove('ready'); gal.classList.add('open'); document.body.style.overflow='hidden';
+  updPg(); gTrack.querySelectorAll('img').forEach(im=>im.addEventListener('load',updPg,{once:true}));
+  const first=gTrack.querySelector('.gal-item.first img');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done=()=>requestAnimationFrame(()=>gal.classList.add('ready'));
+  if(!first||!srcEl||reduce){ done(); return; }
+  const run=()=>{
+    const to=first.getBoundingClientRect(), fr=srcEl.getBoundingClientRect();
+    if(!to.width){ done(); return; }
+    // 一覧の枠（contain 表示）内で実際に写っている写真の範囲を求める
+    const r=first.naturalWidth/first.naturalHeight||16/9; let w=fr.width,h=w/r; if(h>fr.height){h=fr.height;w=h*r;}
+    const x=fr.left+(fr.width-w)/2, y=fr.top+(fr.height-h)/2;
+    first.style.transition='none';
+    first.style.transform=`translate(${x-to.left}px,${y-to.top}px) scale(${w/to.width},${h/to.height})`;
+    first.getBoundingClientRect();
+    first.style.transition=''; first.style.transform='';
+    done();
+  };
+  if(first.complete&&first.naturalWidth) requestAnimationFrame(run); else { first.onload=()=>requestAnimationFrame(run); setTimeout(()=>{ if(!gal.classList.contains('ready')) done(); },1500); }
 }
-function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('m-x').onclick=closeModal;
-modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
+function updPg(){
+  const items=[...gTrack.children]; const L=gTrack.scrollLeft+8;
+  let k=0; items.forEach((it,j)=>{ if(it.offsetLeft-gTrack.offsetLeft<=L) k=j; });
+  if(gTrack.scrollLeft+gTrack.clientWidth>=gTrack.scrollWidth-4) k=items.length-1;
+  document.getElementById('gal-pg').textContent=pad(k+1)+' / '+pad(items.length);
+}
+gTrack.addEventListener('scroll',updPg,{passive:true});
+function step(dir){
+  const items=[...gTrack.children], L=gTrack.scrollLeft, base=gTrack.offsetLeft+40*(innerWidth>860?1:.5);
+  const xs=items.map(it=>it.offsetLeft-base);
+  const t = dir>0 ? xs.find(x=>x>L+4) : [...xs].reverse().find(x=>x<L-4);
+  gTrack.scrollTo({left: t===undefined ? (dir>0?gTrack.scrollWidth:0) : Math.max(0,t), behavior:'smooth'});
+}
+document.getElementById('gal-prev').onclick=()=>step(-1);
+document.getElementById('gal-next').onclick=()=>step(1);
+/* 縦ホイールを横スクロールに */
+gTrack.addEventListener('wheel',e=>{
+  if(e.target.closest('.gal-text') && Math.abs(e.deltaY)>Math.abs(e.deltaX)){ const t=e.target.closest('.gal-text'); if(t.scrollHeight>t.clientHeight+2){ const atTop=t.scrollTop<=0, atEnd=t.scrollTop+t.clientHeight>=t.scrollHeight-1; if(!(e.deltaY<0&&atTop)&&!(e.deltaY>0&&atEnd)) return; } }
+  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ e.preventDefault(); gTrack.scrollLeft+=e.deltaY; }
+},{passive:false});
+/* マウスドラッグで左右に */
+let drag=null;
+gTrack.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.target.closest('.gal-text')) return; drag={x:e.clientX,l:gTrack.scrollLeft,m:false}; gTrack.style.scrollSnapType='none'; });
+addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>3) drag.m=true; gTrack.scrollLeft=drag.l-dx; });
+addEventListener('pointerup',()=>{ if(drag){ drag=null; gTrack.style.scrollSnapType=''; } });
+gTrack.addEventListener('dragstart',e=>e.preventDefault());
+function closeModal(){ gal.classList.remove('open','ready'); document.body.style.overflow=''; }
+document.getElementById('gal-x').onclick=closeModal;
 addEventListener('keydown',e=>{
-  if(!modal.classList.contains('open')) return;
+  if(!gal.classList.contains('open')) return;
   if(e.key==='Escape') closeModal();
-  if(e.key==='ArrowRight') openModal((mi+1)%PROJECTS.length);
-  if(e.key==='ArrowLeft') openModal((mi-1+PROJECTS.length)%PROJECTS.length);
+  if(e.key==='ArrowRight') step(1);
+  if(e.key==='ArrowLeft') step(-1);
 });
+
+/* ═══════════ 導入演出：社名が中央に現れ、左上のロゴ位置へ移動してサイトが開く ═══════════ */
+(function(){
+  const intro=document.getElementById('intro');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile=innerWidth<=860;
+  const target=mobile?document.querySelector('.mhead .logo-wrap'):document.getElementById('logo');
+  const sub=mobile?null:document.querySelector('.side .logo-sub');
+  if(reduce||!target){ document.body.classList.remove('intro-on'); intro.remove(); return; }
+  // 実際のロゴ（とカナ）を複製して中央に大きく置く
+  const box=document.createElement('div'); box.className='ghost hold';
+  const tr=target.getBoundingClientRect();
+  let br=tr;
+  const c1=target.cloneNode(true); c1.removeAttribute('id'); c1.classList.remove('logo-hide'); box.appendChild(c1);
+  if(mobile){ box.classList.add('mhead'); Object.assign(box.style,{display:'block',height:'auto',padding:'0',background:'none',inset:'auto',zIndex:'auto'}); }
+  if(sub){ const c2=sub.cloneNode(true); c2.querySelector('.bp-toggle')?.remove(); box.appendChild(c2); const sr=sub.getBoundingClientRect(); br={left:Math.min(tr.left,sr.left),top:tr.top,right:Math.max(tr.right,sr.right),bottom:sr.bottom}; br.width=br.right-br.left; br.height=br.bottom-br.top; }
+  box.style.left=br.left+'px'; box.style.top=br.top+'px';
+  intro.appendChild(box);
+  const g=box.getBoundingClientRect(); const k=br.width/g.width; const endT=`scale(${k})`;
+  target.classList.add('logo-hide'); sub&&sub.classList.add('logo-hide');
+  const sc=Math.min((innerWidth*(mobile?.82:.5))/g.width, (innerHeight*.4)/g.height);
+  const dx=innerWidth/2-(br.left+g.width*sc/2), dy=innerHeight/2-(br.top+g.height*sc/2);
+  box.style.transition='none'; box.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
+  box.getBoundingClientRect(); box.style.transition='';
+  const finish=()=>{ if(!intro.isConnected) return; document.body.classList.remove('intro-on'); target.classList.remove('logo-hide'); sub&&sub.classList.remove('logo-hide'); intro.remove(); };
+  let skipped=false;
+  const go=()=>{ if(skipped) return; skipped=true; intro.classList.add('go'); box.style.transform=endT; document.body.classList.remove('intro-on'); setTimeout(finish,1150); };
+  requestAnimationFrame(()=>box.classList.remove('hold'));
+  const t=setTimeout(go,1500);
+  intro.addEventListener('click',()=>{ clearTimeout(t); go(); });
+})();
 
 /* フォーム未設定時の案内 */
 function alertless(f){ f.querySelector('.form-msg').textContent='※ 送信先が未設定です。form の action に Formspree 等の URL を入力してください。'; }
