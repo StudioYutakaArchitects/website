@@ -956,7 +956,7 @@ addEventListener('keydown',e=>{
   let br=tr;
   const c1=target.cloneNode(true); c1.removeAttribute('id'); c1.classList.remove('logo-hide'); box.appendChild(c1);
   if(mobile){ box.classList.add('mhead'); Object.assign(box.style,{display:'block',height:'auto',padding:'0',background:'none',inset:'auto',zIndex:'auto'}); }
-  if(sub){ const c2=sub.cloneNode(true); c2.querySelector('.bp-toggle')?.remove(); box.appendChild(c2); const sr=sub.getBoundingClientRect(); br={left:Math.min(tr.left,sr.left),top:tr.top,right:Math.max(tr.right,sr.right),bottom:sr.bottom}; br.width=br.right-br.left; br.height=br.bottom-br.top; }
+  if(sub){ const c2=sub.cloneNode(true); const bt=c2.querySelector('.bp-toggle'); if(bt){ bt.removeAttribute('id'); bt.style.visibility='hidden'; } box.appendChild(c2); const sr=sub.getBoundingClientRect(); br={left:Math.min(tr.left,sr.left),top:tr.top,right:Math.max(tr.right,sr.right),bottom:sr.bottom}; br.width=br.right-br.left; br.height=br.bottom-br.top; }
   box.style.left=br.left+'px'; box.style.top=br.top+'px';
   intro.appendChild(box);
   const g=box.getBoundingClientRect(); const k=br.width/g.width; const endT=`scale(${k})`;
