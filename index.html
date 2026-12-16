@@ -99,7 +99,7 @@ section{padding:96px 0 40px;}
 .hero-cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:12px;}
 .hero-cap .t{font-weight:400;}
 .hero-cap .n{font-family:var(--mono);font-size:10px;color:var(--gray);letter-spacing:.12em;}
-.hero-copy{position:absolute;left:28px;bottom:24px;font-family:var(--round);color:var(--ink);font-size:clamp(14px,1.6vw,20px);letter-spacing:.1em;background:rgba(250,248,244,.86);padding:6px 14px;pointer-events:none;}
+.hero-copy{position:absolute;left:28px;bottom:24px;font-family:var(--round);color:var(--ink);font-size:clamp(14px,1.6vw,20px);letter-spacing:.1em;line-height:1.2;background:rgba(250,248,244,.86);padding:8px 6px 8px 8px;pointer-events:none;} /* 背景の白は文字の約2mm（8px）外側まで */
 body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 
 /* ════ 図（写真 or ダイアグラム）共通 ════ */
@@ -112,19 +112,11 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .filters{display:flex;flex-wrap:wrap;gap:6px 22px;margin:-20px 0 40px;font-family:var(--round);font-size:13px;letter-spacing:.1em;}
 .filters button{background:none;border:none;color:var(--gray);cursor:pointer;font:inherit;padding:2px 0;border-bottom:1px solid transparent;}
 .filters button.on,.filters button:hover{color:var(--ink);border-bottom-color:var(--accent);}
-.works{display:flex;flex-direction:column;gap:96px;max-width:1120px;}
-.work{cursor:none;}
-.work .fig-wrap{aspect-ratio:16/9;overflow:hidden;}
-.work .fig{transition:opacity .4s;}
-.work:hover .fig{opacity:.88;}
-/* 文字組み（big.dk 風：グロテスク体・番号／作品名／場所・年を一列で） */
-.work-cap{margin-top:18px;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.9fr);gap:4px 24px;align-items:baseline;font-family:'Inter',var(--jp);}
-.work-no{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--ink);letter-spacing:0;}
-.work-title{grid-column:2;font-size:20px;font-weight:500;line-height:1.35;letter-spacing:-.005em;color:var(--ink);}
-.work-en{grid-column:2;font-family:'Inter',sans-serif;font-size:14px;font-weight:400;color:var(--mid);letter-spacing:0;line-height:1.5;}
-.work-meta{grid-column:3;grid-row:1 / span 2;font-family:'Inter',var(--jp);font-size:13px;line-height:1.7;color:var(--gray);letter-spacing:0;text-align:right;}
-.work-meta span{display:block;}
-.work .work-idea{grid-column:2 / span 2;}
+.works{display:flex;flex-direction:column;gap:88px;}
+.work{cursor:auto;}
+.work,.prod{scroll-margin-top:28px;}
+.work-cap{margin-top:14px;font-family:'Inter',var(--jp);}
+.work-title{font-size:20px;font-weight:500;line-height:1.35;letter-spacing:-.005em;color:var(--ink);}
 .work.hide{display:none;}
 /* 一覧はすべて同じ大きさ・3:2 で整列（2026-12 散らし配置を廃止） */
 
@@ -221,36 +213,32 @@ footer .sns a:hover{color:var(--ink);}
 .prod:hover .pnav{opacity:1;}
 .prod .pcount{position:absolute;right:8px;bottom:8px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--mid);background:rgba(255,255,255,.9);padding:2px 6px;}
 @media(hover:none){.prod .pnav{opacity:1;}}
-.work-idea{grid-column:2;display:block;margin-top:6px;font-size:11.5px;line-height:1.8;color:var(--ink);border-left:2px solid var(--accent);padding-left:8px;}
+/* (旧) */.work-idea{grid-column:2;display:block;margin-top:6px;font-size:11.5px;line-height:1.8;color:var(--ink);border-left:2px solid var(--accent);padding-left:8px;}
 
-/* ════ WORKS：写真をクリック → その行で横スクロール（ウィンドウは開かない） ════ */
-.w-row{display:none;}
-.work.open .fig-wrap{display:none;}
-.work.open{cursor:auto;}
-.work.open .w-row{display:block;}
-.w-track{display:flex;gap:20px;align-items:stretch;height:min(72vh,680px);overflow-x:auto;overflow-y:hidden;margin-right:-48px;padding-right:48px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin;cursor:grab;}
-.w-track.drag{cursor:grabbing;scroll-snap-type:none;}
-.w-item{position:relative;flex:0 0 auto;height:100%;margin:0;scroll-snap-align:start;}
-.w-item img{width:auto;height:100%;max-width:none;object-fit:contain;pointer-events:none;}
+/* ════ WORKS：各行がそのまま横スクロール（ホイールで左右に動く・クリック不要） ════ */
+.w-track{display:flex;gap:24px;align-items:stretch;height:min(80vh,820px);overflow-x:auto;overflow-y:hidden;margin-right:-48px;padding-right:48px;overscroll-behavior-x:contain;scrollbar-width:thin;cursor:grab;}
+.w-track.drag{cursor:grabbing;}
+.w-item{position:relative;flex:0 0 auto;height:100%;margin:0;}
+.w-item img{width:auto;height:100%;max-width:none;object-fit:contain;pointer-events:none;user-select:none;}
 .w-item.dw img{background:#fff;}
-.w-item.first img{transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:0 0;}
-.w-item:not(.first),.w-text{opacity:0;transition:opacity .5s .25s;}
-.work.ready .w-item,.work.ready .w-text{opacity:1;}
+.w-item.ph{aspect-ratio:4/3;}
 .w-item figcaption{position:absolute;left:0;bottom:6px;font-family:'Inter',var(--jp);font-size:11px;color:var(--mid);background:rgba(255,255,255,.88);padding:2px 8px;}
-.w-text{flex:0 0 min(500px,82vw);height:100%;overflow-y:auto;padding-right:8px;font-family:'Inter',var(--jp);scroll-snap-align:start;cursor:auto;}
-.w-text .d{font-size:13.5px;line-height:2;color:var(--ink);}
-.w-text .de{font-size:13px;line-height:1.75;color:var(--mid);margin-top:12px;}
-.w-text .th{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.95;color:var(--mid);}
-.w-text .th b{display:block;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.04em;margin-bottom:4px;}
-.w-text .th strong{display:block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px;}
-.w-text dl{margin-top:20px;display:grid;grid-template-columns:110px 1fr;font-size:12.5px;border-top:1px solid var(--line);}
-.w-text dt,.w-text dd{padding:7px 0;border-bottom:1px solid var(--line);}
-.w-text dt{color:var(--gray);}
-.w-ctl{display:flex;align-items:center;gap:12px;margin-top:12px;font-family:'Inter',sans-serif;font-size:12px;color:var(--gray);}
-.w-ctl button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;}
-.w-ctl button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
-.w-ctl .pg{margin-left:auto;}
-.w-ctl .w-close{width:auto;border-radius:20px;padding:0 14px;font-size:12px;}
+/* データシート（画像の横） */
+.w-sheet{flex:0 0 min(460px,82vw);height:100%;overflow-y:auto;padding:0 8px 0 0;margin:0;font-family:'Inter',var(--jp);cursor:auto;}
+.w-sheet .sh-h{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--ink);}
+.w-sheet dl{display:grid;grid-template-columns:118px 1fr;font-size:12.5px;line-height:1.6;}
+.w-sheet dt,.w-sheet dd{padding:8px 0;border-bottom:1px solid var(--line);}
+.w-sheet dt{color:var(--gray);font-size:11.5px;}
+.w-sheet dd{color:var(--ink);}
+.w-sheet .idea{font-size:14px;font-weight:500;line-height:1.7;}
+.w-sheet .d{font-size:13px;line-height:2;color:var(--ink);margin-top:18px;}
+.w-sheet .de{font-size:12.5px;line-height:1.75;color:var(--mid);margin-top:10px;}
+.w-sheet .th{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.95;color:var(--mid);}
+.w-sheet .th b{display:block;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.04em;margin-bottom:4px;}
+.w-foot{display:flex;align-items:center;gap:16px;margin-top:14px;}
+.w-foot .work-title{flex:1;min-width:0;}
+.w-foot button{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;}
+.w-foot button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
 
 /* ════ 導入演出（社名が中央 → 左上へ） ════ */
 .intro{position:fixed;inset:0;z-index:2000;}
@@ -299,15 +287,12 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
   .news .k,.news .ar{display:none;}
   .gl{display:none;}
   .works{gap:64px;}
-  .work-cap{grid-template-columns:36px minmax(0,1fr);}
   .work-title{font-size:17px;}
-  .work-meta{grid-column:2;grid-row:auto;text-align:left;font-size:12px;}
-  .work .work-idea{grid-column:2;}
-  .w-track{height:auto;margin-right:-20px;padding-right:20px;gap:12px;}
-  .w-item{height:auto;align-self:center;}
-  .w-item img{height:auto;max-height:60vh;width:auto;max-width:86vw;}
-  .w-text{height:auto;max-height:70vh;align-self:stretch;}
-  .w-ctl .hint{display:none;}
+  .work,.prod{scroll-margin-top:76px;}
+  .w-track{height:64vw;margin-right:-20px;padding-right:20px;gap:12px;scroll-snap-type:x mandatory;}
+  .w-item,.w-sheet{scroll-snap-align:start;}
+  .w-item.ph{width:86vw;height:100%;aspect-ratio:auto;}
+  .w-sheet{flex-basis:82vw;}
 }
 @media(max-width:520px){
   .pillars,.prods{grid-template-columns:1fr;}
@@ -380,7 +365,7 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
   <!-- ══════ THOUGHT ══════ -->
   <section id="thought">
     <div class="sec-head rv"><span class="sec-en">Thought</span><span class="sec-jp">思考</span></div>
-    <p class="thought-main rv">かたちの奥にある、<em>思考</em>をお届けします。</p>
+    <p class="thought-main rv">かたちの奥にある、<em>思考</em>をお届けします</p>
     <p class="thought-lead rv">建物は完成した瞬間から、使う人や時間によって意味を変えていきます。だから私たちは「かたち」そのものよりも、そのかたちに至った問いと手順を大切にしています。図面、現場写真、そして思考のダイアグラム。このサイトでは、それらを並べて見ていただけるようにしました。</p>
     <div class="formula rv">
       形態は機能に従う、<b>機能は振舞に従う</b>、<b>振舞は形態に従う</b>。<b>振舞は環境に影響される</b>。
@@ -745,19 +730,51 @@ const pad = n => String(n).padStart(2,'0');
 const list = document.getElementById('works-list');
 PROJECTS.forEach((p,i)=>{
   const el = document.createElement('article');
-  el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i;
-  el.innerHTML = `<div class="fig-wrap"><div class="fig"></div></div>
-    <div class="work-cap"><span class="work-no">${pad(i+1)}</span><span class="work-title">${p.title}</span>
-    <span class="work-en">${p.en}</span><span class="work-meta"><span>${p.place}</span><span>${p.type}</span><span>${p.year}</span></span>${p.idea?`<span class="work-idea">${p.idea}</span>`:''}</div>`;
-  el.insertAdjacentHTML('afterbegin','<div class="w-row"></div>');
-  fillFig(el.querySelector('.fig'), p.images[0], p.dg);
-  el.querySelector('.fig-wrap').addEventListener('click',()=>openWork(i));
+  el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i; el.id='work-'+p.id;
+  const imgs=p.images||[];
+  const fig=(src,k)=>`<figure class="w-item${/_dg\./.test(src)?' dw':''}"><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`;
+  const sheet=`<section class="w-sheet"><div class="sh-h">DATA SHEET — データシート</div><dl>
+    <dt>No.</dt><dd>${pad(i+1)}</dd>
+    <dt>英名 / Title</dt><dd>${p.en}</dd>
+    <dt>種別 / Type</dt><dd>${p.type}</dd>
+    <dt>場所 / Location</dt><dd>${p.place}</dd>
+    <dt>年 / Year</dt><dd>${p.year}</dd>
+    ${p.idea?`<dt>思想 / Idea</dt><dd class="idea">${p.idea}</dd>`:''}
+    ${(p.data||[]).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>
+    <p class="d">${p.desc||''}</p><p class="de">${p.descEn||''}</p>
+    ${p.thought?`<div class="th"><b>建築思想 — Thought</b>${p.thought}</div>`:''}</section>`;
+  const items = imgs.length ? fig(imgs[0],0)+sheet+imgs.slice(1).map((x,k)=>fig(x,k+1)).join('')
+                            : `<figure class="w-item ph"><div class="fig" style="position:absolute;inset:0"></div></figure>`+sheet;
+  el.innerHTML=`<div class="w-track">${items}</div><div class="w-foot"><span class="work-title">${p.title}</span><button class="w-prev" aria-label="前へ">‹</button><button class="w-next" aria-label="次へ">›</button></div>`;
+  if(!imgs.length) fillFig(el.querySelector('.fig'),'',p.dg);
   list.appendChild(el);
+  setupTrack(el);
 });
+function setupTrack(el){
+  const tr=el.querySelector('.w-track');
+  const step=d=>{ const xs=[...tr.children].map(it=>it.offsetLeft-tr.offsetLeft), L=tr.scrollLeft; const t=d>0?xs.find(x=>x>L+4):[...xs].reverse().find(x=>x<L-4); tr.scrollTo({left:t===undefined?(d>0?tr.scrollWidth:0):Math.max(0,t),behavior:'smooth'}); };
+  el.querySelector('.w-prev').onclick=()=>step(-1); el.querySelector('.w-next').onclick=()=>step(1);
+  // 枠内にカーソルがあれば、ホイールの上下で左右に動く（端まで来たらページの縦スクロールに戻る）
+  tr.addEventListener('wheel',e=>{
+    if(e.ctrlKey) return;
+    const dy=e.deltaY, dx=e.deltaX;
+    if(Math.abs(dx)>Math.abs(dy)) return; // トラックパッドの横スワイプはそのまま
+    const sh=e.target.closest('.w-sheet');
+    if(sh && sh.scrollHeight>sh.clientHeight+2){ const top=sh.scrollTop<=0, end=sh.scrollTop+sh.clientHeight>=sh.scrollHeight-1; if((dy>0&&!end)||(dy<0&&!top)) return; }
+    const max=tr.scrollWidth-tr.clientWidth;
+    const unit = e.deltaMode===1?32:(e.deltaMode===2?tr.clientWidth:1);
+    if((dy>0 && tr.scrollLeft<max-1) || (dy<0 && tr.scrollLeft>1)){ e.preventDefault(); tr.scrollLeft+=dy*unit; }
+  },{passive:false});
+  // マウスドラッグでも左右に
+  let dr=null;
+  tr.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.target.closest('.w-sheet')) return; dr={x:e.clientX,l:tr.scrollLeft}; tr.classList.add('drag'); });
+  addEventListener('pointermove',e=>{ if(dr) tr.scrollLeft=dr.l-(e.clientX-dr.x); });
+  addEventListener('pointerup',()=>{ if(dr){ dr=null; tr.classList.remove('drag'); } });
+}
 
 const prodList = document.getElementById('prod-list');
 PRODUCTS.forEach(p=>{
-  const el=document.createElement('div'); el.className='prod rv';
+  const el=document.createElement('div'); el.className='prod rv'; el.id='prod-'+p.dg;
   const n=p.imgs.length;
   el.innerHTML=`<div class="fig-wrap">${p.imgs.map((_,k)=>`<div class="fig pf${k===0?' on':''}"></div>`).join('')}${n>1?`<button class="pnav prev" aria-label="前の画像">‹</button><button class="pnav next" aria-label="次の画像">›</button><span class="pcount">1 / ${n}</span>`:''}</div><h4>${p.title}</h4><div class="en">${p.en}</div><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
   const figs=el.querySelectorAll('.pf'); figs.forEach((f,k)=>fillFig(f,p.imgs[k],p.dg));
@@ -770,15 +787,20 @@ PRODUCTS.forEach(p=>{
 document.querySelectorAll('[data-dg]').forEach(el=>fillFig(el, el.dataset.img, el.dataset.dg));
 
 /* HERO スライド */
-const heroItems = PROJECTS.filter(p=>p.hero);
+// すべての作品（WORKS）とプロダクトの1枚目を順に表示。クリックでその作品・プロダクトの位置へ移動
+const heroItems = [...PROJECTS.map(p=>({title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
+                   ...PRODUCTS.map(p=>({title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
 const hero = document.getElementById('hero');
-heroItems.forEach((p,i)=>{
+heroItems.forEach((it,i)=>{
   const s=document.createElement('div'); s.className='hero-slide'+(i===0?' on':'');
-  s.innerHTML='<div class="fig"></div>'; fillFig(s.firstChild, p.images.find(x=>!/_dg\./.test(x))||p.images[0], p.dg);
-  s.style.cursor='pointer'; s.onclick=()=>{ const w=document.querySelector(`.work[data-i="${PROJECTS.indexOf(p)}"]`); if(w){ w.classList.remove('hide'); w.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>openWork(PROJECTS.indexOf(p)),500);} };
+  s.innerHTML='<div class="fig"></div>'; fillFig(s.firstChild, it.img, it.dg);
+  s.style.cursor='pointer';
+  s.onclick=()=>{ const t=document.getElementById(it.target); if(!t) return;
+    if(t.classList.contains('hide')) document.querySelector('#filters [data-f="all"]').click();
+    t.scrollIntoView({behavior:'smooth',block:'start'}); };
   hero.appendChild(s);
 });
-const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent='かたちの奥にある、思考をお届けします。'; hero.appendChild(copy);
+const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent='かたちの奥にある、思考をお届けします'; hero.appendChild(copy);
 let hi=0;
 function setHero(n){
   const slides=hero.querySelectorAll('.hero-slide');
@@ -802,15 +824,7 @@ const cur=document.getElementById('cursor'), curFig=document.getElementById('cur
 let cx=0,cy=0,tx=0,ty=0, curKey=null;
 document.addEventListener('mousemove',e=>{tx=e.clientX+130;ty=e.clientY-40;});
 (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop);})();
-list.addEventListener('mouseover',e=>{
-  const w=e.target.closest('.work'); if(!w) return;
-  if(w.classList.contains('open')){ cur.classList.remove('on'); return; }
-  const p=PROJECTS[w.dataset.i];
-  if(curKey!==p.id){ curKey=p.id; fillFig(curFig, p.images[1], p.dg); }
-  cur.classList.add('on');
-});
-list.addEventListener('mouseleave',()=>cur.classList.remove('on'));
-list.addEventListener('mouseout',e=>{ if(!e.relatedTarget || !e.relatedTarget.closest('.work')) cur.classList.remove('on'); });
+/* WORKS は各行が横スクロールになったため、カーソル追従プレビューは使わない */
 
 /* ═══════════ 遊び②：ロゴの文字がふわっと逃げる ═══════════ */
 document.querySelectorAll('#logo .full>span, #logo .sya b').forEach(sp=>{
@@ -854,47 +868,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* モバイル：メニューを押したら閉じる */
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
-
-/* ═══════════ WORKS：写真をクリックすると、その行が横スクロールに切り替わる ═══════════ */
-function openWork(i){
-  const el=document.querySelector(`.work[data-i="${i}"]`); if(!el) return;
-  if(el.classList.contains('open')) return;
-  document.querySelectorAll('.work.open').forEach(w=>closeWork(w));
-  const p=PROJECTS[i], imgs=p.images||[];
-  const srcEl=el.querySelector('.fig'), fr=srcEl.getBoundingClientRect();
-  const text=`<section class="w-text"><p class="d">${p.desc||''}</p><p class="de">${p.descEn||''}</p>
-    <div class="th"><b>建築思想 — Thought</b>${p.idea?`<strong>${p.idea}</strong>`:''}${p.thought||''}</div>
-    <dl>${(p.data||[]).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></section>`;
-  const fig=(src,k)=>`<figure class="w-item${k===0?' first':''}${/_dg\./.test(src)?' dw':''}"><img src="${src}" alt="" decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`;
-  const items = imgs.length ? fig(imgs[0],0)+text+imgs.slice(1).map((x,k)=>fig(x,k+1)).join('')
-                            : `<figure class="w-item first" style="aspect-ratio:4/3"><div class="fig" style="position:absolute;inset:0"></div></figure>`+text;
-  const row=el.querySelector('.w-row');
-  row.innerHTML=`<div class="w-track">${items}</div><div class="w-ctl"><button class="w-prev" aria-label="前へ">‹</button><button class="w-next" aria-label="次へ">›</button><span class="hint">ドラッグ・横スクロールで移動 / Drag or scroll sideways</span><span class="pg"></span><button class="w-close">閉じる / Close</button></div>`;
-  if(!imgs.length) fillFig(row.querySelector('.fig'),'',p.dg);
-  const tr=row.querySelector('.w-track'), pg=row.querySelector('.pg');
-  const upd=()=>{ const its=[...tr.children], L=tr.scrollLeft+8; let k=0; its.forEach((it,j)=>{ if(it.offsetLeft-tr.offsetLeft<=L) k=j; }); if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4) k=its.length-1; pg.textContent=pad(k+1)+' / '+pad(its.length); };
-  const step=d=>{ const xs=[...tr.children].map(it=>it.offsetLeft-tr.offsetLeft), L=tr.scrollLeft; const t=d>0?xs.find(x=>x>L+4):[...xs].reverse().find(x=>x<L-4); tr.scrollTo({left:t===undefined?(d>0?tr.scrollWidth:0):Math.max(0,t),behavior:'smooth'}); };
-  row.querySelector('.w-prev').onclick=()=>step(-1); row.querySelector('.w-next').onclick=()=>step(1);
-  row.querySelector('.w-close').onclick=()=>closeWork(el);
-  tr.addEventListener('scroll',upd,{passive:true}); tr.querySelectorAll('img').forEach(im=>im.addEventListener('load',upd,{once:true}));
-  // マウスドラッグで左右に
-  let dr=null;
-  tr.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.target.closest('.w-text')) return; dr={x:e.clientX,l:tr.scrollLeft}; tr.classList.add('drag'); });
-  addEventListener('pointermove',e=>{ if(dr) tr.scrollLeft=dr.l-(e.clientX-dr.x); });
-  addEventListener('pointerup',()=>{ if(dr){ dr=null; tr.classList.remove('drag'); } });
-  el.classList.add('open'); el.classList.remove('ready'); upd();
-  // クリックした写真が、その場で大きくなる
-  const first=row.querySelector('.w-item.first img');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const done=()=>requestAnimationFrame(()=>{ el.classList.add('ready'); upd(); });
-  const run=()=>{ const to=first.getBoundingClientRect(); if(!to.width){done();return;}
-    const r=first.naturalWidth/first.naturalHeight||16/9; let w=fr.width,h=w/r; if(h>fr.height){h=fr.height;w=h*r;}
-    const x=fr.left+(fr.width-w)/2, y=fr.top+(fr.height-h)/2;
-    first.style.transition='none'; first.style.transform=`translate(${x-to.left}px,${y-to.top}px) scale(${w/to.width},${h/to.height})`;
-    first.getBoundingClientRect(); first.style.transition=''; first.style.transform=''; done(); };
-  if(!first||reduce) done(); else if(first.complete&&first.naturalWidth) requestAnimationFrame(run); else { first.onload=()=>requestAnimationFrame(run); setTimeout(()=>{ if(!el.classList.contains('ready')) done(); },1500); }
-}
-function closeWork(el){ el.classList.remove('open','ready'); el.querySelector('.w-row').innerHTML=''; }
 
 /* ═══════════ 導入演出：社名が中央に現れ、左上のロゴ位置へ移動してサイトが開く ═══════════ */
 (function(){
