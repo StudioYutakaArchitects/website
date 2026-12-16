@@ -518,7 +518,7 @@ const PROJECTS = [
     descEn:'With neither site nor inventory fixed, the project started as a template that can absorb “minor adjustments” once a site is chosen. A symmetrical plan that can be mirrored, a floor raised 1.5 m above recent flood levels and adjustable by the number of steps, and a double brick skin protecting supplies from temperature, humidity, rockfall and pests. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
     thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
-    images:['images/tsw-1.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5.jpg','images/tsw-2_dg.jpg','images/tsw-6_dg.jpg','images/tsw-7_dg.jpg','images/tsw-8_dg.jpg','images/tsw-9_dg.jpg','images/tsw-10_dg.jpg','images/tsw-11_dg.jpg']
+    images:['images/tsw-1.jpg','images/tsw-2.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5_dg.jpg','images/tsw-6_dg.jpg','images/tsw-7_dg.jpg','images/tsw-8_dg.jpg','images/tsw-9_dg.jpg','images/tsw-10.jpg']
   },
   {
     id:'omsaal', cat:'built', dg:'omsaal', idea:'街の潜在的な要素を、人工地盤と小屋で都市に結び直す。',
@@ -617,7 +617,7 @@ const PROJECTS = [
     descEn:'Part of a renovation for important government guests: a modern interior that keeps the existing fabric while improving cleaning, fixtures and windows.',
     thought:'小さな改修ほど、毎日使う人の振舞いを丁寧に観察する。',
     data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
-    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3.jpg','images/idmt-4_dg.jpg','images/idmt-5_dg.jpg']
+    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4_dg.jpg']
   },
   {
     id:'liminal', cat:'research', dg:'liminal', idea:'規制は文化を固定する枠ではなく、生み出す条件になりうる。',
@@ -634,17 +634,17 @@ const PROJECTS = [
 
 /* 図面・ダイアグラムのキャプション（ファイル名 → 種類）。_dg 以外は竣工・研究・PILは「写真」、それ以外は「パース」と表示 */
 const CAPS = {
-  'tsw-2_dg':'ダイアグラム（平面構成）','tsw-6_dg':'3Dアイソメトリック','tsw-7_dg':'平面図（実施設計）','tsw-8_dg':'立面図（北）','tsw-9_dg':'断面図','tsw-10_dg':'断面図（計画初期・浸水高の検討）','tsw-11_dg':'構造ダイアグラム（分解アイソメ）',
+  'tsw-5_dg':'平面図','tsw-6_dg':'アクソメ（完成形）','tsw-7_dg':'構造ダイアグラム','tsw-8_dg':'概念図','tsw-9_dg':'展開図（着彩）','tsw-10':'棚のイメージ',
   'omsaal-8_dg':'平面図（1F〜3F）S=1/300','omsaal-9_dg':'南立面図 S=1/200','omsaal-10_dg':'A-A\u2019断面図 S=1/200','omsaal-11_dg':'B-B\u2019断面図 S=1/200',
   'psh-2_dg':'ダイアグラム（ボイドと視線）','psh-5_dg':'2F平面図','psh-6_dg':'平面構成図（GFL／1・2FL）',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
   'syc-2_dg':'ダイアグラム（図と地）','syc-3_dg':'配置図・平面図（基本計画）','syc-4_dg':'平面図（着彩）',
   'faith-6_dg':'断面図','faith-7_dg':'比較図（従来の集合住宅と本提案／GFL・1FL）',
   'pil-2_dg':'スクールモジュール平面図','pil-5_dg':'調査対象校の位置図','pil-6_dg':'配置検討スケッチ',
-  'kyc-3_dg':'配置図・平面図','idmt-4_dg':'計画シート（パース・平面図）','idmt-5_dg':'平面パース',
+  'kyc-3_dg':'配置図・平面図','idmt-3_dg':'既存平面図','idmt-4_dg':'平面パース（モデル）',
   'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype_dg':'図面','shelf_dg':'図面'
 };
-const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; if(/_dg$/.test(k)) return CAPS[k]||'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?'写真':'パース'; };
+const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; if(CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return '図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?'写真':'パース'; };
 
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
