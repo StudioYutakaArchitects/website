@@ -43,3 +43,9 @@
 | kyc-3_dg | 配置図・平面図 | IDD\RCSC活動報告\Kabesa Youth Centre_yutaka-Layout1.pdf |
 | idmt-4_dg / idmt-5_dg | 計画シート／平面パース | IDD\IDMT\Layout\ |
 | toype_dg / shelf_dg | プロダクト図面（ホバーで表示） | 個人\TOYpe Stand\図面／IDD\TSW\10_Shelf |
+
+## 2026-12-16 差し替え（TSW・IDMT）
+ユーザーが 個人\建築事務所HP\TSW・IDMT に番号を振った順に掲載。
+- tsw-1〜4（写真）、tsw-5_dg 平面図、tsw-6_dg アクソメ、tsw-7_dg 構造ダイアグラム、tsw-8_dg 概念図、tsw-9_dg 展開図、tsw-10 棚のイメージ
+- idmt-1〜2（写真）、idmt-3_dg 既存平面図、idmt-4_dg 平面パース
+※ 上の表にある旧 tsw-*・idmt-* のファイルは置き換え済み。
