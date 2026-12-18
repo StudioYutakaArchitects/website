@@ -252,6 +252,14 @@ body:not(.intro-on) .intro:empty{display:none;}
 .intro .ghost.hold{opacity:0;}
 body.intro-on main,body.intro-on footer,body.intro-on .side>div>.menu,body.intro-on .clock,body.intro-on .gl{opacity:0;}
 main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
+/* JP / EN 切り替え */
+.lang{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gray);display:flex;align-items:center;gap:6px;transition:opacity .9s ease;}
+.lang button{background:none;border:0;padding:2px 0;font:inherit;letter-spacing:inherit;color:var(--gray);cursor:pointer;border-bottom:1px solid transparent;}
+.lang button:hover{color:var(--ink);}
+.lang button.on{color:var(--accent);border-bottom-color:var(--accent);}
+body.intro-on .lang{opacity:0;}
+html[lang=en] .menu a small,html[lang=en] .sec-jp,html[lang=en] .ja-only,html[lang=en] .pillar .en,html[lang=en] .flow h4 span,html[lang=en] .field label span{display:none;}
+html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0;}
 .logo-hide{visibility:hidden;}
 
 /* ════ RESPONSIVE ════ */
@@ -331,6 +339,7 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
       <li><a href="#about">ABOUT<small>事務所</small></a></li>
       <li><a href="#contact">CONTACT<small>お問い合わせ</small></a></li>
     </ul>
+    <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ja" class="on">JP</button><span>/</span><button type="button" data-l="en">EN</button></div>
   </div>
   <!-- 時計：ティンプーと東京の現在時刻 -->
   <div class="clock" aria-hidden="true">
@@ -359,10 +368,10 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
     <div class="sec-head rv"><span class="sec-en">Works</span><span class="sec-jp">作品・プロジェクト</span></div>
     <div class="filters rv" id="filters">
       <button class="on" data-f="all">ALL</button>
-      <button data-f="built">BUILT 竣工</button>
-      <button data-f="design">DESIGN 設計中・計画</button>
-      <button data-f="proposal">PROPOSAL 提案</button>
-      <button data-f="research">RESEARCH 研究</button>
+      <button data-f="built" data-en="BUILT">BUILT 竣工</button>
+      <button data-f="design" data-en="DESIGN">DESIGN 設計中・計画</button>
+      <button data-f="proposal" data-en="PROPOSAL">PROPOSAL 提案</button>
+      <button data-f="research" data-en="RESEARCH">RESEARCH 研究</button>
     </div>
     <div class="works" id="works-list"><!-- JS で PROJECTS から生成 --></div>
   </section>
@@ -370,21 +379,21 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
   <!-- ══════ THOUGHT ══════ -->
   <section id="thought">
     <div class="sec-head rv"><span class="sec-en">Thought</span><span class="sec-jp">思考</span></div>
-    <p class="thought-main rv">かたちの奥にある、<em>思考</em>をお届けします</p>
-    <p class="thought-lead rv">建物は完成した瞬間から、使う人や時間によって意味を変えていきます。だから私たちは「かたち」そのものよりも、そのかたちに至った問いと手順を大切にしています。図面、現場写真、そして思考のダイアグラム。このサイトでは、それらを並べて見ていただけるようにしました。</p>
-    <div class="formula rv">
+    <p class="thought-main rv" data-en="Delivering the <em>thought</em> behind the form">かたちの奥にある、<em>思考</em>をお届けします</p>
+    <p class="thought-lead rv" data-en="From the moment it is completed, a building changes its meaning with the people who use it and with time. That is why we value the questions and steps that led to a form more than the form itself. Drawings, site photographs and diagrams of thought — this site lays them side by side.">建物は完成した瞬間から、使う人や時間によって意味を変えていきます。だから私たちは「かたち」そのものよりも、そのかたちに至った問いと手順を大切にしています。図面、現場写真、そして思考のダイアグラム。このサイトでは、それらを並べて見ていただけるようにしました。</p>
+    <div class="formula rv" data-en="Form follows function, <b>function follows behavior</b>, <b>behavior follows form</b>. <b>Behavior is shaped by environment</b>.<small>From our thinking on TSW</small>">
       形態は機能に従う、<b>機能は振舞に従う</b>、<b>振舞は形態に従う</b>。<b>振舞は環境に影響される</b>。
       <small>Form follows function, function follows behavior, behavior follows form — and behavior is shaped by environment.（TSWで考えたこと より）</small>
     </div>
     <div class="pillars">
-      <div class="pillar rv"><span class="pn">01</span><h4>STUDIO と ARCHITECTS</h4><span class="en">A place and its people</span>
-        <p>STUDIO はどんな主題でも良い議論と思考が交わされる「場所」、ARCHITECTS は意思を持って計画できる「人たち」。その両方であり続けたいと考えています。</p></div>
-      <div class="pillar rv"><span class="pn">02</span><h4>詩の空間学</h4><span class="en">Spatial studies of poetry</span>
-        <p>詩は読む人の状況や記憶によって感じ方が変わります。第一印象から使い倒した後まで、空間の意味が移ろっていく建築を目指します。</p></div>
-      <div class="pillar rv"><span class="pn">03</span><h4>文脈との対話</h4><span class="en">Contextual dialogue</span>
-        <p>建築は孤立して存在しません。ティンプーの街路調査のように、場所と人の声を謙虚に聴くことから始めます。</p></div>
-      <div class="pillar rv"><span class="pn">04</span><h4>差異へのまなざし</h4><span class="en">A sense for difference</span>
-        <p>普遍的なものは時に感じ取れません。違和感やズレにこそ、その場所らしさが現れる。規制と日常のあいだに生まれる「リミナル・ゾーン」に注目しています。</p></div>
+      <div class="pillar rv"><span class="pn">01</span><h4 data-en="STUDIO and ARCHITECTS">STUDIO と ARCHITECTS</h4><span class="en">A place and its people</span>
+        <p data-en="STUDIO is a “place” where good discussion and thinking happen on any subject; ARCHITECTS are “people” who plan with intention. We want to remain both.">STUDIO はどんな主題でも良い議論と思考が交わされる「場所」、ARCHITECTS は意思を持って計画できる「人たち」。その両方であり続けたいと考えています。</p></div>
+      <div class="pillar rv"><span class="pn">02</span><h4 data-en="Spatial studies of poetry">詩の空間学</h4><span class="en">Spatial studies of poetry</span>
+        <p data-en="A poem is felt differently depending on the reader’s situation and memories. We aim for architecture whose meaning keeps shifting, from the first impression to long after it has been well used.">詩は読む人の状況や記憶によって感じ方が変わります。第一印象から使い倒した後まで、空間の意味が移ろっていく建築を目指します。</p></div>
+      <div class="pillar rv"><span class="pn">03</span><h4 data-en="Contextual dialogue">文脈との対話</h4><span class="en">Contextual dialogue</span>
+        <p data-en="Architecture never stands alone. As in our street survey in Thimphu, we begin by listening humbly to the place and its people.">建築は孤立して存在しません。ティンプーの街路調査のように、場所と人の声を謙虚に聴くことから始めます。</p></div>
+      <div class="pillar rv"><span class="pn">04</span><h4 data-en="A sense for difference">差異へのまなざし</h4><span class="en">A sense for difference</span>
+        <p data-en="The universal is sometimes impossible to feel; the character of a place appears in discomfort and misalignment. We focus on the “liminal zone” that emerges between regulation and everyday life.">普遍的なものは時に感じ取れません。違和感やズレにこそ、その場所らしさが現れる。規制と日常のあいだに生まれる「リミナル・ゾーン」に注目しています。</p></div>
     </div>
   </section>
 
@@ -399,10 +408,10 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
     <div class="sec-head rv"><span class="sec-en">News</span><span class="sec-jp">お知らせ・掲載・研究</span></div>
     <ul class="news rv">
       <!-- 行をコピーして追加できます。リンクがある場合は <a href="URL" target="_blank">、無い場合は <div> -->
-      <li><div><span class="d">2027.04</span><span class="k">STUDIO</span><span class="t">日本へ拠点を移し、本格的に活動を開始します（予定）<small>Relocating our base to Japan</small></span><span class="ar"></span></div></li>
-      <li><div><span class="d">2026.12</span><span class="k">ESSAY</span><span class="t">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<small>The liminal zone between regulation and everyday practice in Bhutan</small></span><span class="ar"></span></div></li>
-      <li><div><span class="d">2026.07</span><span class="k">COMPLETION</span><span class="t">備蓄倉庫（ティンプー・バベサ／チラン）竣工<small>Stockpile Warehouses, Babesa &amp; Tsirang — completed</small></span><span class="ar"></span></div></li>
-      <li><a href="https://data.shinkenchiku.online/projects/articles/SK_2024_07_126-0" target="_blank" rel="noopener"><span class="d">2024.07</span><span class="k">PUBLICATION</span><span class="t">新建築 2024年7月号 掲載（担当：OM Saal／人工地盤／小屋）<small>Shinkenchiku 2024:07</small></span><span class="ar">→</span></a></li>
+      <li><div><span class="d">2027.04</span><span class="k">STUDIO</span><span class="t" data-en="Relocating our base to Japan and starting full-scale practice (planned)">日本へ拠点を移し、本格的に活動を開始します（予定）<small>Relocating our base to Japan</small></span><span class="ar"></span></div></li>
+      <li><div><span class="d">2026.12</span><span class="k">ESSAY</span><span class="t" data-en="Essay “Where Culture Takes a New Breath: The Liminal Zone between Regulation and Everyday Practice in Bhutan”">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<small>The liminal zone between regulation and everyday practice in Bhutan</small></span><span class="ar"></span></div></li>
+      <li><div><span class="d">2026.07</span><span class="k">COMPLETION</span><span class="t" data-en="Stockpile Warehouses, Babesa (Thimphu) &amp; Tsirang — completed">備蓄倉庫（ティンプー・バベサ／チラン）竣工<small>Stockpile Warehouses, Babesa &amp; Tsirang — completed</small></span><span class="ar"></span></div></li>
+      <li><a href="https://data.shinkenchiku.online/projects/articles/SK_2024_07_126-0" target="_blank" rel="noopener"><span class="d">2024.07</span><span class="k">PUBLICATION</span><span class="t" data-en="Published in Shinkenchiku, July 2024 (OM Saal / Artificial Ground / Hut)">新建築 2024年7月号 掲載（担当：OM Saal／人工地盤／小屋）<small>Shinkenchiku 2024:07</small></span><span class="ar">→</span></a></li>
     </ul>
   </section>
 
@@ -415,20 +424,20 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
         <div class="portrait fig" data-img="images/portrait.jpg" data-dg="portrait"></div>
       </div>
       <div class="rv">
-        <div class="name-jp">齋藤 裕</div>
+        <div class="name-jp ja-only">齋藤 裕</div>
         <div class="name-en">YUTAKA SAITO — Principal</div>
-        <p class="bio">1995年 茨城県日立市生まれ。長野の大学院 建築学専攻を修了。東京のアトリエ系建築設計事務所にて約4年間、住宅と倉庫などの計画を主担当し、高校改修、美術系作家の個展会場構成の補助を行う。2024年 Studio Yutaka Architects 設立。2025年からブータン王国インフラ運輸省（MoIT）インフラ設計課にて、JICAを通じて建築家として備蓄倉庫・学生寮・青少年センターなどの公共建築の設計を担当。2027年春に日本へ拠点を移し、日本をベースに世界中のプロジェクトに取り組む。</p>
+        <p class="bio ja-only">1995年 茨城県日立市生まれ。長野の大学院 建築学専攻を修了。東京のアトリエ系建築設計事務所にて約4年間、住宅と倉庫などの計画を主担当し、高校改修、美術系作家の個展会場構成の補助を行う。2024年 Studio Yutaka Architects 設立。2025年からブータン王国インフラ運輸省（MoIT）インフラ設計課にて、JICAを通じて建築家として備蓄倉庫・学生寮・青少年センターなどの公共建築の設計を担当。2027年春に日本へ拠点を移し、日本をベースに世界中のプロジェクトに取り組む。</p>
         <p class="bio-en">Born in Hitachi, Ibaraki in 1995. Completed a master’s degree in architecture in Nagano. During four years at an atelier practice in Tokyo, led the planning of houses and warehouses and assisted on a high-school renovation and the exhibition design of an artist’s solo show. He founded Studio Yutaka Architects in 2024. Since 2025 he has served as a project architect at the Infrastructure Design Division, Ministry of Infrastructure and Transport, Bhutan (JICA), designing public buildings including stockpile warehouses, a hostel for deaf students and youth centres. From spring 2027 the studio is based in Japan, working on projects worldwide.</p>
         <div class="cv">
           <h5>EDUCATION</h5>
-          <div class="cv-row"><span class="y">2018</span><span>長野の大学 建築学科 卒業<span class="en">B.Eng. in Architecture, Nagano</span></span></div>
-          <div class="cv-row"><span class="y">2020</span><span>長野の大学院 建築学専攻 修了<span class="en">M.Eng. in Architecture, Nagano</span></span></div>
+          <div class="cv-row"><span class="y">2018</span><span data-en="B.Eng. in Architecture, Nagano">長野の大学 建築学科 卒業<span class="en">B.Eng. in Architecture, Nagano</span></span></div>
+          <div class="cv-row"><span class="y">2020</span><span data-en="M.Eng. in Architecture, Nagano">長野の大学院 建築学専攻 修了<span class="en">M.Eng. in Architecture, Nagano</span></span></div>
           <h5>EXPERIENCE</h5>
-          <div class="cv-row"><span class="y">2020–24</span><span>アトリエ系建築設計事務所（東京）<span class="en">Atelier architecture office, Tokyo</span></span></div>
-          <div class="cv-row"><span class="y">2024–</span><span>Studio Yutaka Architects 主宰<span class="en">Principal, Studio Yutaka Architects</span></span></div>
-          <div class="cv-row"><span class="y">2025–27</span><span>ブータン王国 インフラ運輸省 インフラ設計課（JICA）<span class="en">Project Architect, IDD, DoID, MoIT, Bhutan (JICA)</span></span></div>
+          <div class="cv-row"><span class="y">2020–24</span><span data-en="Atelier architecture office, Tokyo">アトリエ系建築設計事務所（東京）<span class="en">Atelier architecture office, Tokyo</span></span></div>
+          <div class="cv-row"><span class="y">2024–</span><span data-en="Principal, Studio Yutaka Architects">Studio Yutaka Architects 主宰<span class="en">Principal, Studio Yutaka Architects</span></span></div>
+          <div class="cv-row"><span class="y">2025–27</span><span data-en="Project Architect, IDD, DoID, MoIT, Bhutan (JICA)">ブータン王国 インフラ運輸省 インフラ設計課（JICA）<span class="en">Project Architect, IDD, DoID, MoIT, Bhutan (JICA)</span></span></div>
           <h5>RESEARCH</h5>
-          <div class="cv-row"><span class="y">2026</span><span>論考「ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: The liminal zone in Thimphu's colonnades</span></span></div>
+          <div class="cv-row"><span class="y">2026</span><span data-en="Essay: The liminal zone in Thimphu’s colonnades">論考「ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: The liminal zone in Thimphu's colonnades</span></span></div>
         </div>
       </div>
     </div>
@@ -438,33 +447,33 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
   <section id="contact">
     <div class="sec-head rv"><span class="sec-en">Contact</span><span class="sec-jp">設計の流れ・お問い合わせ</span></div>
     <div class="flow rv">
-      <div><span class="n">01</span><h4>ヒアリング<span>Listening</span></h4><p>言葉の奥にある本当の想いを聴き取ります。</p></div>
-      <div><span class="n">02</span><h4>調査・分析<span>Research</span></h4><p>敷地・法規・周辺環境、そして使う人の振舞いを読み解きます。</p></div>
-      <div><span class="n">03</span><h4>コンセプト<span>Concept</span></h4><p>スケッチ・模型・ダイアグラムで核となる考えを検証します。</p></div>
-      <div><span class="n">04</span><h4>設計<span>Design</span></h4><p>基本設計から実施設計へ。細部の納まりまで調整します。</p></div>
-      <div><span class="n">05</span><h4>工事監理<span>Supervision</span></h4><p>現場で職人と対話し、設計意図をかたちにします。</p></div>
-      <div><span class="n">06</span><h4>アフターフォロー<span>After care</span></h4><p>竣工後も定期的に訪れ、建物の成長を見守ります。</p></div>
+      <div><span class="n">01</span><h4 data-en="Listening">ヒアリング<span>Listening</span></h4><p data-en="We listen for the real wishes behind the words.">言葉の奥にある本当の想いを聴き取ります。</p></div>
+      <div><span class="n">02</span><h4 data-en="Research">調査・分析<span>Research</span></h4><p data-en="We read the site, regulations and surroundings, and the behaviour of the people who will use it.">敷地・法規・周辺環境、そして使う人の振舞いを読み解きます。</p></div>
+      <div><span class="n">03</span><h4 data-en="Concept">コンセプト<span>Concept</span></h4><p data-en="We test the core idea through sketches, models and diagrams.">スケッチ・模型・ダイアグラムで核となる考えを検証します。</p></div>
+      <div><span class="n">04</span><h4 data-en="Design">設計<span>Design</span></h4><p data-en="From schematic to detailed design, down to the smallest junctions.">基本設計から実施設計へ。細部の納まりまで調整します。</p></div>
+      <div><span class="n">05</span><h4 data-en="Supervision">工事監理<span>Supervision</span></h4><p data-en="On site, we talk with the craftspeople and give form to the design intent.">現場で職人と対話し、設計意図をかたちにします。</p></div>
+      <div><span class="n">06</span><h4 data-en="After care">アフターフォロー<span>After care</span></h4><p data-en="After completion we visit regularly and watch the building grow.">竣工後も定期的に訪れ、建物の成長を見守ります。</p></div>
     </div>
     <div class="contact">
       <div class="rv">
         <table class="co-table">
-          <tr><td>NAME</td><td>Studio Yutaka Architects<br>スタジオ ユタカ アーキテクツ</td></tr>
+          <tr><td>NAME</td><td data-en="Studio Yutaka Architects">Studio Yutaka Architects<br>スタジオ ユタカ アーキテクツ</td></tr>
           <tr><td>FOUNDED</td><td>2024</td></tr>
-          <tr><td>PRINCIPAL</td><td>齋藤 裕 / Yutaka Saito</td></tr>
-          <tr><td>BASE</td><td>Thimphu, Bhutan → Japan（2027年4月〜）</td></tr>
+          <tr><td>PRINCIPAL</td><td data-en="Yutaka Saito">齋藤 裕 / Yutaka Saito</td></tr>
+          <tr><td>BASE</td><td data-en="Thimphu, Bhutan → Japan (from April 2027)">Thimphu, Bhutan → Japan（2027年4月〜）</td></tr>
           <tr><td>ADDRESS</td><td>Coming soon</td></tr>
-          <tr><td>MAIL</td><td>txfuhvdjb03185[@]gmail[.]com<br><small style="color:var(--mid);font-size:11px;">※使用の際は[]を外してください。</small></td></tr>
+          <tr><td>MAIL</td><td>txfuhvdjb03185[@]gmail[.]com<br><small style="color:var(--mid);font-size:11px;" data-en="* Please remove the [ ] when using this address.">※使用の際は[]を外してください。</small></td></tr>
         </table>
-        <p style="font-size:12px;color:var(--mid);margin-top:24px;line-height:2.1;">設計のご依頼・ご相談・協働のお誘いなど、お気軽にご連絡ください。建築のことでも、そうでないことでも。</p>
+        <p style="font-size:12px;color:var(--mid);margin-top:24px;line-height:2.1;" data-en="Feel free to contact us about commissions, consultations or collaborations — about architecture, or about anything else.">設計のご依頼・ご相談・協働のお誘いなど、お気軽にご連絡ください。建築のことでも、そうでないことでも。</p>
       </div>
       <div class="rv">
         <!-- ↓ action に Formspree 等の URL を入力すると送信できます（例: https://formspree.io/f/XXXXXXXX） -->
         <form action="#" method="POST" onsubmit="if(this.action.endsWith('#')){alertless(this);return false;}">
-          <div class="field"><label>お名前<span>NAME</span></label><input type="text" name="name" required></div>
-          <div class="field"><label>メールアドレス<span>EMAIL</span></label><input type="email" name="email" required></div>
-          <div class="field"><label>種別<span>TYPE</span></label>
-            <select name="type"><option>設計のご依頼 / Project</option><option>協働・コラボレーション / Collaboration</option><option>取材・掲載 / Media</option><option>その他 / Other</option></select></div>
-          <div class="field"><label>メッセージ<span>MESSAGE</span></label><textarea name="message" required></textarea></div>
+          <div class="field"><label data-en="Name">お名前<span>NAME</span></label><input type="text" name="name" required></div>
+          <div class="field"><label data-en="Email">メールアドレス<span>EMAIL</span></label><input type="email" name="email" required></div>
+          <div class="field"><label data-en="Type">種別<span>TYPE</span></label>
+            <select name="type"><option value="設計のご依頼 / Project" data-en="Project">設計のご依頼 / Project</option><option value="協働・コラボレーション / Collaboration" data-en="Collaboration">協働・コラボレーション / Collaboration</option><option value="取材・掲載 / Media" data-en="Media">取材・掲載 / Media</option><option value="その他 / Other" data-en="Other">その他 / Other</option></select></div>
+          <div class="field"><label data-en="Message">メッセージ<span>MESSAGE</span></label><textarea name="message" required></textarea></div>
           <button type="submit" class="send">SEND →</button>
           <p class="form-msg" style="font-size:11px;color:var(--gray);margin-top:10px;"></p>
         </form>
@@ -473,7 +482,7 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
   </section>
 
   <footer>
-    <span>© 2024–2027 <b class="f-sya">S<i>Y</i>A</b> Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
+    <span data-en="© 2024–2027 &lt;b class=&quot;f-sya&quot;&gt;S&lt;i&gt;Y&lt;/i&gt;A&lt;/b&gt; Studio Yutaka Architects">© 2024–2027 <b class="f-sya">S<i>Y</i>A</b> Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
     <span class="sns">
       <a href="#" target="_blank" rel="noopener">Instagram</a>
       <a href="#" target="_blank" rel="noopener">note</a>
@@ -635,7 +644,7 @@ const CAPS = {
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
 const IMG_SCALE={'psh-8_dg':.25};
-const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; if(CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return '図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?'写真':'パース'; };
+const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; const en=typeof LANG!=='undefined'&&LANG==='en'; if(en&&CAPS_EN[k]) return CAPS_EN[k]; if(!en&&CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return en?'Drawing':'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?(en?'Photo':'写真'):(en?'Rendering':'パース'); };
 
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
@@ -646,6 +655,69 @@ const PRODUCTS = [
   {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', imgs:['images/shelf.jpg','images/shelf_dg.jpg'],
    desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'}
 ];
+
+
+/* ═══════════ 英語版（EN）のテキスト ═══════════
+   日本語版は上の PROJECTS / CAPS / PRODUCTS をそのまま使用。EN ボタンで以下に切り替わります
+   （英名・場所・descEn は PROJECTS 側の値を使用） */
+const PROJECTS_EN = {
+  omsaal:{ type:'HOUSE + MUSIC HALL', idea:'Reconnecting the latent elements of the town to the city through artificial ground and a hut.',
+    thought:'Not closing architecture off as a finished object, but making a vessel that grows its relationship with the town and accompanies its development. The memory of a former factory site, the flow of people near the station and the client’s music are tied together again by a “new ground”: the artificial deck.',
+    data:[['Client','Private'],['Program','House with music practice room, artificial ground, storage'],['Structure','RC wall structure (partly timber and steel)'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3 (completed 2024.3.27)'],['Publication','Shinkenchiku, July 2024, pp.126–135'],['Role','In charge at an atelier practice in Tokyo'],['Photo','From professional portfolio']] },
+  tsw:{ type:'WAREHOUSE', idea:'Assuming nothing is fixed, design a “template” that can be changed.',
+    thought:'The protagonist is not people but the stockpile. Rather than acting directly on behaviour, the height of the skirting (the top of casters, trolleys, desks and loads carried in the arms) gives “hints” for arranging furniture and indirectly orders behaviour. Replaceable when damaged, the skirting also protects the building.',
+    data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Program','Disaster stockpile warehouse and workshop'],['Status','Two buildings completed, July 2026'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','Symmetry / FL +1.5 m / double skin / skirting']] },
+  pil:{ type:'SCHOOL', idea:'Designing a process of asking questions together with the users.',
+    thought:'Trend analysis → field survey → questionnaire → design → workshop. The design is the very process of raising questions together with the people who will use the building.',
+    data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Status','Survey and design in progress (since Sep 2026)']] },
+  psh:{ type:'DORMITORY', idea:'Removing “corners” to open sightlines where eyes and hands can communicate.',
+    thought:'Deafness is a disability, but it can also be called visual primacy. We are searching for spaces where eyes and hands take the lead, between DeafSpace principles and Bhutan’s landscape regulations (earth colours outside, RGB colours inside).',
+    data:[['Client','MoESD (Ministry of Education and Skills Development)'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Structure','RC (partly steel), 3 storeys'],['Building area','approx. 671.9 m²'],['Total floor','approx. 2,015.7 m²'],['Status','Schematic design (since Feb 2026)']] },
+  pss:{ type:'EMERGENCY LOGISTICS', year:'2026–2028 (completion planned)', idea:'Listing open questions and rewriting the rules in the order they are decided.',
+    thought:'Is cold storage needed? Can a forklift get in? How many people will shelter here, and for how many is stock kept? The design lists what is undecided as questions and rewrites its rules in the order they are answered.',
+    data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Structure','RC foundations / timber + steel (H-300×150)'],['Roof','PUF sandwich panels / partly translucent panels'],['Status','Concept design (since Aug 2026)']] },
+  faith:{ type:'HOUSING', idea:'Designing an “appropriate distance” between people, and between people and nature.',
+    thought:'The rationality of collective housing has brought people too close to each other and to nature. By introducing the luxury of “being apart” and partly dressing a “naked” architecture in a “garment”, the overload of the city is modulated into richness.',
+    data:[['Competition','Faith Design Competition 2026'],['Program','Collective housing (10 units / 16 rooms, 4 convertible to offices)'],['Site','Kyodo, Setagaya, Tokyo'],['Structure','RC frame + perforated-metal “garment”'],['Period','2026.4–5'],['Result','Not selected'],['Team','Individual']] },
+  syc:{ type:'YOUTH CENTRE', idea:'Under one large roof, room to choose your own place.',
+    thought:'On the grand stair of the ground floor, young people drink coffee with a book borrowed from the shelf beside them, or look things up on their laptops. Not being tied to assigned places, and staying wherever and for as long as they like, encourages free growth.',
+    data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Site area','3,035.14 m²'],['Building area','1,363.6 m² (planned)'],['Status','Proposal (2025)']] },
+  kyc:{ type:'YOUTH CENTRE', idea:'Designing the experience of walking the slope before the program.',
+    thought:'Before the program, design the act of walking the slope itself.',
+    data:[['Client','MoESD'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Site area','3,721.58 m²'],['Status','Proposal (2025)']] },
+  idmt:{ type:'INTERIOR', idea:'The smaller the renovation, the closer we observe the people who use it every day.',
+    thought:'The smaller the renovation, the more carefully we observe the behaviour of those who use it every day.',
+    data:[['Client','MoIT'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Status','2025']] },
+  moca:{ type:'MUSEUM (SELF-INITIATED)', idea:'Translating the configuration of the Dzong, built without drawings, into contemporary public architecture.',
+    thought:'Dzongs were built without drawings, guided by religious leaders and the sanctity of the site. This is an attempt to read the relationship between their plans and their siting, and to translate it into contemporary public architecture.',
+    data:[['Type','Self-initiated proposal (concept)'],['Site','RBG Cricket Ground, Dechencholing'],['Program','Permanent and temporary galleries / shop / café / outdoor theatre'],['Status','In development']] },
+  liminal:{ type:'URBAN RESEARCH', idea:'Regulation can be not a frame that fixes culture, but a condition that produces it.',
+    thought:'Beside people walking in sweatsuits, people in traditional dress sit and chat over doma. Neither a product of regulation nor an imprint of culture, but a place of constant negotiation between the two.',
+    data:[['Type','Essay'],['Field','Norzin Lam, Thimphu (59 buildings surveyed)'],['Keywords','Colonnade / liminality / public–private boundary']] }
+};
+const CAPS_EN = {
+  'tsw-5_dg':'Plan','tsw-6_dg':'Axonometric (completed)','tsw-7_dg':'Structural diagram','tsw-8_dg':'Concept diagram','tsw-9_dg':'Interior elevations (coloured)','tsw-10':'Shelf image',
+  'omsaal-8_dg':'Plans (1F–3F) S=1/300','omsaal-9_dg':'South elevation S=1/200','omsaal-10_dg':'Section A-A’ S=1/200','omsaal-11_dg':'Section B-B’ S=1/200',
+  'psh-1':'Site (aerial photo)','psh-7_dg':'Plan','psh-8_dg':'Diagram',
+  'pss-5_dg':'Plan (concept)','pss-6_dg':'Elevation (concept)','pss-7_dg':'Section (concept)',
+  'syc-1_dg':'Concept diagram','syc-8_dg':'Plan perspective','syc-9_dg':'Site plan / plan (coloured)',
+  'faith-10_dg':'The “garment” and the structural frame','faith-11_dg':'Plans (GFL / 1FL)','faith-12_dg':'Plan (2FL)','faith-13_dg':'Plan (3FL)','faith-14_dg':'Elevation','faith-15_dg':'Section','faith-16_dg':'Unit 3A (plan, elevation, section)','faith-17_dg':'Bird’s-eye view (from above)','faith-18_dg':'Section detail','faith-19_dg':'Joint detail','faith-20_dg':'Expanded metal installation detail','faith-22_dg':'Setback and shadow study 1','faith-23_dg':'Setback and shadow study 2',
+  'pil-2_dg':'School module plan','pil-5_dg':'Map of surveyed schools','pil-6_dg':'Site planning sketch',
+  'kyc-3_dg':'Site plan / plan','idmt-3_dg':'Existing plan','idmt-4_dg':'Plan perspective (model)',
+  'liminal-2_dg':'Survey area (Norzin Lam)','toype-4_dg':'Drawing','shelf_dg':'Drawing'
+};
+const PRODUCTS_EN = {
+  toype:{ title:'TOIpe Stand', desc:'A playful touch for Bhutanese dining tables, where toilet paper often sits on the table. 3D-printed in PLA (polylactic acid).' },
+  lamp:{ title:'Buddha Eye — Lampshade', desc:'Thimphu nights have little light for the time “between” activity and sleep. A table lamp that wraps light in Bhutanese handmade paper, made at the workshop of a craftsman who trained in Shimane.' },
+  shelf:{ title:'Shelf for the Stockpile Warehouse', desc:'A shelf for the stockpile warehouse, designed to withstand earthquakes and to let supplies be carried out quickly in a disaster.' }
+};
+/* 表示言語：ja（日本語版・既定）／ en（英語版）。?lang=en でも開けます */
+let LANG = (()=>{ const q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='ja') return q; try{ return localStorage.getItem('sya-lang')==='en'?'en':'ja'; }catch(e){ return 'ja'; } })();
+const isEN = ()=>LANG==='en';
+const pTitle = p => isEN()? p.en : p.title;
+const pv = (p,k) => { const e=isEN()&&PROJECTS_EN[p.id]; if(!e) return p[k]; if(k==='type') return e.type||String(p.type).split(' / ')[0]; return e[k]!==undefined?e[k]:p[k]; };
+const prodTitle = p => isEN()&&PRODUCTS_EN[p.dg] ? PRODUCTS_EN[p.dg].title : p.title;
+const prodDesc  = p => isEN()&&PRODUCTS_EN[p.dg] ? PRODUCTS_EN[p.dg].desc  : p.desc;
 
 /* ═══════════ 思考ダイアグラム（写真が無いときの代わり） ═══════════ */
 function dgSVG(key){
@@ -735,13 +807,20 @@ function fillFig(el, src, dg){
 /* ═══════════ 描画 ═══════════ */
 const pad = n => String(n).padStart(2,'0');
 const list = document.getElementById('works-list');
-PROJECTS.forEach((p,i)=>{
-  const el = document.createElement('article');
-  el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i; el.id='work-'+p.id;
-  const imgs=p.images||[];
+function renderWork(el,p,i){
+  const imgs=p.images||[], E=isEN();
   const fig=(src,k)=>{ const sc=IMG_SCALE[(src.split('/').pop()||'').replace(/\.\w+$/,'')];
     return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}"${sc?` style="--sc:${sc}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
-  const sheet=`<section class="w-sheet"><div class="sh-h">DATA SHEET — データシート</div><dl>
+  const sheet = E ? `<section class="w-sheet"><div class="sh-h">DATA SHEET</div><dl>
+    <dt>No.</dt><dd>${pad(i+1)}</dd>
+    <dt>Type</dt><dd>${pv(p,'type')}</dd>
+    <dt>Location</dt><dd>${p.place}</dd>
+    <dt>Year</dt><dd>${pv(p,'year')}</dd>
+    ${p.idea?`<dt>Idea</dt><dd class="idea">${pv(p,'idea')}</dd>`:''}
+    ${(pv(p,'data')||[]).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>
+    <p class="d">${p.descEn||''}</p>
+    ${p.thought?`<div class="th"><b>Architectural thought</b>${pv(p,'thought')}</div>`:''}</section>`
+  : `<section class="w-sheet"><div class="sh-h">DATA SHEET — データシート</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
     <dt>英名 / Title</dt><dd>${p.en}</dd>
     <dt>種別 / Type</dt><dd>${p.type}</dd>
@@ -753,16 +832,22 @@ PROJECTS.forEach((p,i)=>{
     ${p.thought?`<div class="th"><b>建築思想 — Thought</b>${p.thought}</div>`:''}</section>`;
   const items = imgs.length ? fig(imgs[0],0)+sheet+imgs.slice(1).map((x,k)=>fig(x,k+1)).join('')
                             : `<figure class="w-item ph"><div class="fig" style="position:absolute;inset:0"></div></figure>`+sheet;
-  el.innerHTML=`<div class="w-track">${items}</div><div class="w-foot"><span class="work-title">${p.title}</span><button class="w-prev" aria-label="前へ">‹</button><button class="w-next" aria-label="次へ">›</button></div>`;
+  el.innerHTML=`<div class="w-track">${items}</div><div class="w-foot"><span class="work-title">${pTitle(p)}</span><button class="w-prev" aria-label="${E?'Previous':'前へ'}">‹</button><button class="w-next" aria-label="${E?'Next':'次へ'}">›</button></div>`;
   if(!imgs.length) fillFig(el.querySelector('.fig'),'',p.dg);
-  list.appendChild(el);
   setupTrack(el);
+}
+PROJECTS.forEach((p,i)=>{
+  const el = document.createElement('article');
+  el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i; el.id='work-'+p.id;
+  list.appendChild(el);
+  renderWork(el,p,i);
 });
 function fitSheet(sh){ const one=innerWidth<=860?innerWidth*.8:460; sh.style.width=one+'px'; let w=one; for(let k=0;k<8 && sh.scrollWidth>sh.clientWidth+2;k++){ w=sh.scrollWidth; sh.style.width=w+'px'; } }
 function fitSheets(){ document.querySelectorAll('.w-sheet').forEach(fitSheet); }
 addEventListener('resize',fitSheets); document.fonts && document.fonts.ready.then(fitSheets); addEventListener('load',fitSheets);
 function setupTrack(el){
   const tr=el.querySelector('.w-track');
+  if(el._ac) el._ac.abort(); const sig={signal:(el._ac=new AbortController()).signal};
   const step=d=>{ const xs=[...tr.children].map(it=>it.offsetLeft-tr.offsetLeft), L=tr.scrollLeft; const t=d>0?xs.find(x=>x>L+4):[...xs].reverse().find(x=>x<L-4); tr.scrollTo({left:t===undefined?(d>0?tr.scrollWidth:0):Math.max(0,t),behavior:'smooth'}); };
   el.querySelector('.w-prev').onclick=()=>step(-1); el.querySelector('.w-next').onclick=()=>step(1);
   // 枠内にカーソルがあれば、ホイールの上下で左右に動く。速め・なめらかに、ひと続きの操作の途中では縦に切り替えない
@@ -787,20 +872,23 @@ function setupTrack(el){
   // マウスドラッグでも左右に
   let dr=null;
   tr.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.target.closest('.w-sheet')) return; dr={x:e.clientX,l:tr.scrollLeft}; tr.classList.add('drag'); });
-  addEventListener('pointermove',e=>{ if(dr) tr.scrollLeft=dr.l-(e.clientX-dr.x); });
-  addEventListener('pointerup',()=>{ if(dr){ dr=null; tr.classList.remove('drag'); } });
+  addEventListener('pointermove',e=>{ if(dr) tr.scrollLeft=dr.l-(e.clientX-dr.x); },sig);
+  addEventListener('pointerup',()=>{ if(dr){ dr=null; tr.classList.remove('drag'); } },sig);
 }
 
 const prodList = document.getElementById('prod-list');
-PRODUCTS.forEach(p=>{
-  const el=document.createElement('div'); el.className='prod rv'; el.id='prod-'+p.dg;
-  const n=p.imgs.length;
-  el.innerHTML=`<div class="fig-wrap">${p.imgs.map((_,k)=>`<div class="fig pf${k===0?' on':''}"></div>`).join('')}${n>1?`<button class="pnav prev" aria-label="前の画像">‹</button><button class="pnav next" aria-label="次の画像">›</button><span class="pcount">1 / ${n}</span>`:''}</div><h4>${p.title}</h4><div class="en">${p.en}</div><p>${p.desc}</p><span class="tag">${p.tag}</span>`;
+function renderProd(el,p){
+  const n=p.imgs.length, E=isEN();
+  el.innerHTML=`<div class="fig-wrap">${p.imgs.map((_,k)=>`<div class="fig pf${k===0?' on':''}"></div>`).join('')}${n>1?`<button class="pnav prev" aria-label="${E?'Previous image':'前の画像'}">‹</button><button class="pnav next" aria-label="${E?'Next image':'次の画像'}">›</button><span class="pcount">1 / ${n}</span>`:''}</div><h4>${prodTitle(p)}</h4><div class="en">${p.en}</div><p>${prodDesc(p)}</p><span class="tag">${p.tag}</span>`;
   const figs=el.querySelectorAll('.pf'); figs.forEach((f,k)=>fillFig(f,p.imgs[k],p.dg));
   if(n>1){ let c=0; const go=d=>{figs[c].classList.remove('on'); c=(c+d+n)%n; figs[c].classList.add('on'); el.querySelector('.pcount').textContent=(c+1)+' / '+n;};
     el.querySelector('.prev').onclick=e=>{e.stopPropagation();go(-1);}; el.querySelector('.next').onclick=e=>{e.stopPropagation();go(1);};
     el.querySelector('.fig-wrap').addEventListener('click',()=>go(1)); }
+}
+PRODUCTS.forEach(p=>{
+  const el=document.createElement('div'); el.className='prod rv'; el.id='prod-'+p.dg;
   prodList.appendChild(el);
+  renderProd(el,p);
 });
 
 document.querySelectorAll('[data-dg]').forEach(el=>fillFig(el, el.dataset.img, el.dataset.dg));
@@ -814,8 +902,10 @@ function jumpTo(t){
   setTimeout(()=>{ if(Math.abs(scrollY-off())>4) scrollTo({top:off(),behavior:'smooth'}); },1200);
 }
 // すべての作品（WORKS）とプロダクトの1枚目を順に表示。クリックでその作品・プロダクトの位置へ移動
-const heroItems = [...PROJECTS.map(p=>({title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
-                   ...PRODUCTS.map(p=>({title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
+const heroItems = [...PROJECTS.map(p=>({p,title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
+                   ...PRODUCTS.map(p=>({prod:p,title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
+const heroCap = it => isEN() ? (it.p ? it.en : prodTitle(it.prod)+'　'+it.en) : it.title+'　'+it.en;
+const COPY = {ja:'かたちの奥にある、思考をお届けします', en:'Delivering the thought behind the form'};
 const hero = document.getElementById('hero');
 heroItems.forEach((it,i)=>{
   const s=document.createElement('div'); s.className='hero-slide'+(i===0?' on':'');
@@ -831,13 +921,13 @@ hero.addEventListener('click',()=>{
   if(t.classList.contains('hide')) document.querySelector('#filters [data-f="all"]').click();
   jumpTo(t);
 });
-const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent='かたちの奥にある、思考をお届けします'; hero.appendChild(copy);
+const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent=COPY[LANG]; hero.appendChild(copy);
 let hi=0;
 function setHero(n){
   const slides=hero.querySelectorAll('.hero-slide');
   heroPrev=hi; heroSwitchedAt=performance.now();
   slides[hi].classList.remove('on'); hi=(n+slides.length)%slides.length; slides[hi].classList.add('on');
-  document.getElementById('hero-title').textContent = heroItems[hi].title+'　'+heroItems[hi].en;
+  document.getElementById('hero-title').textContent = heroCap(heroItems[hi]);
   document.getElementById('hero-num').textContent = pad(hi+1)+' / '+pad(slides.length);
 }
 setHero(0); setInterval(()=>setHero(hi+1), 5200);
@@ -850,6 +940,28 @@ document.getElementById('filters').addEventListener('click',e=>{
   list.classList.toggle('filtered', f!=='all');
   list.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide', f!=='all' && w.dataset.cat!==f));
 });
+
+/* ═══════════ JP / EN 切り替え ═══════════ */
+function applyLang(l, rerender){
+  LANG = l==='en'?'en':'ja';
+  try{ localStorage.setItem('sya-lang',LANG); }catch(e){}
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(el.dataset.ja===undefined) el.dataset.ja = el.innerHTML;
+    el.innerHTML = LANG==='en' ? el.dataset.en : el.dataset.ja;
+  });
+  document.querySelectorAll('#lang button').forEach(b=>{ b.classList.toggle('on',b.dataset.l===LANG); b.setAttribute('aria-pressed',b.dataset.l===LANG); });
+  const u=new URL(location.href); if(LANG==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u);
+  if(rerender){
+    list.querySelectorAll('.work').forEach(el=>renderWork(el,PROJECTS[+el.dataset.i],+el.dataset.i));
+    prodList.querySelectorAll('.prod').forEach((el,k)=>renderProd(el,PRODUCTS[k]));
+    fitSheets();
+  }
+  copy.textContent = COPY[LANG];
+  document.getElementById('hero-title').textContent = heroCap(heroItems[hi]);
+}
+document.getElementById('lang').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b && b.dataset.l!==LANG) applyLang(b.dataset.l,true); });
+if(LANG==='en') applyLang('en',false); else document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==='ja'));
 
 /* ═══════════ 遊び①：カーソル追従のダイアグラム ═══════════ */
 const cur=document.getElementById('cursor'), curFig=document.getElementById('cursor-fig');
@@ -940,7 +1052,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>d
 })();
 
 /* フォーム未設定時の案内 */
-function alertless(f){ f.querySelector('.form-msg').textContent='※ 送信先が未設定です。form の action に Formspree 等の URL を入力してください。'; }
+function alertless(f){ f.querySelector('.form-msg').textContent= LANG==='en' ? '* The form is not connected yet. Please contact us by email.' : '※ 送信先が未設定です。form の action に Formspree 等の URL を入力してください。'; }
 </script>
 </body>
 </html>
