@@ -92,14 +92,14 @@ section{padding:96px 0 40px;}
 /* ════ HERO（hata-archi 的：大きな一枚＋小さなキャプション） ════ */
 .hero{padding-top:0;}
 .hero-frame{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 120px);width:100%;overflow:hidden;background:var(--bg);}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;}
-.hero-slide.on{opacity:1;}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none;}
+.hero-slide.on{opacity:1;pointer-events:auto;}
 .hero-slide .fig{transition:opacity .6s;}
 .hero-slide.on .fig{transform:scale(1);}
 .hero-cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:12px;}
 .hero-cap .t{font-weight:400;}
 .hero-cap .n{font-family:var(--mono);font-size:10px;color:var(--gray);letter-spacing:.12em;}
-.hero-copy{position:absolute;left:28px;bottom:24px;font-family:var(--round);color:var(--ink);font-size:clamp(14px,1.6vw,20px);letter-spacing:.1em;line-height:1.2;background:rgba(250,248,244,.86);padding:8px 6px 8px 8px;pointer-events:none;} /* 背景の白は文字の約2mm（8px）外側まで */
+.hero-copy{position:absolute;left:28px;bottom:24px;font-family:var(--round);color:var(--ink);font-size:clamp(14px,1.6vw,20px);letter-spacing:.1em;line-height:1.15;background:rgba(250,248,244,.86);padding:3px 2px 3px 4px;pointer-events:none;} /* 背景の白は文字のすぐ外側（約1mm）まで */
 body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 
 /* ════ 図（写真 or ダイアグラム）共通 ════ */
@@ -221,10 +221,13 @@ footer .sns a:hover{color:var(--ink);}
 .w-item{position:relative;flex:0 0 auto;height:100%;margin:0;}
 .w-item img{width:auto;height:100%;max-width:none;object-fit:contain;pointer-events:none;user-select:none;}
 .w-item.dw img{background:#fff;}
+.w-item.sc{display:flex;align-items:center;background:#fff;padding:0 24px;}
+.w-item.sc img{height:calc(100% * var(--sc));}
 .w-item.ph{aspect-ratio:4/3;}
 .w-item figcaption{position:absolute;left:0;bottom:6px;font-family:'Inter',var(--jp);font-size:11px;color:var(--mid);background:rgba(255,255,255,.88);padding:2px 8px;}
 /* データシート（画像の横） */
-.w-sheet{flex:0 0 min(460px,82vw);height:100%;overflow-y:auto;padding:0 8px 0 0;margin:0;font-family:'Inter',var(--jp);cursor:auto;}
+.w-sheet{flex:0 0 auto;width:460px;height:100%;overflow:hidden;padding:0;margin:0;column-width:430px;column-gap:40px;column-fill:auto;font-family:'Inter',var(--jp);cursor:auto;}
+.w-sheet dl,.w-sheet .th{break-inside:auto;}
 .w-sheet .sh-h{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--ink);}
 .w-sheet dl{display:grid;grid-template-columns:118px 1fr;font-size:12.5px;line-height:1.6;}
 .w-sheet dt,.w-sheet dd{padding:8px 0;border-bottom:1px solid var(--line);}
@@ -292,7 +295,9 @@ main,footer,.side .menu,.clock,.gl{transition:opacity .9s ease;}
   .w-track{height:64vw;margin-right:-20px;padding-right:20px;gap:12px;scroll-snap-type:x mandatory;}
   .w-item,.w-sheet{scroll-snap-align:start;}
   .w-item.ph{width:86vw;height:100%;aspect-ratio:auto;}
-  .w-sheet{flex-basis:82vw;}
+  .w-item.sc{padding:0 12px;}
+  .w-item.sc img{height:auto;width:70vw;}
+  .w-sheet{width:80vw;column-width:76vw;column-gap:24px;}
 }
 @media(max-width:520px){
   .pillars,.prods{grid-template-columns:1fr;}
@@ -628,6 +633,8 @@ const CAPS = {
   'kyc-3_dg':'配置図・平面図','idmt-3_dg':'既存平面図','idmt-4_dg':'平面パース（モデル）',
   'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype-4_dg':'図面','shelf_dg':'図面'
 };
+/* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
+const IMG_SCALE={'psh-8_dg':.25};
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; if(CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return '図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?'写真':'パース'; };
 
 /* PRODUCTS — プロダクトデータ */
@@ -732,7 +739,8 @@ PROJECTS.forEach((p,i)=>{
   const el = document.createElement('article');
   el.className='work rv'; el.dataset.cat=p.cat; el.dataset.i=i; el.id='work-'+p.id;
   const imgs=p.images||[];
-  const fig=(src,k)=>`<figure class="w-item${/_dg\./.test(src)?' dw':''}"><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`;
+  const fig=(src,k)=>{ const sc=IMG_SCALE[(src.split('/').pop()||'').replace(/\.\w+$/,'')];
+    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}"${sc?` style="--sc:${sc}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
   const sheet=`<section class="w-sheet"><div class="sh-h">DATA SHEET — データシート</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
     <dt>英名 / Title</dt><dd>${p.en}</dd>
@@ -750,20 +758,31 @@ PROJECTS.forEach((p,i)=>{
   list.appendChild(el);
   setupTrack(el);
 });
+function fitSheet(sh){ const one=innerWidth<=860?innerWidth*.8:460; sh.style.width=one+'px'; let w=one; for(let k=0;k<8 && sh.scrollWidth>sh.clientWidth+2;k++){ w=sh.scrollWidth; sh.style.width=w+'px'; } }
+function fitSheets(){ document.querySelectorAll('.w-sheet').forEach(fitSheet); }
+addEventListener('resize',fitSheets); document.fonts && document.fonts.ready.then(fitSheets); addEventListener('load',fitSheets);
 function setupTrack(el){
   const tr=el.querySelector('.w-track');
   const step=d=>{ const xs=[...tr.children].map(it=>it.offsetLeft-tr.offsetLeft), L=tr.scrollLeft; const t=d>0?xs.find(x=>x>L+4):[...xs].reverse().find(x=>x<L-4); tr.scrollTo({left:t===undefined?(d>0?tr.scrollWidth:0):Math.max(0,t),behavior:'smooth'}); };
   el.querySelector('.w-prev').onclick=()=>step(-1); el.querySelector('.w-next').onclick=()=>step(1);
-  // 枠内にカーソルがあれば、ホイールの上下で左右に動く（端まで来たらページの縦スクロールに戻る）
+  // 枠内にカーソルがあれば、ホイールの上下で左右に動く。速め・なめらかに、ひと続きの操作の途中では縦に切り替えない
+  const SPEED=2.2; let target=0, raf=0, last=0, lock=null;
+  const maxL=()=>tr.scrollWidth-tr.clientWidth;
+  const anim=()=>{ const d=target-tr.scrollLeft; if(Math.abs(d)<0.6){ tr.scrollLeft=target; raf=0; return; } tr.scrollLeft+=d*0.22; raf=requestAnimationFrame(anim); };
   tr.addEventListener('wheel',e=>{
     if(e.ctrlKey) return;
-    const dy=e.deltaY, dx=e.deltaX;
-    if(Math.abs(dx)>Math.abs(dy)) return; // トラックパッドの横スワイプはそのまま
-    const sh=e.target.closest('.w-sheet');
-    if(sh && sh.scrollHeight>sh.clientHeight+2){ const top=sh.scrollTop<=0, end=sh.scrollTop+sh.clientHeight>=sh.scrollHeight-1; if((dy>0&&!end)||(dy<0&&!top)) return; }
-    const max=tr.scrollWidth-tr.clientWidth;
+    const dy=e.deltaY, dx=e.deltaX, now=performance.now();
+    const fresh = now-last>260; last=now;
+    if(fresh){
+      lock=null; target=tr.scrollLeft;
+      if(Math.abs(dx)>Math.abs(dy)) return;                       // トラックパッドの横スワイプはそのまま
+      lock = ((dy>0 && tr.scrollLeft<maxL()-4) || (dy<0 && tr.scrollLeft>4)) ? 'x' : 'y';
+    }
+    if(lock!=='x') return;                                         // 端から始めた操作だけ縦スクロールに戻す
+    e.preventDefault();
     const unit = e.deltaMode===1?32:(e.deltaMode===2?tr.clientWidth:1);
-    if((dy>0 && tr.scrollLeft<max-1) || (dy<0 && tr.scrollLeft>1)){ e.preventDefault(); tr.scrollLeft+=dy*unit; }
+    target=Math.max(0,Math.min(maxL(), target+(Math.abs(dx)>Math.abs(dy)?dx:dy)*unit*SPEED));
+    if(!raf) raf=requestAnimationFrame(anim);
   },{passive:false});
   // マウスドラッグでも左右に
   let dr=null;
@@ -787,6 +806,13 @@ PRODUCTS.forEach(p=>{
 document.querySelectorAll('[data-dg]').forEach(el=>fillFig(el, el.dataset.img, el.dataset.dg));
 
 /* HERO スライド */
+// 要素の位置へ移動（表示アニメーションの transform に左右されないよう offsetTop で計算）
+function jumpTo(t){
+  t.classList.add('in');
+  const off=()=>{ let y=0,e=t; while(e){ y+=e.offsetTop; e=e.offsetParent; } return y-(innerWidth<=860?76:28); };
+  scrollTo({top:off(),behavior:'smooth'});
+  setTimeout(()=>{ if(Math.abs(scrollY-off())>4) scrollTo({top:off(),behavior:'smooth'}); },1200);
+}
 // すべての作品（WORKS）とプロダクトの1枚目を順に表示。クリックでその作品・プロダクトの位置へ移動
 const heroItems = [...PROJECTS.map(p=>({title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
                    ...PRODUCTS.map(p=>({title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
@@ -795,15 +821,21 @@ heroItems.forEach((it,i)=>{
   const s=document.createElement('div'); s.className='hero-slide'+(i===0?' on':'');
   s.innerHTML='<div class="fig"></div>'; fillFig(s.firstChild, it.img, it.dg);
   s.style.cursor='pointer';
-  s.onclick=()=>{ const t=document.getElementById(it.target); if(!t) return;
-    if(t.classList.contains('hide')) document.querySelector('#filters [data-f="all"]').click();
-    t.scrollIntoView({behavior:'smooth',block:'start'}); };
   hero.appendChild(s);
+});
+// クリック時に「見えている」スライドの作品へ移動（切り替えのフェード中は前のスライドを優先）
+let heroPrev=0, heroSwitchedAt=0;
+hero.addEventListener('click',()=>{
+  const k = performance.now()-heroSwitchedAt<700 ? heroPrev : hi;
+  const t=document.getElementById(heroItems[k].target); if(!t) return;
+  if(t.classList.contains('hide')) document.querySelector('#filters [data-f="all"]').click();
+  jumpTo(t);
 });
 const copy=document.createElement('div'); copy.className='hero-copy'; copy.textContent='かたちの奥にある、思考をお届けします'; hero.appendChild(copy);
 let hi=0;
 function setHero(n){
   const slides=hero.querySelectorAll('.hero-slide');
+  heroPrev=hi; heroSwitchedAt=performance.now();
   slides[hi].classList.remove('on'); hi=(n+slides.length)%slides.length; slides[hi].classList.add('on');
   document.getElementById('hero-title').textContent = heroItems[hi].title+'　'+heroItems[hi].en;
   document.getElementById('hero-num').textContent = pad(hi+1)+' / '+pad(slides.length);
