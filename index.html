@@ -585,7 +585,7 @@ const PROJECTS = [
     descEn:'A “third place” for young people in southern Bhutan. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them — a figure–ground arrangement that invites chance encounters.',
     thought:'1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長を促すと考えた。',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
-    images:['images/syc-1_dg.jpg','images/syc-2.jpg','images/syc-3.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8_dg.jpg','images/syc-9_dg.jpg']
+    images:['images/syc-1_dg.jpg','images/syc-2_dg.jpg','images/syc-3.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8.jpg','images/syc-9_dg.jpg','images/syc-10_dg.jpg']
   },
   {
     id:'kyc', cat:'proposal', dg:'kyc', idea:'プログラムより先に、斜面を歩く体験を設計する。',
@@ -639,11 +639,12 @@ const CAPS = {
   'omsaal-8_dg':'平面図（1F〜3F）S=1/300','omsaal-9_dg':'南立面図 S=1/200','omsaal-10_dg':'A-A\u2019断面図 S=1/200','omsaal-11_dg':'B-B\u2019断面図 S=1/200',
   'psh-1':'敷地（航空写真）','psh-7_dg':'平面図','psh-8_dg':'ダイアグラム',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
-  'syc-1_dg':'概念図','syc-8_dg':'平面パース','syc-9_dg':'配置図・平面図（着彩）',
+  'syc-1_dg':'概念図','syc-2_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
   'faith-10_dg':'「衣」と構造フレームの位置関係','faith-11_dg':'平面図（GFL・1FL）','faith-12_dg':'平面図（2FL）','faith-13_dg':'平面図（3FL）','faith-14_dg':'立面図','faith-15_dg':'断面図','faith-16_dg':'住戸図（3A号室 平・立・断）','faith-17_dg':'俯瞰（真上から）','faith-18_dg':'断面詳細図','faith-19_dg':'接合部詳細図','faith-20_dg':'エキスパンドメタル施工詳細','faith-22_dg':'斜線・日影検討図 1','faith-23_dg':'斜線・日影検討図 2',
   'pil-2_dg':'スクールモジュール平面図','pil-5_dg':'調査対象校の位置図','pil-6_dg':'配置検討スケッチ',
   'kyc-3_dg':'配置図・平面図','idmt-3_dg':'既存平面図','idmt-4_dg':'平面パース（モデル）',
-  'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype-4_dg':'図面','shelf_dg':'図面'
+  'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype-5_dg':'図面','shelf_dg':'図面',
+  'shs-2_dg':'ウッドシェルフ 立面図','shs-3_dg':'ウッドシェルフ 分解指示図','shs-8':'材料','shs-9_dg':'ウッドテーブル 側面図 2','shs-10_dg':'ウッドテーブル 側面図','shs-11_dg':'ウッドテーブル 平面図'
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
 const IMG_SCALE={'psh-8_dg':.25};
@@ -651,12 +652,14 @@ const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,'
 
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
-  {title:'TOIpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', imgs:['images/toype-1.jpg','images/toype-2.jpg','images/toype-3.jpg','images/toype-4_dg.jpg'],
+  {title:'TOIpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', imgs:['images/toype-1.jpg','images/toype-2.jpg','images/toype-3.jpg','images/toype-4.jpg','images/toype-5_dg.jpg','images/toype-6.jpg','images/toype-7.jpg','images/toype-8.jpg'],
    desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。'},
   {title:'Buddha Eye — ランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', imgs:['images/lamp-1.jpg','images/lamp-2.jpg','images/lamp-3.jpg','images/lamp-4.jpg','images/lamp-5.jpg','images/lamp-6.jpg'],
    desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ない。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
   {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', imgs:['images/shelf.jpg','images/shelf_dg.jpg'],
-   desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'}
+   desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'},
+  {title:'SHS — ウッドシェルフ・テーブル・スツール', en:'Wood shelf, table and stool', tag:'FURNITURE', dg:'shs', imgs:['images/shs-1.jpg','images/shs-2_dg.jpg','images/shs-3_dg.jpg','images/shs-4.jpg','images/shs-5.jpg','images/shs-6.jpg','images/shs-7.jpg','images/shs-8.jpg','images/shs-9_dg.jpg','images/shs-10_dg.jpg','images/shs-11_dg.jpg'],
+   desc:''}
 ];
 
 
@@ -703,15 +706,17 @@ const CAPS_EN = {
   'omsaal-8_dg':'Plans (1F–3F) S=1/300','omsaal-9_dg':'South elevation S=1/200','omsaal-10_dg':'Section A-A’ S=1/200','omsaal-11_dg':'Section B-B’ S=1/200',
   'psh-1':'Site (aerial photo)','psh-7_dg':'Plan','psh-8_dg':'Diagram',
   'pss-5_dg':'Plan (concept)','pss-6_dg':'Elevation (concept)','pss-7_dg':'Section (concept)',
-  'syc-1_dg':'Concept diagram','syc-8_dg':'Plan perspective','syc-9_dg':'Site plan / plan (coloured)',
+  'syc-1_dg':'Concept diagram','syc-2_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
   'faith-10_dg':'The “garment” and the structural frame','faith-11_dg':'Plans (GFL / 1FL)','faith-12_dg':'Plan (2FL)','faith-13_dg':'Plan (3FL)','faith-14_dg':'Elevation','faith-15_dg':'Section','faith-16_dg':'Unit 3A (plan, elevation, section)','faith-17_dg':'Bird’s-eye view (from above)','faith-18_dg':'Section detail','faith-19_dg':'Joint detail','faith-20_dg':'Expanded metal installation detail','faith-22_dg':'Setback and shadow study 1','faith-23_dg':'Setback and shadow study 2',
   'pil-2_dg':'School module plan','pil-5_dg':'Map of surveyed schools','pil-6_dg':'Site planning sketch',
   'kyc-3_dg':'Site plan / plan','idmt-3_dg':'Existing plan','idmt-4_dg':'Plan perspective (model)',
-  'liminal-2_dg':'Survey area (Norzin Lam)','toype-4_dg':'Drawing','shelf_dg':'Drawing'
+  'liminal-2_dg':'Survey area (Norzin Lam)','toype-5_dg':'Drawing','shelf_dg':'Drawing',
+  'shs-2_dg':'Wood shelf — elevation','shs-3_dg':'Wood shelf — cutting / assembly diagram','shs-8':'Materials','shs-9_dg':'Wood table — side elevation 2','shs-10_dg':'Wood table — side elevation','shs-11_dg':'Wood table — plan'
 };
 const PRODUCTS_EN = {
   toype:{ title:'TOIpe Stand', desc:'A playful touch for Bhutanese dining tables, where toilet paper often sits on the table. 3D-printed in PLA (polylactic acid).' },
   lamp:{ title:'Buddha Eye — Lampshade', desc:'Thimphu nights have little light for the time “between” activity and sleep. A table lamp that wraps light in Bhutanese handmade paper, made at the workshop of a craftsman who trained in Shimane.' },
+  shs:{ title:'SHS — Wood shelf, table and stool', desc:'' },
   shelf:{ title:'Shelf for the Stockpile Warehouse', desc:'A shelf for the stockpile warehouse, designed to withstand earthquakes and to let supplies be carried out quickly in a disaster.' }
 };
 /* 表示言語：ja（日本語版・既定）／ en（英語版）。?lang=en でも開けます */
