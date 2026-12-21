@@ -57,3 +57,9 @@
 - syc：番号付きは「1_SYC概念図」のみ。2 以降は メイン→lobby→gym→spectator→lecture→meeting→平面パース→drawn plan の順に仮で並べた
 - toype-1〜3、toype-4_dg 図面（「TOYpe部屋」「図面」は番号なしのため末尾）／lamp-1〜6
 - MTM フォルダは空のため OM Saal は変更なし
+
+## 2026-12-21 差し替え（SYC・TOYpe）＋新規 SHS
+個人\建築事務所HP\<作品> の番号順（番号＝掲載順、図面含む）。
+- syc-1_dg 概念図、syc-2_dg 3D平面図、syc-3〜8 パース、syc-9_dg 1FL平面図・配置、syc-10_dg 2FL平面図（PDFを画像化し余白を詰めた）
+- toype-1〜4 写真、toype-5_dg 図面（PDF）、toype-6〜8 写真
+- shs-1〜11（新規プロダクト「SHS — ウッドシェルフ・テーブル・スツール」）：2・3・9・10・11 が図面（_dg）
