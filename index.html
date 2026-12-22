@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</title>
-<meta name="description" content="Studio Yutaka Architects — 齋藤裕が主宰する建築設計事務所。日本とブータンを拠点に、プロダクトから公共建築まで、思考を設計する。">
+<meta name="description" content="Studio Yutaka Architects — 齋藤裕が主宰する建築設計事務所。日本とブータンを拠点に、プロダクトから公共建築、都市計画まで、思考を設計する。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Quicksand:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Jost:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -137,6 +137,7 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .pillar h4{font-size:14px;font-weight:500;margin:6px 0 2px;}
 .pillar .en{font-family:var(--round);font-size:11px;color:var(--gray);display:block;margin-bottom:10px;}
 .pillar p{font-size:12px;color:var(--mid);line-height:2;}
+.pillar p.pnote{font-size:11px;color:var(--gray);margin-top:10px;line-height:1.9;}
 
 /* ════ PRODUCTS ════ */
 .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
@@ -198,6 +199,7 @@ footer .f-sya i{font-style:normal;color:var(--gray);}
 footer{margin:120px 0 0;padding:28px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;font-family:var(--round);font-size:11px;color:var(--gray);letter-spacing:.08em;}
 footer .sns a{margin-left:18px;color:var(--accent);}
 footer .sns a:hover{color:var(--ink);}
+footer .sns .soon{margin-left:10px;color:var(--gray);font-size:11px;}
 
 /* 遊び：右下の「GL」高さ表示（スクロール量を建築の高さに見立てる） */
 .gl{position:fixed;right:20px;bottom:18px;z-index:90;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gray);display:flex;align-items:center;gap:8px;pointer-events:none;}
@@ -382,21 +384,28 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   <!-- ══════ THOUGHT ══════ -->
   <section id="thought">
     <div class="sec-head rv"><span class="sec-en">Thought</span><span class="sec-jp">思考</span></div>
-    <p class="thought-main rv" data-en="Delivering the <em>thought</em> behind the form">かたちの奥にある、<em>思考</em>をお届けします</p>
-    <p class="thought-lead rv" data-en="From the moment it is completed, a building changes its meaning with the people who use it and with time. That is why we value the questions and steps that led to a form more than the form itself. Drawings, site photographs and diagrams of thought — this site lays them side by side.">建物は完成した瞬間から、使う人や時間によって意味を変えていきます。だから私たちは「かたち」そのものよりも、そのかたちに至った問いと手順を大切にしています。図面、現場写真、そして思考のダイアグラム。このサイトでは、それらを並べて見ていただけるようにしました。</p>
-    <div class="formula rv" data-en="Form follows function, <b>function follows behavior</b>, <b>behavior follows form</b>. <b>Behavior is shaped by environment</b>.<small>From our thinking on TSW</small>">
-      形態は機能に従う、<b>機能は振舞に従う</b>、<b>振舞は形態に従う</b>。<b>振舞は環境に影響される</b>。
-      <small>Form follows function, function follows behavior, behavior follows form — and behavior is shaped by environment.（TSWで考えたこと より）</small>
+    <p class="thought-main rv" data-en="Conveying the <em>thought</em> behind the form">かたちの奥にある、<em>思考</em>をお届けします</p>
+    <p class="thought-lead rv" data-en="From the moment it is completed, a building changes its meaning with the people who use it and with time. We value the questions and the path that led to a form more than the form itself. Drawings and photographs, diagrams and sketches, and other small pieces: all of these “fragments” express what a building means.">建物は完成した瞬間から、使う人や時間によって意味を変えていきます。私たちは「かたち」そのものよりも、そのかたちに至った問いと道筋を大切にしています。図面や写真、ダイアグラムやドローイング、そのほかの小さな断片。これら全ての「かけら」たちが建物の意味を表しています。</p>
+    <p class="thought-lead rv" data-en="In our design we look not only at the scattered elements of a town and the historical records found in literature, but also at what cannot be seen at a glance, such as customs born in the region and the feelings of its people, and we pick them up one by one. In other words, we believe architecture is a large whole made of meaningful fragments gathered together.">私たちの設計では、散らばった街の要素や文献に掲載されている歴史的な記録だけでなく、その地域で生まれた慣習や人々の想いなど、一目では見えてこない要素にも着目し、それらを拾い上げていきます。つまり、意味を持つ「かけら」が集まってできた大きなかたまりが建築になると考えています。</p>
+    <p class="thought-lead rv" data-en="On this site we lay these fragments side by side, to share a glimpse of how we think.">このサイトでは、それら「かけら」を並べて見ていただき、私たちの思考の一端をお見せできるようにしました。</p>
+    <div class="formula rv" data-en="“Form follows function”, <b>function follows behavior</b>, <b>behavior follows form</b>. <b>Form is shaped by nature and behavior</b>.<small>From our thinking on TSW</small>">
+      「形態は機能に従う」、<b>機能は振舞に従う</b>、<b>振舞は形態に従う</b>。<b>形態は自然・振舞に影響される</b>。
+      <small>“Form follows function”, function follows behavior, behavior follows form — and form is shaped by nature and behavior.（TSWで考えたこと より）</small>
     </div>
+    <p class="thought-lead rv" data-en="To a well-known line published by an architect at the end of the 19th century (in quotation marks), I have humbly dared to add a few phrases. It may be an ordinary idea, but I believe the “form” of architecture should be shaped by the natural environment and human behaviour, taking into account its extent in space and over time.">19世紀末、有名な建築家によって発表された一文（「」内）に、私は恐れ多くも文をつけ足してみました。一般的なことかもしれませんが、建築の「かたち」は空間的・時間的な広がりを考慮して、自然環境や人間の振舞によって形成されるべきだと思います。</p>
     <div class="pillars">
       <div class="pillar rv"><span class="pn">01</span><h4 data-en="STUDIO and ARCHITECTS">STUDIO と ARCHITECTS</h4><span class="en">A place and its people</span>
-        <p data-en="STUDIO is a “place” where good discussion and thinking happen on any subject; ARCHITECTS are “people” who plan with intention. We want to remain both.">STUDIO はどんな主題でも良い議論と思考が交わされる「場所」、ARCHITECTS は意思を持って計画できる「人たち」。その両方であり続けたいと考えています。</p></div>
+        <p data-en="We chose these names to mean STUDIO, a “place” where good discussion and thinking happen on any subject, and ARCHITECTS, “people” who plan with intention. As long as richness continues to live there, any place can be a STUDIO and any people can be ARCHITECTS; it is not something bound by titles or names. And we want to remain both.">STUDIO はどんな主題でも良い議論と思考が交わされる「場所」、ARCHITECTS は意思を持って計画できる「人たち」という意味でつけています。そこに豊かさがあり続けられるのであれば、どんな場所でも STUDIO、どんな人たちでも ARCHITECTS であると考えます。肩書や名称によって括られてしまうものではありません。そして、その両方であり続けたいと考えています。</p>
+        <p class="pnote" data-en="(Throughout this site, “we” refers not only to those who design, but also to everyone who works with us.)">（これまでの文章で主語を「私たち」としているのは、設計する人間だけでなく、関わっていただいている方々を含めた意味を込めているためです）</p></div>
       <div class="pillar rv"><span class="pn">02</span><h4 data-en="Spatial studies of poetry">詩の空間学</h4><span class="en">Spatial studies of poetry</span>
-        <p data-en="A poem is felt differently depending on the reader’s situation and memories. We aim for architecture whose meaning keeps shifting, from the first impression to long after it has been well used.">詩は読む人の状況や記憶によって感じ方が変わります。第一印象から使い倒した後まで、空間の意味が移ろっていく建築を目指します。</p></div>
+        <p data-en="A poem is felt differently depending on the reader’s situation and memories. We aim for architecture whose meaning keeps shifting, from the first impression to long after it has been well used. By gathering fragments and weaving them together into architecture, we will keep refining our spatial studies of poetry.">詩は読む人の状況や記憶によって感じ方が変わります。第一印象から使い倒した後まで、空間の意味が移ろいゆく建築を目指します。「かけら」を集めて、それらを編んでゆくことで建築を構成し、これからも詩の空間学を練り上げていきたいと思います。</p>
+        <p class="pnote" data-en="* The title refers to The Poetics of Space (La Poétique de l’Espace) by Gaston Bachelard, one of the leading French philosophers of the 20th century.">※20世紀を代表するフランスの哲学者、ガストン・バシュラール『空間の詩学』（Gaston Bachelard, La Poétique de l’Espace）のタイトルを参考にしています。</p></div>
       <div class="pillar rv"><span class="pn">03</span><h4 data-en="Contextual dialogue">文脈との対話</h4><span class="en">Contextual dialogue</span>
-        <p data-en="Architecture never stands alone. As in our street survey in Thimphu, we begin by listening humbly to the place and its people.">建築は孤立して存在しません。ティンプーの街路調査のように、場所と人の声を謙虚に聴くことから始めます。</p></div>
+        <p data-en="Architecture never stands alone; it lives within natural and human environments such as forests and towns. As in our street survey, we begin by listening humbly to the place and its people.">建築は孤立して存在しません。森林や街といった自然的・人的環境の中で生きています。街路調査のように、場所と人の声を謙虚に聴くことから始めます。</p>
+        <p class="pnote" data-en="(See the author’s essay “Where Culture Takes a New Breath”, which argues that new culture emerges in the gap between regulation and custom.)">（参考：自著「Where Culture Takes a New Breath」— 規制と慣習の狭間に新しい文化が生まれるという論考）</p></div>
       <div class="pillar rv"><span class="pn">04</span><h4 data-en="A sense for difference">差異へのまなざし</h4><span class="en">A sense for difference</span>
-        <p data-en="The universal is sometimes impossible to feel; the character of a place appears in discomfort and misalignment. We focus on the “liminal zone” that emerges between regulation and everyday life.">普遍的なものは時に感じ取れません。違和感やズレにこそ、その場所らしさが現れる。規制と日常のあいだに生まれる「リミナル・ゾーン」に注目しています。</p></div>
+        <p data-en="The universal is sometimes impossible to feel; the character of a place also appears in discomfort and misalignment. We focus on the unstable yet lively places, “liminal zones”, that emerge between regulation and custom.">普遍的なものは時に感じ取ることができません。違和感やズレにも、その場所らしさが現れます。規制と慣習のあいだに生まれる不安定で活き活きとした場所（リミナル・ゾーン）に注目しています。</p>
+        <p class="pnote" data-en="(See the same essay.)">（参考：同上）</p></div>
     </div>
   </section>
 
@@ -414,13 +423,13 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
       <li><div><span class="d">2027.04</span><span class="k">STUDIO</span><span class="t" data-en="Relocating our base to Japan and starting full-scale practice (planned)">日本へ拠点を移し、本格的に活動を開始します（予定）<small>Relocating our base to Japan</small></span><span class="ar"></span></div></li>
       <li><div><span class="d">2026.12</span><span class="k">ESSAY</span><span class="t" data-en="Essay “Where Culture Takes a New Breath: The Liminal Zone between Regulation and Everyday Practice in Bhutan”">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<small>The liminal zone between regulation and everyday practice in Bhutan</small></span><span class="ar"></span></div></li>
       <li><div><span class="d">2026.07</span><span class="k">COMPLETION</span><span class="t" data-en="Stockpile Warehouses, Babesa (Thimphu) &amp; Tsirang — completed">備蓄倉庫（ティンプー・バベサ／チラン）竣工<small>Stockpile Warehouses, Babesa &amp; Tsirang — completed</small></span><span class="ar"></span></div></li>
-      <li><a href="https://data.shinkenchiku.online/projects/articles/SK_2024_07_126-0" target="_blank" rel="noopener"><span class="d">2024.07</span><span class="k">PUBLICATION</span><span class="t" data-en="Published in Shinkenchiku, July 2024 (OM Saal / Artificial Ground / Hut)">新建築 2024年7月号 掲載（担当：OM Saal／人工地盤／小屋）<small>Shinkenchiku 2024:07</small></span><span class="ar">→</span></a></li>
+      <li><a href="https://data.shinkenchiku.online/projects/articles/SK_2024_07_126-0" target="_blank" rel="noopener"><span class="d">2024.07</span><span class="k">PUBLICATION</span><span class="t" data-en="Published in Shinkenchiku, July 2024: a project I led at my previous office (OM Saal / Artificial Ground / Hut)">【前職主担当作品】新建築 2024年7月号 掲載（OM Saal／人工地盤／小屋）<small>Shinkenchiku 2024:07</small></span><span class="ar">→</span></a></li>
     </ul>
   </section>
 
   <!-- ══════ ABOUT ══════ -->
   <section id="about">
-    <div class="sec-head rv"><span class="sec-en">About</span><span class="sec-jp">事務所について</span></div>
+    <div class="sec-head rv"><span class="sec-en">About</span><span class="sec-jp">私たちについて</span></div>
     <div class="about">
       <div class="rv">
         <!-- ↓ 顔写真： images/portrait.jpg を置くと自動で表示されます -->
@@ -429,8 +438,8 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
       <div class="rv">
         <div class="name-jp ja-only">齋藤 裕</div>
         <div class="name-en">YUTAKA SAITO — Principal</div>
-        <p class="bio ja-only">1995年 茨城県日立市生まれ。長野の大学院 建築学専攻を修了。東京のアトリエ系建築設計事務所にて約4年間、住宅と倉庫などの計画を主担当し、高校改修、美術系作家の個展会場構成の補助を行う。2024年 Studio Yutaka Architects 設立。2025年からブータン王国インフラ運輸省（MoIT）インフラ設計課にて、JICAを通じて建築家として備蓄倉庫・学生寮・青少年センターなどの公共建築の設計を担当。2027年春に日本へ拠点を移し、日本をベースに世界中のプロジェクトに取り組む。</p>
-        <p class="bio-en">Born in Hitachi, Ibaraki in 1995. Completed a master’s degree in architecture in Nagano. During four years at an atelier practice in Tokyo, led the planning of houses and warehouses and assisted on a high-school renovation and the exhibition design of an artist’s solo show. He founded Studio Yutaka Architects in 2024. Since 2025 he has served as a project architect at the Infrastructure Design Division, Ministry of Infrastructure and Transport, Bhutan (JICA), designing public buildings including stockpile warehouses, a hostel for deaf students and youth centres. From spring 2027 the studio is based in Japan, working on projects worldwide.</p>
+        <p class="bio ja-only">1995年 茨城県生まれ。2020年 長野の大学院 建築学専攻を修了。東京のアトリエ系建築設計事務所にて約4年間、住宅と倉庫などの計画を主担当。その後、アルバイトにて高校改修、美術系作家の個展会場構成の補助を行い、2024年 Studio Yutaka Architects 設立。2025年からブータン王国インフラ運輸省（MoIT）インフラ設計課（IDD）にて、JICAを通じて建築家として備蓄倉庫・学生寮・青少年センターなどの公共建築の設計を主担当。2027年春に日本へ拠点を移し、日本をベースに世界中のプロジェクトに取り組む。</p>
+        <p class="bio-en">Born in Ibaraki in 1995. Completed a master’s degree in architecture in Nagano in 2020. During about four years at an atelier practice in Tokyo, he led the planning of houses and warehouses. He then assisted, on a part-time basis, on a high-school renovation and the exhibition design of an artist’s solo show, and founded Studio Yutaka Architects in 2024. Since 2025 he has been the lead designer, through JICA, at the Infrastructure Design Division (IDD), Ministry of Infrastructure and Transport (MoIT), Bhutan, designing public buildings including stockpile warehouses, a hostel for deaf students and youth centres. From spring 2027 the studio is based in Japan, working on projects worldwide.</p>
         <div class="cv">
           <h5>EDUCATION</h5>
           <div class="cv-row"><span class="y">2018</span><span data-en="B.Eng. in Architecture, Nagano">長野の大学 建築学科 卒業<span class="en">B.Eng. in Architecture, Nagano</span></span></div>
@@ -440,7 +449,12 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
           <div class="cv-row"><span class="y">2024–</span><span data-en="Principal, Studio Yutaka Architects">Studio Yutaka Architects 主宰<span class="en">Principal, Studio Yutaka Architects</span></span></div>
           <div class="cv-row"><span class="y">2025–27</span><span data-en="Project Architect, IDD, DoID, MoIT, Bhutan (JICA)">ブータン王国 インフラ運輸省 インフラ設計課（JICA）<span class="en">Project Architect, IDD, DoID, MoIT, Bhutan (JICA)</span></span></div>
           <h5>RESEARCH</h5>
-          <div class="cv-row"><span class="y">2026</span><span data-en="Essay: The liminal zone in Thimphu’s colonnades">論考「ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: The liminal zone in Thimphu's colonnades</span></span></div>
+          <div class="cv-row"><span class="y">2026</span><span data-en="Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan</span></span></div>
+          <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Horita, S., Terauchi, M., and Saito, Y. “Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9318, pp. 685–686, 2020.">論文「作家美術館の作品解説における文構成―作家美術館の作品解説における設計意図の具体化（1）」堀田翔平，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（関東），pp. 685–686，2020年<span class="en">Thesis: Horita, S., Terauchi, M., and Saito, Y. “Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9318, pp. 685–686, 2020.</span></span></div>
+          <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Horita, S. “Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9319, pp. 687–689, 2020.">論文「作家美術館の作品解説における文の成分と頻出組み合わせ―作家美術館の作品解説における設計意図の具体化（2）」齋藤裕，寺内美紀子，堀田翔平，日本建築学会大会学術講演梗概集（関東），pp. 687–689，2020年<span class="en">Thesis: Saito, Y., Terauchi, M., and Horita, S. “Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9319, pp. 687–689, 2020.</span></span></div>
+          <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9164, pp. 327–328, 2019.">論文「一棟型中低層集合住宅作品における共用空間と住戸の向き―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成1」齋藤裕，寺内美紀子，小山田優衣，日本建築学会大会学術講演梗概集（北陸），pp. 327–328，2019年<span class="en">Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9164, pp. 327–328, 2019.</span></span></div>
+          <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Oyamada, Y., Terauchi, M., and Saito, Y. “Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (2).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9165, pp. 329–330, 2019.">論文「一棟型中低層集合住宅作品における共有領域の構成―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成2」小山田優衣，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（北陸），pp. 329–330，2019年<span class="en">Thesis: Oyamada, Y., Terauchi, M., and Saito, Y. “Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (2).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9165, pp. 329–330, 2019.</span></span></div>
+          <div class="cv-row"><span class="y">2018</span><span data-en="Design Presentation: Saito, Y., and Terauchi, M. “A Vision for a Distributed Art City through Site-Specific Art.” &lt;i&gt;Summaries of Architectural Design Works of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Tohoku, No. 14064, pp. 128–129, 2018.">発表「サイトスペシフィックアートによる分散型美術都市構想」齋藤裕，寺内美紀子，日本建築学会大会建築デザイン発表梗概集（東北），pp. 128–129，2018年<span class="en">Design Presentation: Saito, Y., and Terauchi, M. “A Vision for a Distributed Art City through Site-Specific Art.” <i>Summaries of Architectural Design Works of Annual Meeting, Architectural Institute of Japan</i>, Tohoku, No. 14064, pp. 128–129, 2018.</span></span></div>
         </div>
       </div>
     </div>
@@ -467,7 +481,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
           <tr><td>ADDRESS</td><td>Coming soon</td></tr>
           <tr><td>MAIL</td><td>txfuhvdjb03185[@]gmail[.]com<br><small style="color:var(--mid);font-size:11px;" data-en="* Please remove the [ ] when using this address.">※使用の際は[]を外してください。</small></td></tr>
         </table>
-        <p style="font-size:12px;color:var(--mid);margin-top:24px;line-height:2.1;" data-en="Feel free to contact us about commissions, consultations or collaborations — about architecture, or about anything else.">設計のご依頼・ご相談・協働のお誘いなど、お気軽にご連絡ください。建築のことでも、そうでないことでも。</p>
+        <p style="font-size:12px;color:var(--mid);margin-top:24px;line-height:2.1;" data-en="Feel free to contact us about commissions, consultations or collaborations — about architecture, or about anything else.">設計のご依頼・ご相談・協働のお誘いなど、お気軽にご連絡ください。建築のことでも、それ以外のことでも。</p>
       </div>
       <div class="rv">
         <!-- ↓ action に Formspree 等の URL を入力すると送信できます（例: https://formspree.io/f/XXXXXXXX） -->
@@ -490,6 +504,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
       <a href="#" target="_blank" rel="noopener">Instagram</a>
       <a href="#" target="_blank" rel="noopener">note</a>
       <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="soon">(coming soon)</span>
     </span>
   </footer>
 </main>
@@ -515,10 +530,10 @@ const PROJECTS = [
     type:'HOUSE + MUSIC HALL / 音楽練習室兼用住宅', year:'2021–2024', place:'Inagi, Tokyo, Japan',
     title:'OM Saal // 人工地盤 // 小屋',
     en:'OM Saal // Artificial Ground // Hut (MTM Project)',
-    desc:'駅に近い工場跡地・駐車場だった角地に、五角形平面をもつピアノホール付住宅と、さまざまな用途に対応する張弦梁の小屋、それらを結ぶ人工地盤を計画した。人工地盤と小屋の下は駐車場と車の転回スペースとなり、地上を街に開いたまま、上空に新しい地面をつくる。ピアノホールは厚さ270mmのRC壁によるボックス・イン・ボックスとし、平行な面をもたない五角形平面で音の定在波を抑えた。300mmの紙管型枠で打設したハーフボイドスラブ、1〜12段をRC・それより上を鉄骨とし、EPS型枠で三次元曲面の段裏を打ち出した螺旋階段など、素材ごとの施工方法から形を決めている。小屋は静岡県産材の木造張弦梁屋根による約60㎡の無柱空間で、南面の大きなシャッターを開けると3つの建物がひとつにつながる。',
-    descEn:'A house with a pentagonal piano hall, a timber string-beam hut and the artificial ground that links them, on a former factory lot near a station. Parking runs beneath the new ground; the piano hall is an RC box-in-box with no parallel walls; a spiral stair shifts from concrete to steel; and a large south shutter opens the column-free hut to join all three buildings. Published in Shinkenchiku, July 2024 (worked on at a Tokyo atelier).',
+    desc:'【前職主担当作品】※本来の解説は、前職の主宰建築家による文章を正としてください。ここでの文章は、所員だった私の主観による補助的な解説です。<br><br>駅に近い工場跡地・駐車場だった角地に、五角形平面をもつピアノホール付住宅と、さまざまな用途に対応する張弦梁の小屋、それらを結ぶ人工地盤を計画した。人工地盤と小屋の下は駐車場と車の転回スペースとなり、地上を街に開いたまま、上部スペースに新しい地面をつくる。ピアノホールは厚さ270mmのRC壁によるボックス・イン・ボックスとし、平行な面をもたない五角形平面で音の定在波を抑えた。300mmの紙管型枠で打設したハーフボイドスラブ、1〜12段をRC・それより上を鉄骨とし、高強度EPS型枠で三次元曲面の段裏を打ち出した螺旋階段など、素材ごとの施工方法から形を決めている。小屋は静岡県産材の木造張弦梁屋根による約60㎡の無柱空間で、南面の大きなシャッターを開けると3つの建物がひとつにつながる。<br><br>一般的に協働させていただく組織（構造事務所、施工会社、設備会社〈電気・水道〉、市役所、消防署、建築確認事務所）の他に、テキスタイルデザイナー、発泡スチロール加工会社、製材所、市役所道路管理課など、様々な関係者との協働で成立したこの計画は、施主様の深いご理解とご協力によって竣工しました。関わっていただいた皆様にとって良い効果が生まれる一つの建築として、活用され続けることを祈っております。',
+    descEn:'[A project I led at my previous office] * The official description is the one written by the principal architect of that office; this text is a supplementary account from my own perspective as a staff member.<br><br>A house with a pentagonal piano hall, a timber string-beam hut and the artificial ground that links them, on a former factory lot near a station. Parking runs beneath the new ground; the piano hall is an RC box-in-box with no parallel walls; a spiral stair shifts from concrete to steel, its curved soffit cast in high-strength EPS formwork; and a large south shutter opens the column-free hut to join all three buildings. Published in Shinkenchiku, July 2024.<br><br>Beyond the usual partners (structural engineers, the contractor, electrical and plumbing contractors, the city office, the fire department and the building-certification office), the project was realised with a textile designer, an EPS fabricator, a sawmill and the city’s road management division, and was completed thanks to the client’s deep understanding and support. I hope it continues to be used as a building that brings good to everyone involved.',
     thought:'建築を完成形として閉じるのではなく、街との関係を育みながら、街の発展と共に伴走していく器としてつくること。工場跡地という土地の記憶と、駅前の人の流れ、施主の音楽を、人工地盤という「新しい地面」で結び直した。',
-    data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて担当'],['Photo','実務ポートフォリオより']],
+    data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて主担当'],['Photo','実務ポートフォリオより']],
     images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg','images/omsaal-5.jpg','images/omsaal-6.jpg','images/omsaal-7.jpg','images/omsaal-8_dg.jpg','images/omsaal-9_dg.jpg','images/omsaal-10_dg.jpg','images/omsaal-11_dg.jpg']
   },
   {
@@ -526,8 +541,8 @@ const PROJECTS = [
     type:'WAREHOUSE / 備蓄倉庫', year:'2025–2026', place:'Babesa, Thimphu / Tsirang, Bhutan',
     title:'Adaptable Stockpile Nexus — 備蓄倉庫（バベサ・チラン）',
     en:'Template plan for Stockpile Warehouse (TSW)',
-    desc:'災害大国・日本から来た建築家への「各地域に災害に対応できる備蓄倉庫を」という依頼。敷地も備蓄品も未確定だったため、まず“テンプレート”を設計し、敷地が決まったら“ささやかな変更”で対応できる計画とした。平面は線対称とし、地形によって左右反転が可能。床高は南部の洪水浸水高1.4mを上回る1.5mとし、地域の想定浸水高に応じて階段数を増減するだけで床を上下できる。外観はブータン伝統建築の慣習に徹底して従い、切り分けた断面から内部までを「戦場」とした。壁はレンガを二重にしたダブルスキンで、温湿度変化を抑えて備蓄品を守り、落石や害獣から建物を守る。',
-    descEn:'With neither site nor inventory fixed, the project started as a template that can absorb “minor adjustments” once a site is chosen. A symmetrical plan that can be mirrored, a floor raised 1.5 m above recent flood levels and adjustable by the number of steps, and a double brick skin protecting supplies from temperature, humidity, rockfall and pests. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
+    desc:'災害大国・日本から来た建築家への「各地域に災害に対応できる備蓄倉庫を」という依頼。敷地も備蓄品も未確定だったため、まず“テンプレート”を設計し、敷地が決まったら“ささやかな”変更で対応できる計画とした。平面は線対称とし、地形によって左右反転が可能。床高はブータン南部の洪水浸水高1.4mを上回る1.5mとし、地域の想定浸水高に応じて階段数を増減するだけで床を上下できる。外観はブータン伝統建築の慣習に徹底して従い、切り分けた断面から内部までに設計の主眼を置いた。壁はレンガを二重にしたダブルスキンで、温湿度変化を抑えて備蓄品を守り、落石や害獣・害虫から建物を守る。',
+    descEn:'A request to an architect from disaster-prone Japan: stockpile warehouses that can respond to disasters in each region. With neither site nor inventory fixed, the project started as a template that can absorb “minor” changes once a site is chosen. The symmetrical plan can be mirrored to suit the terrain; the floor is raised 1.5 m, above the 1.4 m flood level of southern Bhutan, and can be adjusted simply by the number of steps. The exterior strictly follows the conventions of traditional Bhutanese architecture, while the design focuses on everything from the cut section to the interior. A double brick skin protects supplies from changes in temperature and humidity, and the building from rockfall, animals and insects. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
     thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
     images:['images/tsw-1.jpg','images/tsw-2.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5_dg.jpg','images/tsw-6_dg.jpg','images/tsw-7_dg.jpg','images/tsw-8_dg.jpg','images/tsw-9_dg.jpg','images/tsw-10.jpg']
@@ -548,9 +563,9 @@ const PROJECTS = [
     type:'DORMITORY / 学生寮', year:'2026–', place:'Drugyel, Paro, Bhutan',
     title:'Visible Connections — パロ ろう学生のための寄宿舎',
     en:'Paro Student Hostel for deaf students (PSH)',
-    desc:'聴覚に障がいのある学生（移動に障がいのある学生を含む）約68名のための寄宿舎。ノイズキャンセリングのイヤフォンで街を歩くと、視界が遮られる「角」がとても怖かった。そこで、照明サインが機能しやすく見通しの良い「カラーチューブ」を30°ずつ振って結合し、危険な角を減らしながら自分の居場所が分かる平面とした。3層に重ね、中央に三角形の鉛直ボイドを貫入。光を落とすと同時に、階をまたいで学生同士が手話や視線で交流できる。居室は通風・採光のために建物端へ、談話スペースは中央ボイドへ。交流の濃度が中心から端へグラデーショナルに変化する。',
-    descEn:'A hostel for around 68 students with hearing impairments. Colour-coded “tubes” rotated by 30° reduce blind corners and keep sightlines open; a triangular void through three floors brings in light and lets students communicate visually across levels. Interaction fades gradually from the central void to quiet rooms at the edges.',
-    thought:'ろうは障がいであると同時に「視覚優位」とも言える。目と手が主役になる空間を、DeafSpace の知見とブータンの景観規制（外はアースカラー、内はRGBの色彩）のあいだで探っている。',
+    desc:'聴覚に障がいのある学生（移動に障がいのある学生を含む）約68名のための寄宿舎。ノイズキャンセリングのイヤフォンで街を歩くと、視界が遮られる「角」がとても怖かった。そこで、照明サインが機能しやすく見通しの良い「カラーチューブ」を30°ずつ振って結合し、危険な角を減らしながら、素材の質や色で自分の居場所が分かる平面とした。3層に重ね、中央に三角形の鉛直ボイドを貫入。光を落とすと同時に、階をまたいで学生同士が手話や視線で交流できる。居室は通風・採光のために建物端へ、談話スペースは中央ボイドへ。交流の濃度が中心から端へグラデーショナルに変化する。',
+    descEn:'A hostel for around 68 students with hearing impairments. Colour-coded “tubes” rotated by 30° reduce blind corners and keep sightlines open, while the quality and colour of materials tell students where they are. A triangular void through three floors brings in light and lets students communicate visually across levels. Interaction fades gradually from the central void to quiet rooms at the edges.',
+    thought:'ろうは障がいであると同時に「視覚優位」とも言える。目と手が主役になる空間を、DeafSpace の知見とブータンの景観規制（外はアースカラー、内はRGBの色彩）のあいだで探った。調査で分かった「視覚優位」性は、外観に現れるブータンらしさの伝統装飾にも影響する。無批判な記号の引用には十分な注意が必要である。使いやすいリソースともいえる伝統装飾は、規制によって不使用が許されないが、次世代の職人の育成にコストをかけ、利用者である学生のアイデンティティ醸成のためにも必要だと判断した。外観のカラーの引用や、都市的な通路と部屋の構成から、ブータン的な記号を外部から内部へと浸透させ、全体を通して地域性を整えることができたと思う。',
     data:[['Client','MoESD（教育・技能開発省）'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC造（一部S造）／地上3階'],['Building area','約 671.9 ㎡'],['Total floor','約 2,015.7 ㎡'],['Status','基本設計（2026年2月〜）']],
     images:['images/psh-1.jpg','images/psh-2.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-5.jpg','images/psh-6.jpg','images/psh-7_dg.jpg','images/psh-8_dg.jpg']
   },
@@ -559,8 +574,8 @@ const PROJECTS = [
     type:'EMERGENCY LOGISTICS / 防災拠点', year:'2026–2028（竣工予定）', place:'Paro, Bhutan',
     title:'大型備蓄倉庫 — 緊急避難施設・人道支援物資備蓄センター',
     en:'Paro Stockpile Shelter (PSS)',
-    desc:'地震・鉄砲水・土砂災害などの大規模災害時に、国内外からの人道支援を受け止める平屋の多目的避難施設兼物流センター。ティンプーの備蓄倉庫より大規模で、敷地未確定のまま「敷地なしで設計を始める」という指示からスタートした。荷下ろしエリアの高さ5,000mm、木造部とS造部を組み合わせた架構、断熱サンドイッチパネルの屋根に一部透明パネルを用い、ブータンの窓や柱のエレメントを纏わせる方向で検討中。',
-    descEn:'A single-storey emergency shelter and humanitarian logistics hub, larger than the Thimphu warehouse. Started without a confirmed site; a hybrid of timber and steel frames with insulated panels and translucent roof sections, dressed with Bhutanese window and column elements.',
+    desc:'地震・鉄砲水・土砂災害などの大規模災害時に、国内外からの人道支援を受け止める平屋の多目的避難施設兼物流センター。ティンプーの備蓄倉庫より大規模で、敷地未確定のまま「敷地なしで設計を始める」という指示からスタートした。大規模な鉄骨造の倉庫に貫入する鉄筋コンクリート造の家型チューブは、多機能を有するとともに、倉庫とその他の機能をゾーニングする。断熱サンドイッチパネルの屋根に一部透明パネルを用い、ブータンの窓や柱のエレメントを纏わせる方向で検討中。',
+    descEn:'A single-storey emergency shelter and humanitarian logistics hub, larger than the Thimphu warehouse, started without a confirmed site. Gable-shaped reinforced-concrete “tubes” piercing a large steel-framed warehouse hold multiple functions while zoning the warehouse from other uses. Insulated sandwich-panel roofs with some translucent panels, dressed with Bhutanese window and column elements, are under study.',
     thought:'冷蔵倉庫は必要か、フォークリフトは入るか、何人が避難し何人分を備蓄するのか。決まっていないことを問いとして並べ、決まった順にルールを書き換えていく設計。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC基礎／木造＋S造（H-300×150）'],['Roof','PUFサンドイッチパネル／一部透明パネル'],['Status','コンセプト設計（2026年8月〜）']],
     images:['images/pss-1.jpg','images/pss-2.jpg','images/pss-3.jpg','images/pss-4.jpg','images/pss-5_dg.jpg','images/pss-6_dg.jpg','images/pss-7_dg.jpg']
@@ -581,9 +596,9 @@ const PROJECTS = [
     type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Samtse, Bhutan',
     title:'屋根の下で根を張る — サムツェ青少年センター',
     en:'Grow Roots, Below the Roof — Samtse Youth Center (SYC)',
-    desc:'スマートフォンの普及で対面の会話が減るなか、「家庭」「学校」に続く第3の場所として計画した青少年センター。ブータン建築の勾配屋根をヒマラヤの山並みを思わせる大屋根へと変形し、その下に大小さまざまな四角いボリュームを並べた。防音が必要な諸室だけをボリュームとして確保し、それ以外は間仕切りのないオープンスペースに若者の活動があふれ出す。縦動線を各面に、横動線を用途の異なる利用者が自然に出会うように配置した「図と地」の構成。',
-    descEn:'A “third place” for young people in southern Bhutan. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them — a figure–ground arrangement that invites chance encounters.',
-    thought:'1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長を促すと考えた。',
+    desc:'ブータンでもスマートフォンの普及が進み、フィジカルな対面の会話が減るなか、「家庭」「学校」に続く第3の場所として計画したユースセンター。ブータン建築の勾配屋根をヒマラヤの山並みを思わせる大屋根へと変形し、その下に大小さまざまな四角いボリュームを並べた。防音が必要な諸室だけをボリュームとして確保し、それ以外は間仕切りのないオープンスペースに若者の活動があふれ出す。縦動線を各面に、横動線を用途の異なる利用者が自然に出会うように配置した「図と地」の構成。',
+    descEn:'As smartphones spread in Bhutan too and physical, face-to-face conversation declines, a youth centre planned as a “third place” after home and school. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them, in a figure–ground arrangement that invites chance encounters.',
+    thought:'学校では学べない経営戦略や地域創生のレクチャーが行われるこの施設の1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長、そして形式に縛られない豊かな活動を促すと考えた。',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
     images:['images/syc-1_dg.jpg','images/syc-2_dg.jpg','images/syc-3.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8.jpg','images/syc-9_dg.jpg','images/syc-10_dg.jpg']
   },
@@ -601,21 +616,20 @@ const PROJECTS = [
   {
     id:'idmt', cat:'built', dg:'idmt', idea:'小さな改修ほど、毎日使う人の振舞いを観察する。',
     type:'INTERIOR / インテリア', year:'2025', place:'MoIT, Thimphu, Bhutan',
-    title:'インフラ運輸省 トイレ改修',
-    en:'Interior Design of MoIT Toilet (IDMT)',
-    desc:'政府の要人を迎えるための改修計画の一部。既存の内装を活かしながら、清掃しやすいユニバーサルデザイン、和式から洋式への更新、窓まわりの改善を行い、モダンな空間へと刷新した。',
-    descEn:'Part of a renovation for important government guests: a modern interior that keeps the existing fabric while improving cleaning, fixtures and windows.',
-    thought:'小さな改修ほど、毎日使う人の振舞いを丁寧に観察する。',
+    title:'インフラ運輸省 トイレ改修【設計補助】',
+    en:'Interior Design of MoIT Toilet (IDMT) — Design assistance',
+    desc:'政府の要人を迎えるための改修計画の一部。既存の内装を活かしながら、清掃しやすいユニバーサルデザイン、和式から洋式への更新、窓まわりの改善を行い、要望に沿ってモダンな空間へと刷新した。',
+    descEn:'Part of a renovation for important government guests: keeping the existing fabric, it improved cleaning with universal design, replaced squat toilets with Western-style ones and upgraded the windows, creating a modern interior as requested.',
     data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
     images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4_dg.jpg']
   },
   {
-    id:'moca', cat:'research', dg:'moca', idea:'設計図の無いゾンの構成を、現代の公共建築へ翻訳する。',
+    id:'moca', cat:'research', dg:'moca', idea:'設計図の無い伝統的なゾンの構成を、現代の公共建築へ翻訳する。',
     type:'MUSEUM (SELF-INITIATED) / 美術館構想', year:'2025–', place:'Dechencholing, Thimphu, Bhutan',
-    title:'MoCA, Thimphu — ティンプー現代美術館構想',
-    en:'Museum of Contemporary Art, Thimphu',
-    desc:'ブータンの「High Value, Low Volume」の観光政策を背景に、現代美術を通じて高付加価値の体験を生み、文化を守り、国民の自由な思考を後押しする美術館の自主提案。ゲレフ（GMC）とティンプーの両輪で国全体に利益を還元することを目指し、ミュージアムショップを手すき紙工房や伝統工芸学校などへの“出張所”として位置づける。立地条件と平面構成は、自身のゾン研究を踏襲する。',
-    descEn:'A self-initiated proposal for a contemporary art museum in Thimphu, aligned with Bhutan’s “High Value, Low Volume” tourism policy. The museum shop acts as an outpost connecting visitors to craft institutions across the city; siting and plan draw on the author’s research into Dzong configuration.',
+    title:'MoCA, Thimphu — ティンプー現代美術館構想【進行中】',
+    en:'Museum of Contemporary Art, Thimphu — in progress',
+    desc:'ブータンの「High Value, Low Volume」の観光政策を背景に、現代美術を通じて高付加価値の体験を生み、文化を守り、国民の自由な思考を後押しする美術館の自主提案。ゲレフ（GMC）とティンプーの両輪で国全体に利益を還元することを目指し、ミュージアムショップを手すき紙工房や伝統工芸学校などへの“出張所”として位置づける。立地条件と平面構成は、自身のゾン研究・都市論考を踏襲する。',
+    descEn:'A self-initiated proposal for a contemporary art museum in Thimphu, aligned with Bhutan’s “High Value, Low Volume” tourism policy. The museum shop acts as an outpost connecting visitors to craft institutions across the city; siting and plan draw on the author’s research into Dzong configuration and urban studies.',
     thought:'ゾンは「設計図を描かず、宗教的指導者の指示や聖地性によって建てられた」。その平面構成と立地の関係を読み解き、現代の公共建築へと翻訳する試み。',
     data:[['Type','自主提案（構想）'],['Site','RBG Cricket Ground, Dechencholing'],['Program','常設・企画展示室／ショップ／カフェ／屋外シアター'],['Status','構想中']],
     images:[]  /* 写真を追加したら 'images/xxx.jpg' を記入 */
@@ -623,11 +637,10 @@ const PROJECTS = [
   {
     id:'liminal', cat:'research', dg:'liminal', idea:'規制は文化を固定する枠ではなく、生み出す条件になりうる。',
     type:'URBAN RESEARCH / 都市研究', year:'2025–2026', place:'Norzin Lam, Thimphu, Bhutan',
-    title:'Where Culture Takes a New Breath — 規制と日常実践のあいだのリミナル・ゾーン',
-    en:'The Liminal Zone — Colonnades of Norzin Lam',
+    title:'文化が新たに息づく場所 — 規制と日常実践のあいだのリミナル・ゾーン',
+    en:'Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan',
     desc:'ブータンはCDC2024などで伝統建築の外観を厳格に規制する一方、市民の空間利用には寛容である。その矛盾は何を生むのか。ティンプーの主要街路ノルジン・ラム（約1.3km）で約1年7か月のフィールドワークを行い、規制が義務化したコロネード空間に、市民の戦術的な占有によって「生活の場」が生まれていることを記述した。規制を文化を固定する枠組みではなく、文化を生成する条件として捉え直す論考。',
     descEn:'Fieldwork along Norzin Lam, Thimphu’s main street, shows how colonnades mandated by strict façade regulations are tactically occupied by citizens and turned into everyday living space — regulation not as a fixative of culture but as a condition for producing it.',
-    thought:'スウェット姿で歩く人のそばで、伝統衣装の人々がドマを嗜みながら腰掛けて談笑する。規制の産物でも文化の刷り込みでもない、両者の恒常的な調整の場。',
     data:[['Type','論考'],['Field','Norzin Lam, Thimphu（59棟を調査）'],['Keywords','コロネード／リミナリティ／公私境界']],
     images:['images/liminal-1.jpg','images/liminal-3.jpg','images/liminal-4.jpg','images/liminal-5.jpg','images/liminal-2_dg.jpg']
   }
@@ -653,13 +666,13 @@ const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,'
 /* PRODUCTS — プロダクトデータ */
 const PRODUCTS = [
   {title:'TOIpe Stand', en:'Toilet paper stand', tag:'CRAFT / 3D PRINT', dg:'toype', imgs:['images/toype-1.jpg','images/toype-2.jpg','images/toype-3.jpg','images/toype-4.jpg','images/toype-5_dg.jpg','images/toype-6.jpg','images/toype-7.jpg','images/toype-8.jpg'],
-   desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。'},
+   desc:'トイレットペーパーをテーブルに置くことの多いブータンの食卓に、遊び心を。PLA（ポリ乳酸）による3Dプリント。組み合わせを変更して、カラフルなアクセサリースタンドにも変容する。'},
   {title:'Buddha Eye — ランプシェード', en:'Lampshade of Bhutanese handmade paper', tag:'LIGHTING', dg:'lamp', imgs:['images/lamp-1.jpg','images/lamp-2.jpg','images/lamp-3.jpg','images/lamp-4.jpg','images/lamp-5.jpg','images/lamp-6.jpg'],
-   desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ない。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
+   desc:'ティンプーの夜には、活動と就寝の“あいだ”の明かりが少ないと感じた。島根で学んだ職人の工房で漉かれたブータンの手すき紙で、光を包むテーブルランプをつくった。'},
   {title:'備蓄倉庫の棚', en:'Shelf for TSW', tag:'FURNITURE', dg:'shelf', imgs:['images/shelf.jpg','images/shelf_dg.jpg'],
    desc:'地震に耐え、災害時に素早く搬出できることを考えた、備蓄倉庫のための棚。'},
   {title:'SHS — ウッドシェルフ・テーブル・スツール', en:'Wood shelf, table and stool', tag:'FURNITURE', dg:'shs', imgs:['images/shs-1.jpg','images/shs-2_dg.jpg','images/shs-3_dg.jpg','images/shs-4.jpg','images/shs-5.jpg','images/shs-6.jpg','images/shs-7.jpg','images/shs-8.jpg','images/shs-9_dg.jpg','images/shs-10_dg.jpg','images/shs-11_dg.jpg'],
-   desc:''}
+   desc:'日々の生活を支えるアイテムたちを丁寧に実測し、棚の寸法に反映することで、居住空間の清廉さを支える計画。雑多で散漫になりがちな生活必需品を、棚という枠組みに収容し、バラバラなまま統一感を持たせ、生活の個性・振舞を保ったまま、ワンフロアの空間を調停していった。'}
 ];
 
 
@@ -669,7 +682,7 @@ const PRODUCTS = [
 const PROJECTS_EN = {
   omsaal:{ type:'HOUSE + MUSIC HALL', idea:'Reconnecting the latent elements of the town to the city through artificial ground and a hut.',
     thought:'Not closing architecture off as a finished object, but making a vessel that grows its relationship with the town and accompanies its development. The memory of a former factory site, the flow of people near the station and the client’s music are tied together again by a “new ground”: the artificial deck.',
-    data:[['Client','Private'],['Program','House with music practice room, artificial ground, storage'],['Structure','RC wall structure (partly timber and steel)'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3 (completed 2024.3.27)'],['Publication','Shinkenchiku, July 2024, pp.126–135'],['Role','In charge at an atelier practice in Tokyo'],['Photo','From professional portfolio']] },
+    data:[['Client','Private'],['Program','House with music practice room, artificial ground, storage'],['Structure','RC wall structure (partly timber and steel)'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3 (completed 2024.3.27)'],['Publication','Shinkenchiku, July 2024, pp.126–135'],['Role','Project lead at an atelier practice in Tokyo'],['Photo','From professional portfolio']] },
   tsw:{ type:'WAREHOUSE', idea:'Assuming nothing is fixed, design a “template” that can be changed.',
     thought:'The protagonist is not people but the stockpile. Rather than acting directly on behaviour, the height of the skirting (the top of casters, trolleys, desks and loads carried in the arms) gives “hints” for arranging furniture and indirectly orders behaviour. Replaceable when damaged, the skirting also protects the building.',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Program','Disaster stockpile warehouse and workshop'],['Status','Two buildings completed, July 2026'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','Symmetry / FL +1.5 m / double skin / skirting']] },
@@ -677,7 +690,7 @@ const PROJECTS_EN = {
     thought:'Trend analysis → field survey → questionnaire → design → workshop. The design is the very process of raising questions together with the people who will use the building.',
     data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Status','Survey and design in progress (since Sep 2026)']] },
   psh:{ type:'DORMITORY', idea:'Removing “corners” to open sightlines where eyes and hands can communicate.',
-    thought:'Deafness is a disability, but it can also be called visual primacy. We are searching for spaces where eyes and hands take the lead, between DeafSpace principles and Bhutan’s landscape regulations (earth colours outside, RGB colours inside).',
+    thought:'Deafness is a disability, but it can also be called visual primacy. We searched for spaces where eyes and hands take the lead, between DeafSpace principles and Bhutan’s landscape regulations (earth colours outside, RGB colours inside). The visual primacy revealed by our survey also affects the traditional ornament that gives the exterior its Bhutanese character, so uncritical quotation of symbols calls for great care. Traditional ornament, an easy resource to draw on, cannot be omitted under the regulations, but we judged it necessary as an investment in training the next generation of craftspeople and in nurturing the identity of the students who live here. By quoting the exterior colours and through an urban composition of corridors and rooms, Bhutanese symbols permeate from outside to inside, giving the whole a coherent sense of place.',
     data:[['Client','MoESD (Ministry of Education and Skills Development)'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Structure','RC (partly steel), 3 storeys'],['Building area','approx. 671.9 m²'],['Total floor','approx. 2,015.7 m²'],['Status','Schematic design (since Feb 2026)']] },
   pss:{ type:'EMERGENCY LOGISTICS', year:'2026–2028 (completion planned)', idea:'Listing open questions and rewriting the rules in the order they are decided.',
     thought:'Is cold storage needed? Can a forklift get in? How many people will shelter here, and for how many is stock kept? The design lists what is undecided as questions and rewrites its rules in the order they are answered.',
@@ -686,19 +699,17 @@ const PROJECTS_EN = {
     thought:'The rationality of collective housing has brought people too close to each other and to nature. By introducing the luxury of “being apart” and partly dressing a “naked” architecture in a “garment”, the overload of the city is modulated into richness.',
     data:[['Competition','Faith Design Competition 2026'],['Program','Collective housing (10 units / 16 rooms, 4 convertible to offices)'],['Site','Kyodo, Setagaya, Tokyo'],['Structure','RC frame + perforated-metal “garment”'],['Period','2026.4–5'],['Result','Not selected'],['Team','Individual']] },
   syc:{ type:'YOUTH CENTRE', idea:'Under one large roof, room to choose your own place.',
-    thought:'On the grand stair of the ground floor, young people drink coffee with a book borrowed from the shelf beside them, or look things up on their laptops. Not being tied to assigned places, and staying wherever and for as long as they like, encourages free growth.',
+    thought:'The centre hosts lectures on business strategy and regional revitalisation that schools do not teach. On its grand stair on the ground floor, young people drink coffee with a book borrowed from the shelf beside them, or look things up on their laptops. Not being tied to assigned places, and staying wherever and for as long as they like, encourages free growth and rich activity unbound by formality.',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Site area','3,035.14 m²'],['Building area','1,363.6 m² (planned)'],['Status','Proposal (2025)']] },
   kyc:{ type:'YOUTH CENTRE', idea:'Designing the experience of walking the slope before the program.',
     thought:'Before the program, design the act of walking the slope itself.',
     data:[['Client','MoESD'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Site area','3,721.58 m²'],['Status','Proposal (2025)']] },
   idmt:{ type:'INTERIOR', idea:'The smaller the renovation, the closer we observe the people who use it every day.',
-    thought:'The smaller the renovation, the more carefully we observe the behaviour of those who use it every day.',
     data:[['Client','MoIT'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Status','2025']] },
-  moca:{ type:'MUSEUM (SELF-INITIATED)', idea:'Translating the configuration of the Dzong, built without drawings, into contemporary public architecture.',
+  moca:{ type:'MUSEUM (SELF-INITIATED)', idea:'Translating the configuration of traditional Dzongs, built without drawings, into contemporary public architecture.',
     thought:'Dzongs were built without drawings, guided by religious leaders and the sanctity of the site. This is an attempt to read the relationship between their plans and their siting, and to translate it into contemporary public architecture.',
     data:[['Type','Self-initiated proposal (concept)'],['Site','RBG Cricket Ground, Dechencholing'],['Program','Permanent and temporary galleries / shop / café / outdoor theatre'],['Status','In development']] },
   liminal:{ type:'URBAN RESEARCH', idea:'Regulation can be not a frame that fixes culture, but a condition that produces it.',
-    thought:'Beside people walking in sweatsuits, people in traditional dress sit and chat over doma. Neither a product of regulation nor an imprint of culture, but a place of constant negotiation between the two.',
     data:[['Type','Essay'],['Field','Norzin Lam, Thimphu (59 buildings surveyed)'],['Keywords','Colonnade / liminality / public–private boundary']] }
 };
 const CAPS_EN = {
@@ -714,9 +725,9 @@ const CAPS_EN = {
   'shs-2_dg':'Wood shelf — elevation','shs-3_dg':'Wood shelf — cutting / assembly diagram','shs-8':'Materials','shs-9_dg':'Wood table — side elevation 2','shs-10_dg':'Wood table — side elevation','shs-11_dg':'Wood table — plan'
 };
 const PRODUCTS_EN = {
-  toype:{ title:'TOIpe Stand', desc:'A playful touch for Bhutanese dining tables, where toilet paper often sits on the table. 3D-printed in PLA (polylactic acid).' },
-  lamp:{ title:'Buddha Eye — Lampshade', desc:'Thimphu nights have little light for the time “between” activity and sleep. A table lamp that wraps light in Bhutanese handmade paper, made at the workshop of a craftsman who trained in Shimane.' },
-  shs:{ title:'SHS — Wood shelf, table and stool', desc:'' },
+  toype:{ title:'TOIpe Stand', desc:'A playful touch for Bhutanese dining tables, where toilet paper often sits on the table. 3D-printed in PLA (polylactic acid). Rearranged, its parts also become a colourful accessory stand.' },
+  lamp:{ title:'Buddha Eye — Lampshade', desc:'In Thimphu at night, I felt there was little light for the time “between” activity and sleep. A table lamp that wraps light in Bhutanese handmade paper, made at the workshop of a craftsman who trained in Shimane.' },
+  shs:{ title:'SHS — Wood shelf, table and stool', desc:'Each item that supports daily life was carefully measured and reflected in the dimensions of the shelf, keeping the living space clean and orderly. Everyday necessities, which tend to become cluttered, are housed within the framework of the shelf, unified while remaining varied, mediating a one-room space while keeping the character and behaviour of daily life.' },
   shelf:{ title:'Shelf for the Stockpile Warehouse', desc:'A shelf for the stockpile warehouse, designed to withstand earthquakes and to let supplies be carried out quickly in a disaster.' }
 };
 /* 表示言語：ja（日本語版・既定）／ en（英語版）。?lang=en でも開けます */
@@ -913,7 +924,7 @@ function jumpTo(t){
 const heroItems = [...PROJECTS.map(p=>({p,title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
                    ...PRODUCTS.map(p=>({prod:p,title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
 const heroCap = it => isEN() ? (it.p ? it.en : prodTitle(it.prod)+'　'+it.en) : it.title+'　'+it.en;
-const COPY = {ja:'かたちの奥にある、思考をお届けします', en:'Delivering the thought behind the form'};
+const COPY = {ja:'かたちの奥にある、思考をお届けします', en:'Conveying the thought behind the form'};
 const hero = document.getElementById('hero');
 heroItems.forEach((it,i)=>{
   const s=document.createElement('div'); s.className='hero-slide'+(i===0?' on':'');
