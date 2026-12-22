@@ -238,6 +238,7 @@ footer .sns a:hover{color:var(--ink);}
 .w-sheet dd{color:var(--ink);}
 .w-sheet .idea{font-size:14px;font-weight:500;line-height:1.7;}
 .w-sheet .d{font-size:13px;line-height:2;color:var(--ink);margin-top:18px;}
+.w-sheet .nt{font-size:11.5px;line-height:1.8;color:var(--mid);margin-top:14px;padding:10px 12px;border:1px solid var(--line);background:#F4F8EE;}
 .w-sheet .de{font-size:12.5px;line-height:1.75;color:var(--mid);margin-top:10px;}
 .w-sheet .th{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.95;color:var(--mid);}
 .w-sheet .th b{display:block;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.04em;margin-bottom:4px;}
@@ -518,8 +519,10 @@ const PROJECTS = [
     desc:'駅に近い工場跡地・駐車場だった角地に、五角形平面をもつピアノホール付住宅と、さまざまな用途に対応する張弦梁の小屋、それらを結ぶ人工地盤を計画した。人工地盤と小屋の下は駐車場と車の転回スペースとなり、地上を街に開いたまま、上空に新しい地面をつくる。ピアノホールは厚さ270mmのRC壁によるボックス・イン・ボックスとし、平行な面をもたない五角形平面で音の定在波を抑えた。300mmの紙管型枠で打設したハーフボイドスラブ、1〜12段をRC・それより上を鉄骨とし、EPS型枠で三次元曲面の段裏を打ち出した螺旋階段など、素材ごとの施工方法から形を決めている。小屋は静岡県産材の木造張弦梁屋根による約60㎡の無柱空間で、南面の大きなシャッターを開けると3つの建物がひとつにつながる。',
     descEn:'A house with a pentagonal piano hall, a timber string-beam hut and the artificial ground that links them, on a former factory lot near a station. Parking runs beneath the new ground; the piano hall is an RC box-in-box with no parallel walls; a spiral stair shifts from concrete to steel; and a large south shutter opens the column-free hut to join all three buildings. Published in Shinkenchiku, July 2024 (worked on at a Tokyo atelier).',
     thought:'建築を完成形として閉じるのではなく、街との関係を育みながら、街の発展と共に伴走していく器としてつくること。工場跡地という土地の記憶と、駅前の人の流れ、施主の音楽を、人工地盤という「新しい地面」で結び直した。',
-    data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて担当'],['Photo','実務ポートフォリオより']],
-    images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg','images/omsaal-5.jpg','images/omsaal-6.jpg','images/omsaal-7.jpg','images/omsaal-8_dg.jpg','images/omsaal-9_dg.jpg','images/omsaal-10_dg.jpg','images/omsaal-11_dg.jpg']
+    data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて担当'],['Photo','筆者撮影・修正']],
+    note:'本作品は、前職の設計事務所に在籍していた際に担当したプロジェクトです。ここに掲載している写真は、前職事務所および『新建築』の写真ではなく、私自身が撮影・修正したもので、作品の補足としてご覧いただけますと幸いです。正式な作品写真とクレジットにつきましては、前職事務所の発表および『新建築』2024年7月号をご参照ください。',
+    noteEn:'This project was carried out while I was at my previous architectural practice, where I was the architect in charge. The photographs shown here are not those of the practice or of Shinkenchiku; they were taken and edited by me and are offered as supplementary material. For the official photographs and credits, please refer to the practice’s own publications and Shinkenchiku, July 2024.',
+    images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg','images/omsaal-5.jpg','images/omsaal-6.jpg','images/omsaal-7.jpg','images/omsaal-8.jpg','images/omsaal-9.jpg','images/omsaal-10.jpg','images/omsaal-11.jpg','images/omsaal-12.jpg','images/omsaal-13.jpg','images/omsaal-14_dg.jpg','images/omsaal-15_dg.jpg','images/omsaal-16_dg.jpg','images/omsaal-17_dg.jpg']
   },
   {
     id:'tsw', cat:'built', hero:true, dg:'tsw', idea:'決まっていないことを前提に、変更できる「型」を設計する。',
@@ -636,7 +639,8 @@ const PROJECTS = [
 /* 図面・ダイアグラムのキャプション（ファイル名 → 種類）。_dg 以外は竣工・研究・PILは「写真」、それ以外は「パース」と表示 */
 const CAPS = {
   'tsw-5_dg':'平面図','tsw-6_dg':'アクソメ（完成形）','tsw-7_dg':'構造ダイアグラム','tsw-8_dg':'概念図','tsw-9_dg':'展開図（着彩）','tsw-10':'棚のイメージ',
-  'omsaal-8_dg':'平面図（1F〜3F）S=1/300','omsaal-9_dg':'南立面図 S=1/200','omsaal-10_dg':'A-A\u2019断面図 S=1/200','omsaal-11_dg':'B-B\u2019断面図 S=1/200',
+  'omsaal-1':'鳥瞰','omsaal-2':'敷地（2012年12月）','omsaal-3':'外観（2024年6月）','omsaal-4':'外観（正面）','omsaal-5':'カーテン','omsaal-6':'倉庫の小屋組','omsaal-7':'足元灯の製作','omsaal-8':'螺旋階段の発泡型枠','omsaal-9':'螺旋階段（打設後）','omsaal-11':'ハーフボイドスラブの型枠','omsaal-12':'ハーフボイドスラブ','omsaal-13':'外観（ワイド）',
+  'omsaal-14_dg':'平面図（1F〜3F）S=1/300','omsaal-15_dg':'南立面図 S=1/200','omsaal-16_dg':'A-A\u2019断面図 S=1/200','omsaal-17_dg':'B-B\u2019断面図 S=1/200',
   'psh-1':'敷地（航空写真）','psh-7_dg':'平面図','psh-8_dg':'ダイアグラム',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
   'syc-1_dg':'概念図','syc-2_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
@@ -669,7 +673,7 @@ const PRODUCTS = [
 const PROJECTS_EN = {
   omsaal:{ type:'HOUSE + MUSIC HALL', idea:'Reconnecting the latent elements of the town to the city through artificial ground and a hut.',
     thought:'Not closing architecture off as a finished object, but making a vessel that grows its relationship with the town and accompanies its development. The memory of a former factory site, the flow of people near the station and the client’s music are tied together again by a “new ground”: the artificial deck.',
-    data:[['Client','Private'],['Program','House with music practice room, artificial ground, storage'],['Structure','RC wall structure (partly timber and steel)'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3 (completed 2024.3.27)'],['Publication','Shinkenchiku, July 2024, pp.126–135'],['Role','In charge at an atelier practice in Tokyo'],['Photo','From professional portfolio']] },
+    data:[['Client','Private'],['Program','House with music practice room, artificial ground, storage'],['Structure','RC wall structure (partly timber and steel)'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3 (completed 2024.3.27)'],['Publication','Shinkenchiku, July 2024, pp.126–135'],['Role','In charge at an atelier practice in Tokyo'],['Photo','Taken and edited by the author']] },
   tsw:{ type:'WAREHOUSE', idea:'Assuming nothing is fixed, design a “template” that can be changed.',
     thought:'The protagonist is not people but the stockpile. Rather than acting directly on behaviour, the height of the skirting (the top of casters, trolleys, desks and loads carried in the arms) gives “hints” for arranging furniture and indirectly orders behaviour. Replaceable when damaged, the skirting also protects the building.',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Program','Disaster stockpile warehouse and workshop'],['Status','Two buildings completed, July 2026'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','Symmetry / FL +1.5 m / double skin / skirting']] },
@@ -703,7 +707,8 @@ const PROJECTS_EN = {
 };
 const CAPS_EN = {
   'tsw-5_dg':'Plan','tsw-6_dg':'Axonometric (completed)','tsw-7_dg':'Structural diagram','tsw-8_dg':'Concept diagram','tsw-9_dg':'Interior elevations (coloured)','tsw-10':'Shelf image',
-  'omsaal-8_dg':'Plans (1F–3F) S=1/300','omsaal-9_dg':'South elevation S=1/200','omsaal-10_dg':'Section A-A’ S=1/200','omsaal-11_dg':'Section B-B’ S=1/200',
+  'omsaal-1':'Bird’s-eye view','omsaal-2':'Site (December 2012)','omsaal-3':'Exterior (June 2024)','omsaal-4':'Exterior (front)','omsaal-5':'Curtain','omsaal-6':'Roof framing of the hut','omsaal-7':'Making the foot lights','omsaal-8':'Foam formwork for the spiral stair','omsaal-9':'Spiral stair after casting','omsaal-11':'Formwork for the half-void slab','omsaal-12':'Half-void slab','omsaal-13':'Exterior (wide)',
+  'omsaal-14_dg':'Plans (1F–3F) S=1/300','omsaal-15_dg':'South elevation S=1/200','omsaal-16_dg':'Section A-A’ S=1/200','omsaal-17_dg':'Section B-B’ S=1/200',
   'psh-1':'Site (aerial photo)','psh-7_dg':'Plan','psh-8_dg':'Diagram',
   'pss-5_dg':'Plan (concept)','pss-6_dg':'Elevation (concept)','pss-7_dg':'Section (concept)',
   'syc-1_dg':'Concept diagram','syc-2_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
@@ -827,6 +832,7 @@ function renderWork(el,p,i){
     ${p.idea?`<dt>Idea</dt><dd class="idea">${pv(p,'idea')}</dd>`:''}
     ${(pv(p,'data')||[]).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>
     <p class="d">${p.descEn||''}</p>
+    ${p.noteEn?`<p class="nt">${p.noteEn}</p>`:''}
     ${p.thought?`<div class="th"><b>Architectural thought</b>${pv(p,'thought')}</div>`:''}</section>`
   : `<section class="w-sheet"><div class="sh-h">DATA SHEET — データシート</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
@@ -837,6 +843,7 @@ function renderWork(el,p,i){
     ${p.idea?`<dt>思想 / Idea</dt><dd class="idea">${p.idea}</dd>`:''}
     ${(p.data||[]).map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>
     <p class="d">${p.desc||''}</p><p class="de">${p.descEn||''}</p>
+    ${p.note?`<p class="nt">${p.note}</p>`:''}
     ${p.thought?`<div class="th"><b>建築思想 — Thought</b>${p.thought}</div>`:''}</section>`;
   const items = imgs.length ? fig(imgs[0],0)+sheet+imgs.slice(1).map((x,k)=>fig(x,k+1)).join('')
                             : `<figure class="w-item ph"><div class="fig" style="position:absolute;inset:0"></div></figure>`+sheet;
