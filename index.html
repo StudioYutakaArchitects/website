@@ -311,6 +311,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   .w-item.ph{width:86vw;height:100%;aspect-ratio:auto;}
   .w-item.sc{padding:0 12px;}
   .w-item.sc img{height:auto;width:70vw;}
+  .w-item.sc.half img{height:calc(100% * var(--sc));width:auto;}
   .w-sheet{width:80vw;column-width:76vw;column-gap:24px;}
 }
 @media(max-width:520px){
@@ -664,7 +665,7 @@ const CAPS = {
   'shs-2_dg':'ウッドシェルフ 立面図','shs-3_dg':'ウッドシェルフ 分解指示図','shs-8':'材料','shs-9_dg':'ウッドテーブル 側面図 2','shs-10_dg':'ウッドテーブル 側面図','shs-11_dg':'ウッドテーブル 平面図'
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
-const IMG_SCALE={'psh-8_dg':.25};
+const IMG_SCALE={'psh-8_dg':.25,'faith-10_dg':.5,'faith-14_dg':.5,'faith-15_dg':.5,'faith-16_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5};
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; const en=typeof LANG!=='undefined'&&LANG==='en'; if(en&&CAPS_EN[k]) return CAPS_EN[k]; if(!en&&CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return en?'Drawing':'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?(en?'Photo':'写真'):(en?'Rendering':'パース'); };
 
 /* PRODUCTS — プロダクトデータ */
@@ -834,7 +835,7 @@ const list = document.getElementById('works-list');
 function renderWork(el,p,i){
   const imgs=p.images||[], E=isEN();
   const fig=(src,k)=>{ const sc=IMG_SCALE[(src.split('/').pop()||'').replace(/\.\w+$/,'')];
-    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}"${sc?` style="--sc:${sc}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
+    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
   const sheet = E ? `<section class="w-sheet"><div class="sh-h">DATA SHEET</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
     <dt>Type</dt><dd>${pv(p,'type')}</dd>
