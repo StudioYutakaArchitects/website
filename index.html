@@ -169,6 +169,9 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .cv h5{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gray);font-weight:400;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:28px;}
 .cv-row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;}
 .cv-row .y{font-family:var(--mono);font-size:11px;color:var(--gray);}
+.cv-row a.pdf{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);}
+.cv-row a.pdf:hover{color:var(--accent);}
+.cv-row a.pdf::after{content:' PDF ↗';font-family:var(--mono);font-size:10px;color:var(--accent);}
 .cv-row .en{display:block;font-family:var(--round);font-size:11px;color:var(--gray);}
 
 /* ════ CONTACT ════ */
@@ -244,6 +247,14 @@ footer .sns .soon{margin-left:10px;color:var(--gray);font-size:11px;}
 .w-sheet .de{font-size:12.5px;line-height:1.75;color:var(--mid);margin-top:10px;}
 .w-sheet .th{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.95;color:var(--mid);}
 .w-sheet .th b{display:block;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.04em;margin-bottom:4px;}
+.scope{display:inline-flex;gap:4px;margin-right:10px;vertical-align:middle;position:relative;top:-2px;}
+.scope i,.scope-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--scope);}
+.scope i:nth-child(1),.scope-legend .s1{opacity:.3;}
+.scope i:nth-child(2),.scope-legend .s2{opacity:.6;}
+.scope-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:11px;color:var(--gray);margin:-28px 0 28px;letter-spacing:.02em;}
+.scope-legend span{display:inline-flex;align-items:center;gap:6px;}
+:root{--scope:#4F7F25;}
+body.blueprint{--scope:#FFFFFF;}
 .w-foot{display:flex;align-items:center;gap:16px;margin-top:14px;}
 .w-foot .work-title{flex:1;min-width:0;}
 .w-foot button{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;}
@@ -373,6 +384,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   <!-- ══════ WORKS ══════ -->
   <section id="works">
     <div class="sec-head rv"><span class="sec-en">Works</span><span class="sec-jp">作品・プロジェクト</span></div>
+    <p class="scope-legend rv"><span data-en="Scope of work:">担当範囲：</span><span><i class="s1"></i><b data-en="Schematic design" style="font-weight:400">基本設計</b></span><span><i class="s2"></i><b data-en="Design development" style="font-weight:400">実施設計</b></span><span><i></i><b data-en="Construction supervision" style="font-weight:400">現場監理</b></span><span data-en="(dots show the stages I was in charge of; none = other)">（担当した段階まで左から表示／無印はその他）</span></p>
     <div class="filters rv" id="filters">
       <button class="on" data-f="all">ALL</button>
       <button data-f="built" data-en="BUILT">BUILT 竣工</button>
@@ -451,7 +463,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
           <div class="cv-row"><span class="y">2024–</span><span data-en="Principal, Studio Yutaka Architects">Studio Yutaka Architects 主宰<span class="en">Principal, Studio Yutaka Architects</span></span></div>
           <div class="cv-row"><span class="y">2025–27</span><span data-en="Project Architect, IDD, DoID, MoIT, Bhutan (JICA)">ブータン王国 インフラ運輸省 インフラ設計課（JICA）<span class="en">Project Architect, IDD, DoID, MoIT, Bhutan (JICA)</span></span></div>
           <h5>RESEARCH</h5>
-          <div class="cv-row"><span class="y">2026</span><span data-en="Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan</span></span></div>
+          <div class="cv-row"><span class="y">2026</span><a class="pdf" href="docs/where-culture-takes-a-new-breath.pdf" target="_blank" rel="noopener"><span data-en="Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan</span></span></a></div>
           <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Horita, S., Terauchi, M., and Saito, Y. “Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9318, pp. 685–686, 2020.">論文「作家美術館の作品解説における文構成―作家美術館の作品解説における設計意図の具体化（1）」堀田翔平，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（関東），pp. 685–686，2020年<span class="en">Thesis: Horita, S., Terauchi, M., and Saito, Y. “Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9318, pp. 685–686, 2020.</span></span></div>
           <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Horita, S. “Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9319, pp. 687–689, 2020.">論文「作家美術館の作品解説における文の成分と頻出組み合わせ―作家美術館の作品解説における設計意図の具体化（2）」齋藤裕，寺内美紀子，堀田翔平，日本建築学会大会学術講演梗概集（関東），pp. 687–689，2020年<span class="en">Thesis: Saito, Y., Terauchi, M., and Horita, S. “Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9319, pp. 687–689, 2020.</span></span></div>
           <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9164, pp. 327–328, 2019.">論文「一棟型中低層集合住宅作品における共用空間と住戸の向き―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成1」齋藤裕，寺内美紀子，小山田優衣，日本建築学会大会学術講演梗概集（北陸），pp. 327–328，2019年<span class="en">Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9164, pp. 327–328, 2019.</span></span></div>
@@ -604,7 +616,7 @@ const PROJECTS = [
     descEn:'As smartphones spread in Bhutan too and physical, face-to-face conversation declines, a youth centre planned as a “third place” after home and school. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them, in a figure–ground arrangement that invites chance encounters.',
     thought:'学校では学べない経営戦略や地域創生のレクチャーが行われるこの施設の1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長、そして形式に縛られない豊かな活動を促すと考えた。',
     data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
-    images:['images/syc-1_dg.jpg','images/syc-2_dg.jpg','images/syc-3.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8.jpg','images/syc-9_dg.jpg','images/syc-10_dg.jpg']
+    images:['images/syc-1_dg.jpg','images/syc-2.jpg','images/syc-3_dg.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8.jpg','images/syc-9_dg.jpg','images/syc-10_dg.jpg']
   },
   {
     id:'kyc', cat:'proposal', dg:'kyc', idea:'プログラムより先に、斜面を歩く体験を設計する。',
@@ -637,16 +649,6 @@ const PROJECTS = [
     thought:'ゾンは「設計図を描かず、宗教的指導者の指示や聖地性によって建てられた」。その平面構成と立地の関係を読み解き、現代の公共建築へと翻訳する試み。',
     data:[['Type','自主提案（構想）'],['Site','RBG Cricket Ground, Dechencholing'],['Program','常設・企画展示室／ショップ／カフェ／屋外シアター'],['Status','構想中']],
     images:['images/coming-soon.jpg']
-  },
-  {
-    id:'liminal', cat:'research', dg:'liminal', idea:'規制は文化を固定する枠ではなく、生み出す条件になりうる。',
-    type:'URBAN RESEARCH / 都市研究', year:'2025–2026', place:'Norzin Lam, Thimphu, Bhutan',
-    title:'文化が新たに息づく場所 — 規制と日常実践のあいだのリミナル・ゾーン',
-    en:'Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan',
-    desc:'ブータンはCDC2024などで伝統建築の外観を厳格に規制する一方、市民の空間利用には寛容である。その矛盾は何を生むのか。ティンプーの主要街路ノルジン・ラム（約1.3km）で約1年7か月のフィールドワークを行い、規制が義務化したコロネード空間に、市民の戦術的な占有によって「生活の場」が生まれていることを記述した。規制を文化を固定する枠組みではなく、文化を生成する条件として捉え直す論考。',
-    descEn:'Fieldwork along Norzin Lam, Thimphu’s main street, shows how colonnades mandated by strict façade regulations are tactically occupied by citizens and turned into everyday living space — regulation not as a fixative of culture but as a condition for producing it.',
-    data:[['Type','論考'],['Field','Norzin Lam, Thimphu（59棟を調査）'],['Keywords','コロネード／リミナリティ／公私境界']],
-    images:['images/coming-soon.jpg']
   }
 ];
 
@@ -657,7 +659,7 @@ const CAPS = {
   'omsaal-1':'鳥瞰','omsaal-2':'外観（2024年7月）','omsaal-3':'外観（正面）','omsaal-4':'外観（ワイド）',
   'psh-1':'敷地（航空写真）','psh-7_dg':'平面図','psh-8_dg':'ダイアグラム',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
-  'syc-1_dg':'概念図','syc-2_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
+  'syc-1_dg':'概念図','syc-3_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
   'faith-17b_dg':'「衣」と構造フレームの位置関係','faith-10b_dg':'平面図（GFL・1FL）','faith-11b_dg':'平面図（2FL）','faith-12b_dg':'平面図（3FL）','faith-14b_dg':'立面図','faith-15_dg':'断面図','faith-13b_dg':'住戸図（3A号室 平・立・断）','faith-16b_dg':'俯瞰（真上から）','faith-18_dg':'断面詳細図','faith-19_dg':'接合部詳細図','faith-20_dg':'エキスパンドメタル施工詳細','faith-22_dg':'斜線・日影検討図 1','faith-23_dg':'斜線・日影検討図 2',
   'pil-2_dg':'スクールモジュール平面図','pil-5_dg':'調査対象校の位置図','pil-6_dg':'配置検討スケッチ',
   'kyc-2':'外部エントランス','kyc-3':'フットサルコート','kyc-4':'体育館','kyc-5':'図書エリア','kyc-6':'カフェ','kyc-7a_dg':'平面図 1','kyc-8a_dg':'平面図 2','kyc-9a_dg':'平面図 3','idmt-3_dg':'既存平面図','idmt-4_dg':'平面パース（モデル）',
@@ -665,6 +667,7 @@ const CAPS = {
   'shs-2_dg':'ウッドシェルフ 立面図','shs-3_dg':'ウッドシェルフ 分解指示図','shs-8':'材料','shs-9_dg':'ウッドテーブル 側面図 2','shs-10_dg':'ウッドテーブル 側面図','shs-11_dg':'ウッドテーブル 平面図'
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
+const SCOPE={omsaal:3,tsw:3,pil:2,pss:2,psh:2,idmt:1,kyc:1,syc:1}; /* 担当範囲：1=基本設計 2=+実施設計 3=+現場監理 */
 const IMG_SCALE={'psh-8_dg':.25,'faith-13b_dg':.5,'faith-14b_dg':.64,'faith-15_dg':.5,'faith-17b_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5,'faith-20_dg':.5};
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; const en=typeof LANG!=='undefined'&&LANG==='en'; if(en&&CAPS_EN[k]) return CAPS_EN[k]; if(!en&&CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return en?'Drawing':'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?(en?'Photo':'写真'):(en?'Rendering':'パース'); };
 
@@ -714,8 +717,6 @@ const PROJECTS_EN = {
   moca:{ type:'MUSEUM (SELF-INITIATED)', idea:'Translating the configuration of traditional Dzongs, built without drawings, into contemporary public architecture.',
     thought:'Dzongs were built without drawings, guided by religious leaders and the sanctity of the site. This is an attempt to read the relationship between their plans and their siting, and to translate it into contemporary public architecture.',
     data:[['Type','Self-initiated proposal (concept)'],['Site','RBG Cricket Ground, Dechencholing'],['Program','Permanent and temporary galleries / shop / café / outdoor theatre'],['Status','In development']] },
-  liminal:{ type:'URBAN RESEARCH', idea:'Regulation can be not a frame that fixes culture, but a condition that produces it.',
-    data:[['Type','Essay'],['Field','Norzin Lam, Thimphu (59 buildings surveyed)'],['Keywords','Colonnade / liminality / public–private boundary']] }
 };
 const CAPS_EN = {
   'coming-soon':' ',
@@ -723,7 +724,7 @@ const CAPS_EN = {
   'omsaal-1':'Bird’s-eye view','omsaal-2':'Exterior (July 2024)','omsaal-3':'Exterior (front)','omsaal-4':'Exterior (wide)',
   'psh-1':'Site (aerial photo)','psh-7_dg':'Plan','psh-8_dg':'Diagram',
   'pss-5_dg':'Plan (concept)','pss-6_dg':'Elevation (concept)','pss-7_dg':'Section (concept)',
-  'syc-1_dg':'Concept diagram','syc-2_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
+  'syc-1_dg':'Concept diagram','syc-3_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
   'faith-17b_dg':'The “garment” and the structural frame','faith-10b_dg':'Plans (GFL / 1FL)','faith-11b_dg':'Plan (2FL)','faith-12b_dg':'Plan (3FL)','faith-14b_dg':'Elevation','faith-15_dg':'Section','faith-13b_dg':'Unit 3A (plan, elevation, section)','faith-16b_dg':'Bird’s-eye view (from above)','faith-18_dg':'Section detail','faith-19_dg':'Joint detail','faith-20_dg':'Expanded metal installation detail','faith-22_dg':'Setback and shadow study 1','faith-23_dg':'Setback and shadow study 2',
   'pil-2_dg':'School module plan','pil-5_dg':'Map of surveyed schools','pil-6_dg':'Site planning sketch',
   'kyc-2':'Outdoor entrance','kyc-3':'Futsal court','kyc-4':'Gymnasium','kyc-5':'Library area','kyc-6':'Café','kyc-7a_dg':'Plan 1','kyc-8a_dg':'Plan 2','kyc-9a_dg':'Plan 3','idmt-3_dg':'Existing plan','idmt-4_dg':'Plan perspective (model)',
@@ -830,6 +831,7 @@ function fillFig(el, src, dg){
 }
 
 /* ═══════════ 描画 ═══════════ */
+const scopeLabel = n => isEN()?['Schematic design','Design development','Construction supervision'].slice(0,n).join(' / '):['基本設計','実施設計','現場監理'].slice(0,n).join('・');
 const pad = n => String(n).padStart(2,'0');
 const list = document.getElementById('works-list');
 function renderWork(el,p,i){
@@ -859,7 +861,7 @@ function renderWork(el,p,i){
     ${p.thought?`<div class="th"><b>建築思想 — Thought</b>${p.thought}</div>`:''}</section>`;
   const items = imgs.length ? fig(imgs[0],0)+sheet+imgs.slice(1).map((x,k)=>fig(x,k+1)).join('')
                             : `<figure class="w-item ph"><div class="fig" style="position:absolute;inset:0"></div></figure>`+sheet;
-  el.innerHTML=`<div class="w-track">${items}</div><div class="w-foot"><span class="work-title">${pTitle(p)}</span><button class="w-prev" aria-label="${E?'Previous':'前へ'}">‹</button><button class="w-next" aria-label="${E?'Next':'次へ'}">›</button></div>`;
+  el.innerHTML=`<div class="w-track">${items}</div><div class="w-foot"><span class="work-title">${SCOPE[p.id]?`<span class="scope" aria-label="${scopeLabel(SCOPE[p.id])}">${'<i></i>'.repeat(SCOPE[p.id])}</span>`:''}${pTitle(p)}</span><button class="w-prev" aria-label="${E?'Previous':'前へ'}">‹</button><button class="w-next" aria-label="${E?'Next':'次へ'}">›</button></div>`;
   if(!imgs.length) fillFig(el.querySelector('.fig'),'',p.dg);
   setupTrack(el);
 }
