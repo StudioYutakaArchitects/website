@@ -172,6 +172,7 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .cv-row a.pdf{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);}
 .cv-row a.pdf:hover{color:var(--accent);}
 .cv-row a.pdf::after{content:' PDF ↗';font-family:var(--mono);font-size:10px;color:var(--accent);}
+.cv-row b.ttl{font-weight:600;color:var(--ink);}
 .cv-row .en{display:block;font-family:var(--round);font-size:11px;color:var(--gray);}
 
 /* ════ CONTACT ════ */
@@ -322,7 +323,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   .w-item.ph{width:86vw;height:100%;aspect-ratio:auto;}
   .w-item.sc{padding:0 12px;}
   .w-item.sc img{height:auto;width:70vw;}
-  .w-item.sc.half img{height:calc(100% * var(--sc));width:auto;}
+  .w-item.sc.half img{height:calc(100% * var(--sc-sp, var(--sc)));width:auto;}
   .w-sheet{width:80vw;column-width:76vw;column-gap:24px;}
 }
 @media(max-width:520px){
@@ -388,7 +389,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
     <div class="filters rv" id="filters">
       <button class="on" data-f="all">ALL</button>
       <button data-f="built" data-en="BUILT">BUILT 竣工</button>
-      <button data-f="design" data-en="DESIGN">DESIGN 設計中・計画</button>
+      <button data-f="design" data-en="IN PROGRESS">IN PROGRESS 計画・施工中</button>
       <button data-f="proposal" data-en="PROPOSAL">PROPOSAL 提案</button>
       <button data-f="research" data-en="RESEARCH">RESEARCH 研究</button>
     </div>
@@ -462,13 +463,13 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
           <div class="cv-row"><span class="y">2020–24</span><span data-en="Atelier architecture office, Tokyo">アトリエ系建築設計事務所（東京）<span class="en">Atelier architecture office, Tokyo</span></span></div>
           <div class="cv-row"><span class="y">2024–</span><span data-en="Principal, Studio Yutaka Architects">Studio Yutaka Architects 主宰<span class="en">Principal, Studio Yutaka Architects</span></span></div>
           <div class="cv-row"><span class="y">2025–27</span><span data-en="Project Architect, IDD, DoID, MoIT, Bhutan (JICA)">ブータン王国 インフラ運輸省 インフラ設計課（JICA）<span class="en">Project Architect, IDD, DoID, MoIT, Bhutan (JICA)</span></span></div>
-          <h5>RESEARCH</h5>
-          <div class="cv-row"><span class="y">2026</span><a class="pdf" href="docs/where-culture-takes-a-new-breath.pdf" target="_blank" rel="noopener"><span data-en="Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan">論考「文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン」<span class="en">Essay: Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan</span></span></a></div>
-          <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Horita, S., Terauchi, M., and Saito, Y. “Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9318, pp. 685–686, 2020.">論文「作家美術館の作品解説における文構成―作家美術館の作品解説における設計意図の具体化（1）」堀田翔平，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（関東），pp. 685–686，2020年<span class="en">Thesis: Horita, S., Terauchi, M., and Saito, Y. “Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9318, pp. 685–686, 2020.</span></span></div>
-          <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Horita, S. “Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9319, pp. 687–689, 2020.">論文「作家美術館の作品解説における文の成分と頻出組み合わせ―作家美術館の作品解説における設計意図の具体化（2）」齋藤裕，寺内美紀子，堀田翔平，日本建築学会大会学術講演梗概集（関東），pp. 687–689，2020年<span class="en">Thesis: Saito, Y., Terauchi, M., and Horita, S. “Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9319, pp. 687–689, 2020.</span></span></div>
-          <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9164, pp. 327–328, 2019.">論文「一棟型中低層集合住宅作品における共用空間と住戸の向き―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成1」齋藤裕，寺内美紀子，小山田優衣，日本建築学会大会学術講演梗概集（北陸），pp. 327–328，2019年<span class="en">Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9164, pp. 327–328, 2019.</span></span></div>
-          <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Oyamada, Y., Terauchi, M., and Saito, Y. “Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (2).” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9165, pp. 329–330, 2019.">論文「一棟型中低層集合住宅作品における共有領域の構成―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成2」小山田優衣，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（北陸），pp. 329–330，2019年<span class="en">Thesis: Oyamada, Y., Terauchi, M., and Saito, Y. “Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (2).” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9165, pp. 329–330, 2019.</span></span></div>
-          <div class="cv-row"><span class="y">2018</span><span data-en="Design Presentation: Saito, Y., and Terauchi, M. “A Vision for a Distributed Art City through Site-Specific Art.” &lt;i&gt;Summaries of Architectural Design Works of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Tohoku, No. 14064, pp. 128–129, 2018.">発表「サイトスペシフィックアートによる分散型美術都市構想」齋藤裕，寺内美紀子，日本建築学会大会建築デザイン発表梗概集（東北），pp. 128–129，2018年<span class="en">Design Presentation: Saito, Y., and Terauchi, M. “A Vision for a Distributed Art City through Site-Specific Art.” <i>Summaries of Architectural Design Works of Annual Meeting, Architectural Institute of Japan</i>, Tohoku, No. 14064, pp. 128–129, 2018.</span></span></div>
+          <h5 id="research" style="scroll-margin-top:80px">RESEARCH</h5>
+          <div class="cv-row"><span class="y">2026</span><a class="pdf" href="docs/where-culture-takes-a-new-breath.pdf" target="_blank" rel="noopener"><span data-en="Essay: &lt;b class=&quot;ttl&quot;&gt;Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan&lt;/b&gt;">論考「<b class="ttl">文化が新たに息づく場所：ブータンにおける規制と日常実践のあいだのリミナル・ゾーン</b>」<span class="en">Essay: <b class="ttl">Where Culture Takes a New Breath: Liminal Zones Between Regulation and Everyday Practice in Bhutan</b></span></span></a></div>
+          <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Horita, S., Terauchi, M., and Saito, Y. “&lt;b class=&quot;ttl&quot;&gt;Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).&lt;/b&gt;” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9318, pp. 685–686, 2020.">論文「<b class="ttl">作家美術館の作品解説における文構成―作家美術館の作品解説における設計意図の具体化（1）</b>」堀田翔平，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（関東），pp. 685–686，2020年<span class="en">Thesis: Horita, S., Terauchi, M., and Saito, Y. “<b class="ttl">Sentence Composition in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (1).</b>” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9318, pp. 685–686, 2020.</span></span></div>
+          <div class="cv-row"><span class="y">2020</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Horita, S. “&lt;b class=&quot;ttl&quot;&gt;Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).&lt;/b&gt;” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Kanto, No. 9319, pp. 687–689, 2020.">論文「<b class="ttl">作家美術館の作品解説における文の成分と頻出組み合わせ―作家美術館の作品解説における設計意図の具体化（2）</b>」齋藤裕，寺内美紀子，堀田翔平，日本建築学会大会学術講演梗概集（関東），pp. 687–689，2020年<span class="en">Thesis: Saito, Y., Terauchi, M., and Horita, S. “<b class="ttl">Sentence Components and Their Frequent Combinations in the Text of Architects about Artist Museum: The Embodiment of Design Intent in the Text of Architects about Artist Museum (2).</b>” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Kanto, No. 9319, pp. 687–689, 2020.</span></span></div>
+          <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “&lt;b class=&quot;ttl&quot;&gt;Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).&lt;/b&gt;” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9164, pp. 327–328, 2019.">論文「<b class="ttl">一棟型中低層集合住宅作品における共用空間と住戸の向き―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成1</b>」齋藤裕，寺内美紀子，小山田優衣，日本建築学会大会学術講演梗概集（北陸），pp. 327–328，2019年<span class="en">Thesis: Saito, Y., Terauchi, M., and Oyamada, Y. “<b class="ttl">Orientation of Common Spaces and Dwelling Units in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (1).</b>” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9164, pp. 327–328, 2019.</span></span></div>
+          <div class="cv-row"><span class="y">2019</span><span data-en="Thesis: Oyamada, Y., Terauchi, M., and Saito, Y. “&lt;b class=&quot;ttl&quot;&gt;Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (2).&lt;/b&gt;” &lt;i&gt;Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Hokuriku, No. 9165, pp. 329–330, 2019.">論文「<b class="ttl">一棟型中低層集合住宅作品における共有領域の構成―一棟型中低層集合住宅作品における共用空間と住戸の向きからみた共有領域の構成2</b>」小山田優衣，寺内美紀子，齋藤裕，日本建築学会大会学術講演梗概集（北陸），pp. 329–330，2019年<span class="en">Thesis: Oyamada, Y., Terauchi, M., and Saito, Y. “<b class="ttl">Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing: Spatial Composition of Shared Areas in Single-Building Low- and Mid-Rise Housing (2).</b>” <i>Summaries of Technical Papers of Annual Meeting, Architectural Institute of Japan</i>, Hokuriku, No. 9165, pp. 329–330, 2019.</span></span></div>
+          <div class="cv-row"><span class="y">2018</span><span data-en="Design Presentation: Saito, Y., and Terauchi, M. “&lt;b class=&quot;ttl&quot;&gt;A Vision for a Distributed Art City through Site-Specific Art.&lt;/b&gt;” &lt;i&gt;Summaries of Architectural Design Works of Annual Meeting, Architectural Institute of Japan&lt;/i&gt;, Tohoku, No. 14064, pp. 128–129, 2018.">発表「<b class="ttl">サイトスペシフィックアートによる分散型美術都市構想</b>」齋藤裕，寺内美紀子，日本建築学会大会建築デザイン発表梗概集（東北），pp. 128–129，2018年<span class="en">Design Presentation: Saito, Y., and Terauchi, M. “<b class="ttl">A Vision for a Distributed Art City through Site-Specific Art.</b>” <i>Summaries of Architectural Design Works of Annual Meeting, Architectural Institute of Japan</i>, Tohoku, No. 14064, pp. 128–129, 2018.</span></span></div>
         </div>
       </div>
     </div>
@@ -535,10 +536,31 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
         （例: images/tsw-1.jpg）
      2. 下の images: [...] にファイル名を書く
      → 写真が無い／読み込めない場合は、自動で思考ダイアグラム（dg）を表示
-   ■ cat: built（竣工）/ design（設計中・計画）/ proposal（提案）/ research（研究）
+   ■ cat: built（竣工）/ design（計画・施工中）/ proposal（提案）/ research（研究）
    ■ hero: true のものがトップの大きなスライドに出ます
    ═══════════════════════════════════════════════════════════════ */
 const PROJECTS = [
+  {
+    id:'tsw', cat:'built', hero:true, dg:'tsw', idea:'決まっていないことを前提に、変更できる「型」を設計する。',
+    type:'WAREHOUSE / 備蓄倉庫', year:'2025–2026', place:'Babesa, Thimphu / Tsirang, Bhutan',
+    title:'Adaptable Stockpile Nexus — 備蓄倉庫（バベサ・チラン）',
+    en:'Template plan for Stockpile Warehouse (TSW)',
+    desc:'災害大国・日本から来た建築家への「各地域に災害に対応できる備蓄倉庫を」という依頼。敷地も備蓄品も未確定だったため、まず“テンプレート”を設計し、敷地が決まったら“ささやかな”変更で対応できる計画とした。平面は線対称とし、地形によって左右反転が可能。床高はブータン南部の洪水浸水高1.4mを上回る1.5mとし、地域の想定浸水高に応じて階段数を増減するだけで床を上下できる。外観はブータン伝統建築の慣習に徹底して従い、切り分けた断面から内部までに設計の主眼を置いた。壁はレンガを二重にしたダブルスキンで、温湿度変化を抑えて備蓄品を守り、落石や害獣・害虫から建物を守る。',
+    descEn:'A request to an architect from disaster-prone Japan: stockpile warehouses that can respond to disasters in each region. With neither site nor inventory fixed, the project started as a template that can absorb “minor” changes once a site is chosen. The symmetrical plan can be mirrored to suit the terrain; the floor is raised 1.5 m, above the 1.4 m flood level of southern Bhutan, and can be adjusted simply by the number of steps. The exterior strictly follows the conventions of traditional Bhutanese architecture, while the design focuses on everything from the cut section to the interior. A double brick skin protects supplies from changes in temperature and humidity, and the building from rockfall, animals and insects. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
+    thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
+    data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
+    images:['images/tsw-1.jpg','images/tsw-2.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5_dg.jpg','images/tsw-6_dg.jpg','images/tsw-7_dg.jpg','images/tsw-8_dg.jpg','images/tsw-9_dg.jpg','images/tsw-10.jpg']
+  },
+  {
+    id:'idmt', cat:'built', dg:'idmt', idea:'小さな改修ほど、毎日使う人の振舞いを観察する。',
+    type:'INTERIOR / インテリア', year:'2025', place:'MoIT, Thimphu, Bhutan',
+    title:'インフラ運輸省 トイレ改修【設計補助】',
+    en:'Interior Design of MoIT Toilet (IDMT) — Design assistance',
+    desc:'政府の要人を迎えるための改修計画の一部。既存の内装を活かしながら、清掃しやすいユニバーサルデザイン、和式から洋式への更新、窓まわりの改善を行い、要望に沿ってモダンな空間へと刷新した。',
+    descEn:'Part of a renovation for important government guests: keeping the existing fabric, it improved cleaning with universal design, replaced squat toilets with Western-style ones and upgraded the windows, creating a modern interior as requested.',
+    data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
+    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4_dg.jpg']
+  },
   {
     id:'omsaal', cat:'built', dg:'omsaal', idea:'街の潜在的な要素を、人工地盤と小屋で都市に結び直す。',
     type:'HOUSE + MUSIC HALL / 音楽練習室兼用住宅', year:'2021–2024', place:'Inagi, Tokyo, Japan',
@@ -553,28 +575,6 @@ const PROJECTS = [
     images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg']
   },
   {
-    id:'tsw', cat:'built', hero:true, dg:'tsw', idea:'決まっていないことを前提に、変更できる「型」を設計する。',
-    type:'WAREHOUSE / 備蓄倉庫', year:'2025–2026', place:'Babesa, Thimphu / Tsirang, Bhutan',
-    title:'Adaptable Stockpile Nexus — 備蓄倉庫（バベサ・チラン）',
-    en:'Template plan for Stockpile Warehouse (TSW)',
-    desc:'災害大国・日本から来た建築家への「各地域に災害に対応できる備蓄倉庫を」という依頼。敷地も備蓄品も未確定だったため、まず“テンプレート”を設計し、敷地が決まったら“ささやかな”変更で対応できる計画とした。平面は線対称とし、地形によって左右反転が可能。床高はブータン南部の洪水浸水高1.4mを上回る1.5mとし、地域の想定浸水高に応じて階段数を増減するだけで床を上下できる。外観はブータン伝統建築の慣習に徹底して従い、切り分けた断面から内部までに設計の主眼を置いた。壁はレンガを二重にしたダブルスキンで、温湿度変化を抑えて備蓄品を守り、落石や害獣・害虫から建物を守る。',
-    descEn:'A request to an architect from disaster-prone Japan: stockpile warehouses that can respond to disasters in each region. With neither site nor inventory fixed, the project started as a template that can absorb “minor” changes once a site is chosen. The symmetrical plan can be mirrored to suit the terrain; the floor is raised 1.5 m, above the 1.4 m flood level of southern Bhutan, and can be adjusted simply by the number of steps. The exterior strictly follows the conventions of traditional Bhutanese architecture, while the design focuses on everything from the cut section to the interior. A double brick skin protects supplies from changes in temperature and humidity, and the building from rockfall, animals and insects. Two buildings completed in Thimphu (Babesa) and Tsirang in 2026.',
-    thought:'主役は人ではなく備蓄物。人の行動に直接作用するのではなく、巾木の高さ（キャスター・台車・机・物を抱えた時の上端）で家具の配置に“暗示”を与え、間接的に振舞いを整える。傷んだら交換できる巾木が、建物を守る保護材にもなる。',
-    data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Program','災害用備蓄倉庫兼作業小屋'],['Status','2026年7月 2棟竣工'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','線対称／浸水高1.5m／ダブルスキン／巾木']],
-    images:['images/tsw-1.jpg','images/tsw-2.jpg','images/tsw-3.jpg','images/tsw-4.jpg','images/tsw-5_dg.jpg','images/tsw-6_dg.jpg','images/tsw-7_dg.jpg','images/tsw-8_dg.jpg','images/tsw-9_dg.jpg','images/tsw-10.jpg']
-  },
-  {
-    id:'pil', cat:'design', dg:'pil', idea:'使う人と一緒に問いを立てるプロセスを設計する。',
-    type:'SCHOOL / 学校', year:'2026–', place:'Drukgyel, Paro, Bhutan',
-    title:'インテグレイテッドスクール / 科学校舎',
-    en:'Paro Integrated School — Science Block (PIS)',
-    desc:'ドゥルゲル学校の新しい理科校舎。OECD・UNESCO による世界の教育動向の分析、ブータン・バカロレア校やセントラルスクールの実測調査、JICAの同僚教員の協力によるアンケート調査を重ね、その結果を設計に反映している。設計がまとまった段階で、学校で建築ワークショップを開き、生徒と先生の声を取り込む予定。',
-    descEn:'A new science building for Drukgyel School, designed through trend analysis (OECD, UNESCO), field measurement of existing schools and questionnaires with teachers. An architecture workshop with students and teachers is planned to feed back into the design.',
-    thought:'トレンド分析 → 実測調査 → アンケート → 設計 → ワークショップ。使う人と一緒に問いを立てるプロセスそのものを設計している。',
-    data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','調査・設計中（2026年9月〜）']],
-    images:['images/coming-soon.jpg']
-  },
-  {
     id:'psh', cat:'design', hero:true, dg:'psh', idea:'「角」をなくし、目と手で通じ合える見通しをつくる。',
     type:'DORMITORY / 学生寮', year:'2026–', place:'Drugyel, Paro, Bhutan',
     title:'Visible Connections — パロ ろう学生のための寄宿舎',
@@ -586,6 +586,28 @@ const PROJECTS = [
     images:['images/psh-1.jpg','images/psh-2.jpg','images/psh-3.jpg','images/psh-4.jpg','images/psh-5.jpg','images/psh-6.jpg','images/psh-7_dg.jpg','images/psh-8_dg.jpg']
   },
   {
+    id:'kyc', cat:'design', dg:'kyc', idea:'プログラムより先に、斜面を歩く体験を設計する。',
+    type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Kabesa, Thimphu, Bhutan',
+    title:'カベサ青少年センター',
+    en:'Kabesa Youth Center (KYC)',
+    desc:'山岳地形と傾斜地の特性を活かし、特定のプログラムに依らず、その空間体験そのものが訪れる目的になるような建築を目指した提案。',
+    descEn:'A proposal that uses the mountainous, sloping site so that the spatial experience itself — independent of any program — becomes a reason to visit.',
+    thought:'プログラムより先に、斜面を歩くこと自体を設計する。',
+    data:[['Client','MoESD'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,721.58 ㎡'],['Status','提案（2025年）']],
+    images:['images/kyc-1.jpg','images/kyc-2.jpg','images/kyc-3.jpg','images/kyc-4.jpg','images/kyc-5.jpg','images/kyc-6.jpg','images/kyc-7a_dg.jpg','images/kyc-8a_dg.jpg','images/kyc-9a_dg.jpg']
+  },
+  {
+    id:'syc', cat:'design', hero:true, dg:'syc', idea:'大きな屋根の下に、居場所を自分で選べる余白を。',
+    type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Samtse, Bhutan',
+    title:'屋根の下で根を張る — サムツェ青少年センター',
+    en:'Grow Roots, Below the Roof — Samtse Youth Center (SYC)',
+    desc:'ブータンでもスマートフォンの普及が進み、フィジカルな対面の会話が減るなか、「家庭」「学校」に続く第3の場所として計画したユースセンター。ブータン建築の勾配屋根をヒマラヤの山並みを思わせる大屋根へと変形し、その下に大小さまざまな四角いボリュームを並べた。防音が必要な諸室だけをボリュームとして確保し、それ以外は間仕切りのないオープンスペースに若者の活動があふれ出す。縦動線を各面に、横動線を用途の異なる利用者が自然に出会うように配置した「図と地」の構成。',
+    descEn:'As smartphones spread in Bhutan too and physical, face-to-face conversation declines, a youth centre planned as a “third place” after home and school. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them, in a figure–ground arrangement that invites chance encounters.',
+    thought:'学校では学べない経営戦略や地域創生のレクチャーが行われるこの施設の1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長、そして形式に縛られない豊かな活動を促すと考えた。',
+    data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
+    images:['images/syc-1_dg.jpg','images/syc-2.jpg','images/syc-3_dg.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8.jpg','images/syc-9_dg.jpg','images/syc-10_dg.jpg']
+  },
+  {
     id:'pss', cat:'design', hero:true, dg:'pss', idea:'問いを並べ、決まった順にルールを書き換えていく。',
     type:'EMERGENCY LOGISTICS / 防災拠点', year:'2026–2028（竣工予定）', place:'Paro, Bhutan',
     title:'大型備蓄倉庫 — 緊急避難施設・人道支援物資備蓄センター',
@@ -594,6 +616,17 @@ const PROJECTS = [
     descEn:'A single-storey emergency shelter and humanitarian logistics hub, larger than the Thimphu warehouse, started without a confirmed site. Gable-shaped reinforced-concrete “tubes” piercing a large steel-framed warehouse hold multiple functions while zoning the warehouse from other uses. Insulated sandwich-panel roofs with some translucent panels, dressed with Bhutanese window and column elements, are under study.',
     thought:'冷蔵倉庫は必要か、フォークリフトは入るか、何人が避難し何人分を備蓄するのか。決まっていないことを問いとして並べ、決まった順にルールを書き換えていく設計。',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Structure','RC基礎／S造（H-300×150）'],['Roof','PUFサンドイッチパネル／一部透明パネル'],['Status','コンセプト設計（2026年8月〜）']],
+    images:['images/coming-soon.jpg']
+  },
+  {
+    id:'pil', cat:'design', dg:'pil', idea:'使う人と一緒に問いを立てるプロセスを設計する。',
+    type:'SCHOOL / 学校', year:'2026–', place:'Drukgyel, Paro, Bhutan',
+    title:'インテグレイテッドスクール / 科学校舎',
+    en:'Paro Integrated School — Science Block (PIS)',
+    desc:'ドゥルゲル学校の新しい理科校舎。OECD・UNESCO による世界の教育動向の分析、ブータン・バカロレア校やセントラルスクールの実測調査、JICAの同僚教員の協力によるアンケート調査を重ね、その結果を設計に反映している。設計がまとまった段階で、学校で建築ワークショップを開き、生徒と先生の声を取り込む予定。',
+    descEn:'A new science building for Drukgyel School, designed through trend analysis (OECD, UNESCO), field measurement of existing schools and questionnaires with teachers. An architecture workshop with students and teachers is planned to feed back into the design.',
+    thought:'トレンド分析 → 実測調査 → アンケート → 設計 → ワークショップ。使う人と一緒に問いを立てるプロセスそのものを設計している。',
+    data:[['Client','MoESD / Drukgyel School'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','調査・設計中（2026年9月〜）']],
     images:['images/coming-soon.jpg']
   },
   {
@@ -608,39 +641,7 @@ const PROJECTS = [
     images:['images/faith-1.jpg','images/faith-2.jpg','images/faith-3.jpg','images/faith-4.jpg','images/faith-5.jpg','images/faith-6.jpg','images/faith-7.jpg','images/faith-8.jpg','images/faith-9.jpg','images/faith-10b_dg.jpg','images/faith-11b_dg.jpg','images/faith-12b_dg.jpg','images/faith-13b_dg.jpg','images/faith-14b_dg.jpg','images/faith-15_dg.jpg','images/faith-16b_dg.jpg','images/faith-17b_dg.jpg','images/faith-18_dg.jpg','images/faith-19_dg.jpg','images/faith-20_dg.jpg','images/faith-22_dg.jpg','images/faith-23_dg.jpg']
   },
   {
-    id:'syc', cat:'proposal', hero:true, dg:'syc', idea:'大きな屋根の下に、居場所を自分で選べる余白を。',
-    type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Samtse, Bhutan',
-    title:'屋根の下で根を張る — サムツェ青少年センター',
-    en:'Grow Roots, Below the Roof — Samtse Youth Center (SYC)',
-    desc:'ブータンでもスマートフォンの普及が進み、フィジカルな対面の会話が減るなか、「家庭」「学校」に続く第3の場所として計画したユースセンター。ブータン建築の勾配屋根をヒマラヤの山並みを思わせる大屋根へと変形し、その下に大小さまざまな四角いボリュームを並べた。防音が必要な諸室だけをボリュームとして確保し、それ以外は間仕切りのないオープンスペースに若者の活動があふれ出す。縦動線を各面に、横動線を用途の異なる利用者が自然に出会うように配置した「図と地」の構成。',
-    descEn:'As smartphones spread in Bhutan too and physical, face-to-face conversation declines, a youth centre planned as a “third place” after home and school. A large roof echoing the Himalayas shelters boxes of various sizes; only rooms that need acoustic separation are enclosed, letting activity spill freely into the open space between them, in a figure–ground arrangement that invites chance encounters.',
-    thought:'学校では学べない経営戦略や地域創生のレクチャーが行われるこの施設の1階の大階段では、隣の本棚から借りた本を片手にコーヒーを飲んだり、PCで調べ物をしたり。決められた場所に縛られず、好きな場所で好きなだけ過ごせることが、自由な成長、そして形式に縛られない豊かな活動を促すと考えた。',
-    data:[['Client','MoESD / Samtse Dzongkhag'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,035.14 ㎡'],['Building area','1,363.6 ㎡（計画）'],['Status','提案（2025年）']],
-    images:['images/syc-1_dg.jpg','images/syc-2.jpg','images/syc-3_dg.jpg','images/syc-4.jpg','images/syc-5.jpg','images/syc-6.jpg','images/syc-7.jpg','images/syc-8.jpg','images/syc-9_dg.jpg','images/syc-10_dg.jpg']
-  },
-  {
-    id:'kyc', cat:'proposal', dg:'kyc', idea:'プログラムより先に、斜面を歩く体験を設計する。',
-    type:'YOUTH CENTRE / 青少年センター', year:'2025', place:'Kabesa, Thimphu, Bhutan',
-    title:'カベサ青少年センター',
-    en:'Kabesa Youth Center (KYC)',
-    desc:'山岳地形と傾斜地の特性を活かし、特定のプログラムに依らず、その空間体験そのものが訪れる目的になるような建築を目指した提案。',
-    descEn:'A proposal that uses the mountainous, sloping site so that the spatial experience itself — independent of any program — becomes a reason to visit.',
-    thought:'プログラムより先に、斜面を歩くこと自体を設計する。',
-    data:[['Client','MoESD'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Site area','3,721.58 ㎡'],['Status','提案（2025年）']],
-    images:['images/kyc-1.jpg','images/kyc-2.jpg','images/kyc-3.jpg','images/kyc-4.jpg','images/kyc-5.jpg','images/kyc-6.jpg','images/kyc-7a_dg.jpg','images/kyc-8a_dg.jpg','images/kyc-9a_dg.jpg']
-  },
-  {
-    id:'idmt', cat:'built', dg:'idmt', idea:'小さな改修ほど、毎日使う人の振舞いを観察する。',
-    type:'INTERIOR / インテリア', year:'2025', place:'MoIT, Thimphu, Bhutan',
-    title:'インフラ運輸省 トイレ改修【設計補助】',
-    en:'Interior Design of MoIT Toilet (IDMT) — Design assistance',
-    desc:'政府の要人を迎えるための改修計画の一部。既存の内装を活かしながら、清掃しやすいユニバーサルデザイン、和式から洋式への更新、窓まわりの改善を行い、要望に沿ってモダンな空間へと刷新した。',
-    descEn:'Part of a renovation for important government guests: keeping the existing fabric, it improved cleaning with universal design, replaced squat toilets with Western-style ones and upgraded the windows, creating a modern interior as requested.',
-    data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
-    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4_dg.jpg']
-  },
-  {
-    id:'moca', cat:'research', dg:'moca', idea:'設計図の無い伝統的なゾンの構成を、現代の公共建築へ翻訳する。',
+    id:'moca', cat:'proposal', dg:'moca', idea:'設計図の無い伝統的なゾンの構成を、現代の公共建築へ翻訳する。',
     type:'MUSEUM (SELF-INITIATED) / 美術館構想', year:'2025–', place:'Dechencholing, Thimphu, Bhutan',
     title:'MoCA, Thimphu — ティンプー現代美術館構想【進行中】',
     en:'Museum of Contemporary Art, Thimphu — in progress',
@@ -668,7 +669,8 @@ const CAPS = {
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
 const SCOPE={omsaal:3,tsw:3,pil:2,pss:2,psh:2,idmt:1,kyc:1,syc:1}; /* 担当範囲：1=基本設計 2=+実施設計 3=+現場監理 */
-const IMG_SCALE={'psh-8_dg':.25,'faith-13b_dg':.5,'faith-14b_dg':.64,'faith-15_dg':.5,'faith-17b_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5,'faith-20_dg':.5};
+const IMG_SCALE_SP={'psh-8_dg':1}; /* スマホだけ別倍率にしたい図 */
+const IMG_SCALE={'psh-8_dg':.625,'faith-13b_dg':.5,'faith-14b_dg':.64,'faith-15_dg':.5,'faith-17b_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5,'faith-20_dg':.5};
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; const en=typeof LANG!=='undefined'&&LANG==='en'; if(en&&CAPS_EN[k]) return CAPS_EN[k]; if(!en&&CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return en?'Drawing':'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?(en?'Photo':'写真'):(en?'Rendering':'パース'); };
 
 /* PRODUCTS — プロダクトデータ */
@@ -837,7 +839,7 @@ const list = document.getElementById('works-list');
 function renderWork(el,p,i){
   const imgs=p.images||[], E=isEN();
   const fig=(src,k)=>{ const sc=IMG_SCALE[(src.split('/').pop()||'').replace(/\.\w+$/,'')];
-    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
+    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]?`;--sc-sp:${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]}`:''}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
   const sheet = E ? `<section class="w-sheet"><div class="sh-h">DATA SHEET</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
     <dt>Type</dt><dd>${pv(p,'type')}</dd>
@@ -966,6 +968,7 @@ document.getElementById('filters').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
   const f=b.dataset.f;
+  if(f==='research'){ document.getElementById('research').scrollIntoView({behavior:'smooth',block:'start'}); return; }
   list.classList.toggle('filtered', f!=='all');
   list.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide', f!=='all' && w.dataset.cat!==f));
 });
