@@ -86,3 +86,8 @@ PIL（インテグレイテッドスクール）・PSS・MoCA・Liminal（文化
 - SYC：フォルダで2と3を入れ替え（2_SYCメイン=syc-2.jpg、3_３D平面図=syc-3_dg.jpg）
 - 論考 Liminal は WORKS から削除。ABOUT→RESEARCH の行から docs/where-culture-takes-a-new-breath.pdf を開く（元：個人\論考：Where Culture…\都市建築系論考（ノルジンラム）_齋藤裕.pdf）
 - 担当範囲の●：index.html の SCOPE（1=基本設計 2=+実施設計 3=+現場監理）
+
+## 2026-12-23 WORKS並び替え（PR #37）
+- 順：竣工 TSW→IDMT→OM Saal／計画・施工中（旧 設計中・計画）PSH→KYC→SYC→PSS→PIL／提案 Faith→MoCA。ALL も同順
+- 研究ボタン→ABOUT の RESEARCH（#research）へスクロール
+- psh-8_dg：PC .625（従来の2.5倍）、スマホは IMG_SCALE_SP で 1（枠いっぱい）
