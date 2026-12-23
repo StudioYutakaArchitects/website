@@ -91,3 +91,7 @@ PIL（インテグレイテッドスクール）・PSS・MoCA・Liminal（文化
 - 順：竣工 TSW→IDMT→OM Saal／計画・施工中（旧 設計中・計画）PSH→KYC→SYC→PSS→PIL／提案 Faith→MoCA。ALL も同順
 - 研究ボタン→ABOUT の RESEARCH（#research）へスクロール
 - psh-8_dg：PC .625（従来の2.5倍）、スマホは IMG_SCALE_SP で 1（枠いっぱい）
+
+## 2026-12-23 図サイズ・IDMT4（PR #38）
+- tsw-5_dg .5、psh-7_dg .667（1/1.5）、論文タイトル太さ 500
+- IDMT 4：フォルダの 4_モデルplan.png（背景白）→ idmt-4b_dg.jpg（キャッシュ対策で改名）
