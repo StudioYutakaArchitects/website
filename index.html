@@ -201,6 +201,35 @@ body.blueprint .send{color:#1D3A6B;}
 footer .f-sya{font-family:'Jost',sans-serif;font-weight:400;color:var(--accent);letter-spacing:.04em;margin-right:4px;}
 footer .f-sya i{font-style:normal;color:var(--gray);}
 footer{margin:120px 0 0;padding:28px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;font-family:var(--round);font-size:11px;color:var(--gray);letter-spacing:.08em;}
+.diary{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;}
+.diary[hidden]{display:none;}
+.diary-bg{position:absolute;inset:0;background:rgba(30,40,25,.35);}
+.diary-box{position:relative;background:var(--bg);width:min(760px,100%);max-height:min(84vh,860px);display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.12);}
+.diary-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 28px 16px;border-bottom:1px solid var(--ink);}
+.diary-head h3{font-family:var(--round);font-weight:500;font-size:18px;letter-spacing:.08em;color:var(--accent);}
+.diary-head p{font-size:11px;color:var(--gray);margin-top:6px;line-height:1.6;}
+.diary-x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;}
+.diary-x:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.diary-list{list-style:none;margin:0;padding:4px 28px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.diary-list a{display:grid;grid-template-columns:30px 150px 1fr 16px;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;}
+.diary-list a:hover{color:var(--accent);}
+.diary-list .dn{font-family:var(--mono);font-size:11px;color:var(--gray);}
+.diary-list .ds{font-family:'Inter',var(--round);font-size:11px;letter-spacing:.04em;color:var(--accent);text-transform:none;}
+.diary-list .dt{font-size:13px;line-height:1.6;}
+.diary-list .ar{font-size:11px;color:var(--gray);}
+footer .sns button.sns-btn{margin-left:18px;color:var(--accent);background:none;border:none;padding:0;font:inherit;cursor:pointer;}
+footer .sns button.sns-btn:hover{color:var(--ink);}
+body.diary-open{overflow:hidden;}
+@media (max-width:640px){
+  .diary{padding:0;align-items:flex-end;}
+  .diary-box{max-height:88vh;width:100%;}
+  .diary-head{padding:18px 18px 12px;}
+  .diary-list{padding:0 18px 18px;}
+  .diary-list a{grid-template-columns:24px 1fr 14px;gap:4px 10px;}
+  .diary-list .ds{grid-column:2;grid-row:1;}
+  .diary-list .dt{grid-column:2;grid-row:2;}
+  .diary-list .ar{grid-column:3;grid-row:1 / span 2;align-self:center;}
+}
 footer .sns a{margin-left:18px;color:var(--accent);}
 footer .sns a:hover{color:var(--ink);}
 footer .sns .soon{margin-left:10px;color:var(--gray);font-size:11px;}
@@ -517,6 +546,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
     <span data-en="© 2024–2027 &lt;b class=&quot;f-sya&quot;&gt;S&lt;i&gt;Y&lt;/i&gt;A&lt;/b&gt; Studio Yutaka Architects">© 2024–2027 <b class="f-sya">S<i>Y</i>A</b> Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
     <span class="sns">
       <a href="https://claude.ai/artifact/ABkTqXH4CGvM2nkECrZgTz" target="_blank" rel="noopener" data-en="Thimphu Walking Guide">ティンプー歩き方ガイド</a>
+      <button type="button" class="sns-btn" id="diary-open" data-en="JOCV Diary">JOCVでの日記</button>
       <a href="#" target="_blank" rel="noopener">Instagram</a>
       <a href="#" target="_blank" rel="noopener">note</a>
       <a href="#" target="_blank" rel="noopener">LinkedIn</a>
@@ -524,6 +554,44 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
     </span>
   </footer>
 </main>
+
+<!-- ══════ JOCV 日記ポップアップ ══════ -->
+<div class="diary" id="diary" hidden>
+  <div class="diary-bg" data-close></div>
+  <div class="diary-box" role="dialog" aria-modal="true" aria-labelledby="diary-h">
+    <div class="diary-head">
+      <div><h3 id="diary-h" data-en="JOCV Diary">JOCVでの日記</h3>
+      <p data-en="Posted on “Bhutan Dayori (JICA Bhutan Office)”, JICA Overseas Cooperation Volunteers World Diary">ブータン便り（ブータン事務所）｜JICA海外協力隊の世界日記 に掲載</p></div>
+      <button class="diary-x" data-close aria-label="閉じる">×</button>
+    </div>
+    <ol class="diary-list">
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/post_53.php" target="_blank" rel="noopener"><span class="dn">01</span><span class="ds">ReSTARTER</span><span class="dt">なんの為に働いているのか、自分にとっての幸せとは</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/_in_1.php" target="_blank" rel="noopener"><span class="dn">02</span><span class="ds">Walk Slowly</span><span class="dt">おおらかな仕事ぶり in ブータンの国土交通省</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/2300.php" target="_blank" rel="noopener"><span class="dn">03</span><span class="ds">Easy Way Out</span><span class="dt">標高約2300ｍの陸上トラック！</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_55.php" target="_blank" rel="noopener"><span class="dn">04</span><span class="ds">RECREATION</span><span class="dt">首都ティンプーの地図を描いてみると、、、</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_57.php" target="_blank" rel="noopener"><span class="dn">05</span><span class="ds">TRIP SKY</span><span class="dt">空を眺めて、ソウゾウする　Paro</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/bhutan_international_marathon_2026.php" target="_blank" rel="noopener"><span class="dn">06</span><span class="ds">AOHARU YOUTH</span><span class="dt">ブータン国際マラソン　～世界の体力おばけ達の集い～（Bhutan International Marathon 2026）</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_58.php" target="_blank" rel="noopener"><span class="dn">07</span><span class="ds">ALRIGHT</span><span class="dt">ただ、いるだけでいい。</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_59.php" target="_blank" rel="noopener"><span class="dn">08</span><span class="ds">FAIRWAY</span><span class="dt">ブッダ軸</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/in1.php" target="_blank" rel="noopener"><span class="dn">09</span><span class="ds">STORYWRITER</span><span class="dt">路上観察 in ブータン＃1</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_63.php" target="_blank" rel="noopener"><span class="dn">10</span><span class="ds">Daydreamer</span><span class="dt">サインが伝統衣装！</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/post_64.php" target="_blank" rel="noopener"><span class="dn">11</span><span class="ds">White Surf style 5.</span><span class="dt">みなさんはリレーマラソンに参加したことはありますか？</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/d.php" target="_blank" rel="noopener"><span class="dn">12</span><span class="ds">BGM</span><span class="dt">住居公開！ブータン現代アパートの3Dモデルを作成しました [ 前編 ]</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/d_1.php" target="_blank" rel="noopener"><span class="dn">13</span><span class="ds">BGM</span><span class="dt">住居公開！ブータン現代アパートの３Dモデルを作成しました [ 後編 ]</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_66.php" target="_blank" rel="noopener"><span class="dn">14</span><span class="ds">PLAYSTAR VISTA</span><span class="dt">日本の国技はサッカーですよね？</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_67.php" target="_blank" rel="noopener"><span class="dn">15</span><span class="ds">SUNSHINE FAIRYLAND</span><span class="dt">暑い！と感じたら瞑想で乗り切ろう</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/2026.php" target="_blank" rel="noopener"><span class="dn">16</span><span class="ds">ANSWER</span><span class="dt">ブータン有数の観光地「ポプジカ」2026夏</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/_in_2.php" target="_blank" rel="noopener"><span class="dn">17</span><span class="ds">SILENT YARITORI</span><span class="dt">路上観察 in ブータン #2</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/post_65.php" target="_blank" rel="noopener"><span class="dn">18</span><span class="ds">HARMONY</span><span class="dt">建築隊員って、実際なにしてる？</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/thimphu_marathon_-_run_for_global_peace.php" target="_blank" rel="noopener"><span class="dn">19</span><span class="ds">Thimphu Morning</span><span class="dt">ティンプーマラソン - 世界平和の為に走る</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_68.php" target="_blank" rel="noopener"><span class="dn">20</span><span class="ds">Lucky</span><span class="dt">年に1度のマツタケ祭りに参加してきました！</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/post_69.php" target="_blank" rel="noopener"><span class="dn">21</span><span class="ds">I need the sun</span><span class="dt">ブータンの学校見学、設計のヒントを求めて</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/dont_spit_doma.php" target="_blank" rel="noopener"><span class="dn">22</span><span class="ds">Flicker</span><span class="dt">コーヒーはお好きですか？では、ビンロウは？</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/activity/post_70.php" target="_blank" rel="noopener"><span class="dn">23</span><span class="ds">Karma</span><span class="dt">特にプロポーションがかっこいい。城塞建築：シムトカ・ゾン</span><span class="ar">↗</span></a></li>
+        <li><a href="https://world-diary.jica.go.jp/JICA_Bhutan/culture/post_72.php" target="_blank" rel="noopener"><span class="dn">24</span><span class="ds">smart</span><span class="dt">メガネ、ブータンで買えました。</span><span class="ar">↗</span></a></li>
+    </ol>
+  </div>
+</div>
 
 <!-- ══════ MODAL ══════ -->
 <div class="intro" id="intro" aria-hidden="true"></div>
@@ -1090,6 +1158,14 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>d
 
 /* フォーム未設定時の案内 */
 function alertless(f){ f.querySelector('.form-msg').textContent= LANG==='en' ? '* The form is not connected yet. Please contact us by email.' : '※ 送信先が未設定です。form の action に Formspree 等の URL を入力してください。'; }
+
+/* JOCV 日記ポップアップ */
+(()=>{const d=document.getElementById('diary'),btn=document.getElementById('diary-open');if(!d||!btn) return;
+const open=()=>{d.hidden=false;document.body.classList.add('diary-open');d.querySelector('.diary-x').focus();};
+const close=()=>{d.hidden=true;document.body.classList.remove('diary-open');btn.focus();};
+btn.addEventListener('click',open);
+d.addEventListener('click',e=>{if(e.target.closest('[data-close]')) close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden) close();});})();
 </script>
 </body>
 </html>
