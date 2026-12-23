@@ -172,7 +172,7 @@ body.blueprint .hero-copy{background:rgba(29,58,107,.86);}
 .cv-row a.pdf{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);}
 .cv-row a.pdf:hover{color:var(--accent);}
 .cv-row a.pdf::after{content:' PDF ↗';font-family:var(--mono);font-size:10px;color:var(--accent);}
-.cv-row b.ttl{font-weight:600;color:var(--ink);}
+.cv-row b.ttl{font-weight:500;color:var(--ink);}
 .cv-row .en{display:block;font-family:var(--round);font-size:11px;color:var(--gray);}
 
 /* ════ CONTACT ════ */
@@ -559,7 +559,7 @@ const PROJECTS = [
     desc:'政府の要人を迎えるための改修計画の一部。既存の内装を活かしながら、清掃しやすいユニバーサルデザイン、和式から洋式への更新、窓まわりの改善を行い、要望に沿ってモダンな空間へと刷新した。',
     descEn:'Part of a renovation for important government guests: keeping the existing fabric, it improved cleaning with universal design, replaced squat toilets with Western-style ones and upgraded the windows, creating a modern interior as requested.',
     data:[['Client','MoIT'],['Design','IDD, DoID, MoIT（担当：齋藤裕）'],['Status','2025年']],
-    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4_dg.jpg']
+    images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4b_dg.jpg']
   },
   {
     id:'omsaal', cat:'built', dg:'omsaal', idea:'街の潜在的な要素を、人工地盤と小屋で都市に結び直す。',
@@ -663,14 +663,14 @@ const CAPS = {
   'syc-1_dg':'概念図','syc-3_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
   'faith-17b_dg':'「衣」と構造フレームの位置関係','faith-10b_dg':'平面図（GFL・1FL）','faith-11b_dg':'平面図（2FL）','faith-12b_dg':'平面図（3FL）','faith-14b_dg':'立面図','faith-15_dg':'断面図','faith-13b_dg':'住戸図（3A号室 平・立・断）','faith-16b_dg':'俯瞰（真上から）','faith-18_dg':'断面詳細図','faith-19_dg':'接合部詳細図','faith-20_dg':'エキスパンドメタル施工詳細','faith-22_dg':'斜線・日影検討図 1','faith-23_dg':'斜線・日影検討図 2',
   'pil-2_dg':'スクールモジュール平面図','pil-5_dg':'調査対象校の位置図','pil-6_dg':'配置検討スケッチ',
-  'kyc-2':'外部エントランス','kyc-3':'フットサルコート','kyc-4':'体育館','kyc-5':'図書エリア','kyc-6':'カフェ','kyc-7a_dg':'平面図 1','kyc-8a_dg':'平面図 2','kyc-9a_dg':'平面図 3','idmt-3_dg':'既存平面図','idmt-4_dg':'平面パース（モデル）',
+  'kyc-2':'外部エントランス','kyc-3':'フットサルコート','kyc-4':'体育館','kyc-5':'図書エリア','kyc-6':'カフェ','kyc-7a_dg':'平面図 1','kyc-8a_dg':'平面図 2','kyc-9a_dg':'平面図 3','idmt-3_dg':'既存平面図','idmt-4b_dg':'平面パース（モデル）',
   'liminal-2_dg':'調査範囲図（ノルジン・ラム）','toype-5_dg':'図面','shelf_dg':'図面',
   'shs-2_dg':'ウッドシェルフ 立面図','shs-3_dg':'ウッドシェルフ 分解指示図','shs-8':'材料','shs-9_dg':'ウッドテーブル 側面図 2','shs-10_dg':'ウッドテーブル 側面図','shs-11_dg':'ウッドテーブル 平面図'
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
 const SCOPE={omsaal:3,tsw:3,pil:2,pss:2,psh:2,idmt:1,kyc:1,syc:1}; /* 担当範囲：1=基本設計 2=+実施設計 3=+現場監理 */
 const IMG_SCALE_SP={'psh-8_dg':1}; /* スマホだけ別倍率にしたい図 */
-const IMG_SCALE={'psh-8_dg':.625,'faith-13b_dg':.5,'faith-14b_dg':.64,'faith-15_dg':.5,'faith-17b_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5,'faith-20_dg':.5};
+const IMG_SCALE={'psh-8_dg':.625,'psh-7_dg':.667,'tsw-5_dg':.5,'faith-13b_dg':.5,'faith-14b_dg':.64,'faith-15_dg':.5,'faith-17b_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5,'faith-20_dg':.5};
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; const en=typeof LANG!=='undefined'&&LANG==='en'; if(en&&CAPS_EN[k]) return CAPS_EN[k]; if(!en&&CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return en?'Drawing':'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?(en?'Photo':'写真'):(en?'Rendering':'パース'); };
 
 /* PRODUCTS — プロダクトデータ */
@@ -729,7 +729,7 @@ const CAPS_EN = {
   'syc-1_dg':'Concept diagram','syc-3_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
   'faith-17b_dg':'The “garment” and the structural frame','faith-10b_dg':'Plans (GFL / 1FL)','faith-11b_dg':'Plan (2FL)','faith-12b_dg':'Plan (3FL)','faith-14b_dg':'Elevation','faith-15_dg':'Section','faith-13b_dg':'Unit 3A (plan, elevation, section)','faith-16b_dg':'Bird’s-eye view (from above)','faith-18_dg':'Section detail','faith-19_dg':'Joint detail','faith-20_dg':'Expanded metal installation detail','faith-22_dg':'Setback and shadow study 1','faith-23_dg':'Setback and shadow study 2',
   'pil-2_dg':'School module plan','pil-5_dg':'Map of surveyed schools','pil-6_dg':'Site planning sketch',
-  'kyc-2':'Outdoor entrance','kyc-3':'Futsal court','kyc-4':'Gymnasium','kyc-5':'Library area','kyc-6':'Café','kyc-7a_dg':'Plan 1','kyc-8a_dg':'Plan 2','kyc-9a_dg':'Plan 3','idmt-3_dg':'Existing plan','idmt-4_dg':'Plan perspective (model)',
+  'kyc-2':'Outdoor entrance','kyc-3':'Futsal court','kyc-4':'Gymnasium','kyc-5':'Library area','kyc-6':'Café','kyc-7a_dg':'Plan 1','kyc-8a_dg':'Plan 2','kyc-9a_dg':'Plan 3','idmt-3_dg':'Existing plan','idmt-4b_dg':'Plan perspective (model)',
   'liminal-2_dg':'Survey area (Norzin Lam)','toype-5_dg':'Drawing','shelf_dg':'Drawing',
   'shs-2_dg':'Wood shelf — elevation','shs-3_dg':'Wood shelf — cutting / assembly diagram','shs-8':'Materials','shs-9_dg':'Wood table — side elevation 2','shs-10_dg':'Wood table — side elevation','shs-11_dg':'Wood table — plan'
 };
