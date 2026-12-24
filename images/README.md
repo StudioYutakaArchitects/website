@@ -84,7 +84,7 @@ PIL（インテグレイテッドスクール）・PSS・MoCA・Liminal（文化
 
 ## 2026-12-23 SYC入替・論考PDF・担当範囲（PR #36）
 - SYC：フォルダで2と3を入れ替え（2_SYCメイン=syc-2.jpg、3_３D平面図=syc-3_dg.jpg）
-- 論考 Liminal は WORKS から削除。ABOUT→RESEARCH の行から docs/where-culture-takes-a-new-breath.pdf を開く（元：個人\論考：Where Culture…\都市建築系論考（ノルジンラム）_齋藤裕.pdf）
+- 論考 Liminal は WORKS から削除。ABOUT→RESEARCH の行から docs/where-culture-takes-a-new-breath-protected.pdf を開く（AES-256で暗号化、開くときにパスワードが必要。パスワードはここに書かない。差し替え時も暗号化してから置く）（元：個人\論考：Where Culture…\都市建築系論考（ノルジンラム）_齋藤裕.pdf）
 - 担当範囲の●：index.html の SCOPE（1=基本設計 2=+実施設計 3=+現場監理）
 
 ## 2026-12-23 WORKS並び替え（PR #37）
