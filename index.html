@@ -265,6 +265,7 @@ footer .sns .soon{margin-left:-8px;color:var(--gray);font-size:11px;}
 .w-item.sc{display:flex;align-items:center;background:#fff;padding:0 24px;}
 .w-item.sc img{height:calc(100% * var(--sc));}
 .w-item.ph{aspect-ratio:4/3;}
+.w-item .veil{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;font-family:'Inter',var(--jp);font-size:12px;line-height:1.8;letter-spacing:.06em;text-align:center;color:var(--mid);word-break:keep-all;pointer-events:none;}
 .w-item figcaption{position:absolute;left:0;bottom:6px;font-family:'Inter',var(--jp);font-size:11px;color:var(--mid);background:rgba(255,255,255,.88);padding:2px 8px;}
 /* データシート（画像の横） */
 .w-sheet{flex:0 0 auto;width:460px;height:100%;overflow:hidden;padding:0;margin:0;column-width:430px;column-gap:40px;column-fill:auto;font-family:'Inter',var(--jp);cursor:auto;}
@@ -352,6 +353,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   .work,.prod{scroll-margin-top:76px;}
   .w-track{height:64vw;margin-right:-20px;padding-right:20px;gap:12px;scroll-snap-type:x mandatory;}
   .w-item,.w-sheet{scroll-snap-align:start;}
+  .w-item .veil{font-size:11px;max-width:150px;}
   .w-item.ph{width:86vw;height:100%;aspect-ratio:auto;}
   .w-item.sc{padding:0 12px;}
   .w-item.sc img{height:auto;width:70vw;}
@@ -652,7 +654,8 @@ const PROJECTS = [
     data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて主担当'],['Photo','筆者撮影・修正']],
     note:'本作品は、前職の設計事務所に在籍していた際に担当したプロジェクトです。ここに掲載している写真は、前職事務所および『新建築』の写真ではなく、私自身が撮影・修正したもので、作品の補足としてご覧いただけますと幸いです。正式な作品写真とクレジットにつきましては、前職事務所の発表および『新建築』2024年7月号をご参照ください。',
     noteEn:'This project was carried out while I was at my previous architectural practice, where I was the architect in charge. The photographs shown here are not those of the practice or of Shinkenchiku; they were taken and edited by me and are offered as supplementary material. For the official photographs and credits, please refer to the practice’s own publications and Shinkenchiku, July 2024.',
-    images:['images/omsaal-1.jpg','images/omsaal-2.jpg','images/omsaal-3.jpg','images/omsaal-4.jpg']
+    images:['images/omsaal-1v.jpg','images/omsaal-2v.jpg','images/omsaal-3v.jpg','images/omsaal-4v.jpg'],
+    veil:true /* 画像は薄くした版のみ公開。許可文を中央に表示し、トップのスライドには出さない */
   },
   {
     id:'psh', cat:'design', hero:true, dg:'psh', idea:'「角」をなくし、目と手で通じ合える見通しをつくる。',
@@ -737,7 +740,7 @@ const PROJECTS = [
 const CAPS = {
   'coming-soon':' ',
   'tsw-5_dg':'平面図','tsw-6_dg':'アクソメ（完成形）','tsw-7_dg':'構造ダイアグラム','tsw-8_dg':'概念図','tsw-9_dg':'展開図（着彩）','tsw-10':'棚のイメージ',
-  'omsaal-1':'鳥瞰','omsaal-2':'外観（2024年7月）','omsaal-3':'外観（正面）','omsaal-4':'外観（ワイド）',
+  'omsaal-1v':'鳥瞰','omsaal-2v':'外観（2024年7月）','omsaal-3v':'外観（正面）','omsaal-4v':'外観（ワイド）',
   'psh-1':'敷地（航空写真）','psh-7_dg':'平面図','psh-8_dg':'ダイアグラム',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
   'syc-1_dg':'概念図','syc-3_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
@@ -803,7 +806,7 @@ const PROJECTS_EN = {
 const CAPS_EN = {
   'coming-soon':' ',
   'tsw-5_dg':'Plan','tsw-6_dg':'Axonometric (completed)','tsw-7_dg':'Structural diagram','tsw-8_dg':'Concept diagram','tsw-9_dg':'Interior elevations (coloured)','tsw-10':'Shelf image',
-  'omsaal-1':'Bird’s-eye view','omsaal-2':'Exterior (July 2024)','omsaal-3':'Exterior (front)','omsaal-4':'Exterior (wide)',
+  'omsaal-1v':'Bird’s-eye view','omsaal-2v':'Exterior (July 2024)','omsaal-3v':'Exterior (front)','omsaal-4v':'Exterior (wide)',
   'psh-1':'Site (aerial photo)','psh-7_dg':'Plan','psh-8_dg':'Diagram',
   'pss-5_dg':'Plan (concept)','pss-6_dg':'Elevation (concept)','pss-7_dg':'Section (concept)',
   'syc-1_dg':'Concept diagram','syc-3_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
@@ -915,11 +918,12 @@ function fillFig(el, src, dg){
 /* ═══════════ 描画 ═══════════ */
 const scopeLabel = n => isEN()?['Schematic design','Design development','Construction supervision'].slice(0,n).join(' / '):['基本設計','実施設計','現場監理'].slice(0,n).join('・');
 const pad = n => String(n).padStart(2,'0');
+const VEIL = {ja:'閲覧にはサイト責任者の<wbr>許可を得てください', en:'Please ask the site owner <wbr>for permission to view'};
 const list = document.getElementById('works-list');
 function renderWork(el,p,i){
   const imgs=p.images||[], E=isEN();
   const fig=(src,k)=>{ const sc=IMG_SCALE[(src.split('/').pop()||'').replace(/\.\w+$/,'')];
-    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]?`;--sc-sp:${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]}`:''}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
+    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]?`;--sc-sp:${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]}`:''}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false">${p.veil?`<span class="veil">${VEIL[LANG]}</span>`:''}<figcaption>${capOf(src,p)}</figcaption></figure>`; };
   const sheet = E ? `<section class="w-sheet"><div class="sh-h">DATA SHEET</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
     <dt>Type</dt><dd>${pv(p,'type')}</dd>
@@ -1013,7 +1017,7 @@ function jumpTo(t){
   setTimeout(()=>{ if(Math.abs(scrollY-off())>4) scrollTo({top:off(),behavior:'smooth'}); },1200);
 }
 // すべての作品（WORKS）とプロダクトの1枚目を順に表示。クリックでその作品・プロダクトの位置へ移動
-const heroItems = [...PROJECTS.map(p=>({p,title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
+const heroItems = [...PROJECTS.filter(p=>!p.veil).map(p=>({p,title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
                    ...PRODUCTS.map(p=>({prod:p,title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
 const heroCap = it => isEN() ? (it.p ? it.en : prodTitle(it.prod)+'　'+it.en) : it.title+'　'+it.en;
 const COPY = {ja:'かたちの奥にある、思考をお届けします', en:'Conveying the thought behind the form'};
