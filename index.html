@@ -200,7 +200,9 @@ body.blueprint .send{color:#1D3A6B;}
 /* ════ FOOTER ════ */
 footer .f-sya{font-family:'Jost',sans-serif;font-weight:400;color:var(--accent);letter-spacing:.04em;margin-right:4px;}
 footer .f-sya i{font-style:normal;color:var(--gray);}
-footer{margin:120px 0 0;padding:28px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;font-family:var(--round);font-size:11px;color:var(--gray);letter-spacing:.08em;}
+footer{margin:120px 0 0;padding:28px 0 36px;border-top:1px solid var(--line);font-family:var(--round);font-size:11px;color:var(--gray);letter-spacing:.08em;}
+footer .f-links{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 32px;margin-bottom:24px;}
+footer .f-copy{display:block;}
 .diary{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;}
 .diary[hidden]{display:none;}
 .diary-bg{position:absolute;inset:0;background:rgba(30,40,25,.35);}
@@ -217,7 +219,8 @@ footer{margin:120px 0 0;padding:28px 0 36px;border-top:1px solid var(--line);dis
 .diary-list .ds{font-family:'Inter',var(--round);font-size:11px;letter-spacing:.04em;color:var(--accent);text-transform:none;}
 .diary-list .dt{font-size:13px;line-height:1.6;}
 .diary-list .ar{font-size:11px;color:var(--gray);}
-footer .sns button.sns-btn{margin-left:18px;color:var(--accent);background:none;border:none;padding:0;font:inherit;cursor:pointer;}
+footer .sns{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;}
+footer .sns button.sns-btn{color:var(--accent);background:none;border:none;padding:0;font:inherit;cursor:pointer;}
 footer .sns button.sns-btn:hover{color:var(--ink);}
 body.diary-open{overflow:hidden;}
 @media (max-width:640px){
@@ -230,9 +233,9 @@ body.diary-open{overflow:hidden;}
   .diary-list .dt{grid-column:2;grid-row:2;}
   .diary-list .ar{grid-column:3;grid-row:1 / span 2;align-self:center;}
 }
-footer .sns a{margin-left:18px;color:var(--accent);}
+footer .sns a,footer .sns .nolink{color:var(--accent);}
 footer .sns a:hover{color:var(--ink);}
-footer .sns .soon{margin-left:10px;color:var(--gray);font-size:11px;}
+footer .sns .soon{margin-left:-8px;color:var(--gray);font-size:11px;}
 
 /* 遊び：右下の「GL」高さ表示（スクロール量を建築の高さに見立てる） */
 .gl{position:fixed;right:20px;bottom:18px;z-index:90;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gray);display:flex;align-items:center;gap:8px;pointer-events:none;}
@@ -543,15 +546,19 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   </section>
 
   <footer>
-    <span data-en="© 2024–2027 &lt;b class=&quot;f-sya&quot;&gt;S&lt;i&gt;Y&lt;/i&gt;A&lt;/b&gt; Studio Yutaka Architects">© 2024–2027 <b class="f-sya">S<i>Y</i>A</b> Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
-    <span class="sns">
-      <a href="https://claude.ai/artifact/ABkTqXH4CGvM2nkECrZgTz" target="_blank" rel="noopener" data-en="Thimphu Walking Guide">ティンプー歩き方ガイド</a>
-      <button type="button" class="sns-btn" id="diary-open" data-en="Bhutan Diary">ブータン日記</button>
-      <a href="#" target="_blank" rel="noopener">Instagram</a>
-      <a href="#" target="_blank" rel="noopener">note</a>
-      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
-      <span class="soon">(coming soon)</span>
-    </span>
+    <div class="f-links">
+      <div class="sns">
+        <a href="https://claude.ai/artifact/ABkTqXH4CGvM2nkECrZgTz" target="_blank" rel="noopener" data-en="Thimphu Walking Guide">ティンプー歩き方ガイド</a>
+        <button type="button" class="sns-btn" id="diary-open" data-en="Bhutan Diary">ブータン日記</button>
+      </div>
+      <div class="sns">
+        <a href="https://www.instagram.com/studioyutakaarchitects/" target="_blank" rel="noopener">Instagram</a>
+        <span class="nolink">note</span>
+        <span class="nolink">LinkedIn</span>
+        <span class="soon">(coming soon)</span>
+      </div>
+    </div>
+    <span class="f-copy" data-en="© 2024–2027 &lt;b class=&quot;f-sya&quot;&gt;S&lt;i&gt;Y&lt;/i&gt;A&lt;/b&gt; Studio Yutaka Architects">© 2024–2027 <b class="f-sya">S<i>Y</i>A</b> Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
   </footer>
 </main>
 
