@@ -546,7 +546,7 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
     <span data-en="© 2024–2027 &lt;b class=&quot;f-sya&quot;&gt;S&lt;i&gt;Y&lt;/i&gt;A&lt;/b&gt; Studio Yutaka Architects">© 2024–2027 <b class="f-sya">S<i>Y</i>A</b> Studio Yutaka Architects｜スタジオ ユタカ アーキテクツ</span>
     <span class="sns">
       <a href="https://claude.ai/artifact/ABkTqXH4CGvM2nkECrZgTz" target="_blank" rel="noopener" data-en="Thimphu Walking Guide">ティンプー歩き方ガイド</a>
-      <button type="button" class="sns-btn" id="diary-open" data-en="JOCV Diary">JOCVでの日記</button>
+      <button type="button" class="sns-btn" id="diary-open" data-en="Bhutan Diary">ブータン日記</button>
       <a href="#" target="_blank" rel="noopener">Instagram</a>
       <a href="#" target="_blank" rel="noopener">note</a>
       <a href="#" target="_blank" rel="noopener">LinkedIn</a>
@@ -555,12 +555,12 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   </footer>
 </main>
 
-<!-- ══════ JOCV 日記ポップアップ ══════ -->
+<!-- ══════ ブータン日記ポップアップ ══════ -->
 <div class="diary" id="diary" hidden>
   <div class="diary-bg" data-close></div>
   <div class="diary-box" role="dialog" aria-modal="true" aria-labelledby="diary-h">
     <div class="diary-head">
-      <div><h3 id="diary-h" data-en="JOCV Diary">JOCVでの日記</h3>
+      <div><h3 id="diary-h" data-en="Bhutan Diary">ブータン日記</h3>
       <p data-en="Posted on “Bhutan Dayori (JICA Bhutan Office)”, JICA Overseas Cooperation Volunteers World Diary">ブータン便り（ブータン事務所）｜JICA海外協力隊の世界日記 に掲載</p></div>
       <button class="diary-x" data-close aria-label="閉じる">×</button>
     </div>
@@ -1159,7 +1159,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>d
 /* フォーム未設定時の案内 */
 function alertless(f){ f.querySelector('.form-msg').textContent= LANG==='en' ? '* The form is not connected yet. Please contact us by email.' : '※ 送信先が未設定です。form の action に Formspree 等の URL を入力してください。'; }
 
-/* JOCV 日記ポップアップ */
+/* ブータン日記ポップアップ */
 (()=>{const d=document.getElementById('diary'),btn=document.getElementById('diary-open');if(!d||!btn) return;
 const open=()=>{d.hidden=false;document.body.classList.add('diary-open');d.querySelector('.diary-x').focus();};
 const close=()=>{d.hidden=true;document.body.classList.remove('diary-open');btn.focus();};
