@@ -918,7 +918,7 @@ function fillFig(el, src, dg){
 /* ═══════════ 描画 ═══════════ */
 const scopeLabel = n => isEN()?['Schematic design','Design development','Construction supervision'].slice(0,n).join(' / '):['基本設計','実施設計','現場監理'].slice(0,n).join('・');
 const pad = n => String(n).padStart(2,'0');
-const VEIL = {ja:'閲覧にはサイト責任者の<wbr>許可を得てください', en:'Please ask the site owner <wbr>for permission to view'};
+const VEIL = {ja:'閲覧には<wbr>許可が必要です', en:'Permission is required <wbr>to view'};
 const list = document.getElementById('works-list');
 function renderWork(el,p,i){
   const imgs=p.images||[], E=isEN();
