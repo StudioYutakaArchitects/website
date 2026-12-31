@@ -294,8 +294,8 @@ body.blueprint{--scope:#FFFFFF;}
 .w-credit .work-title{display:block;margin-bottom:10px;}
 .w-credit .cr u{text-underline-offset:4px;text-decoration-color:var(--accent);}
 /* カーソルを合わせたときのリンク先プレビュー（出版社のページをその場で読み込む） */
-.w-peek{position:absolute;left:0;top:0;z-index:110;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;}
-.w-peek.on{opacity:1;visibility:visible;}
+.w-peek{position:absolute;left:0;top:0;z-index:110;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s;} /* visibility:hidden だと中のページの描画が止まり先読みが効かない */
+.w-peek.on{opacity:1;pointer-events:auto;}
 .w-peek p{flex:0 0 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 14px;border-bottom:1px solid var(--line);font-family:'Inter',var(--jp);font-size:11px;white-space:nowrap;overflow:hidden;color:var(--mid);}
 .w-peek .pv{background:#eef0f1;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;}
 .w-peek .pi{position:relative;overflow:hidden;}
