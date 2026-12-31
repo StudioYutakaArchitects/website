@@ -104,4 +104,5 @@ PIL（インテグレイテッドスクール）・PSS・MoCA・Liminal（文化
 - omsaal-* はすべて削除。前職の作品のため、クレジットと掲載誌（新建築 2024年7月号）へのリンクだけを掲載する（index.html の credit）。画像・図面は置かない
 
 ## 2026-12-31 PSS に「Coming soon」入りパース
-- pss-1-soon.jpg：個人\建築事務所HP\PSS\Visual concept_PSS.png を少し暗くし、中央に「Coming soon」を重ねた版（文字は画像に焼き込み）。PIL・MoCA は coming-soon.jpg のまま
+- pss-1-soon.jpg：個人\建築事務所HP\PSS\Visual concept_PSS.png を少し暗くし、中央に「Coming soon」を重ねた版（文字は画像に焼き込み）。MoCA は coming-soon.jpg のまま
+- pil-1-soon.jpg：個人\建築事務所HP\PIL\PIL main(仮).jpg に同じ加工（キャプションは CAPS で「パース」）
