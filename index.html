@@ -265,7 +265,6 @@ footer .sns .soon{margin-left:-8px;color:var(--gray);font-size:11px;}
 .w-item.sc{display:flex;align-items:center;background:#fff;padding:0 24px;}
 .w-item.sc img{height:calc(100% * var(--sc));}
 .w-item.ph{aspect-ratio:4/3;}
-.w-item .veil{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;font-family:'Inter',var(--jp);font-size:12px;line-height:1.8;letter-spacing:.06em;text-align:center;color:var(--mid);word-break:keep-all;pointer-events:none;}
 .w-item figcaption{position:absolute;left:0;bottom:6px;font-family:'Inter',var(--jp);font-size:11px;color:var(--mid);background:rgba(255,255,255,.88);padding:2px 8px;}
 /* データシート（画像の横） */
 .w-sheet{flex:0 0 auto;width:460px;height:100%;overflow:hidden;padding:0;margin:0;column-width:430px;column-gap:40px;column-fill:auto;font-family:'Inter',var(--jp);cursor:auto;}
@@ -289,6 +288,19 @@ footer .sns .soon{margin-left:-8px;color:var(--gray);font-size:11px;}
 .scope-legend span{display:inline-flex;align-items:center;gap:6px;}
 :root{--scope:#4F7F25;}
 body.blueprint{--scope:#FFFFFF;}
+.w-credit{position:relative;}
+.w-credit .cr{display:block;max-width:420px;padding:24px 26px;border:1px solid var(--line);font-family:'Inter',var(--jp);font-size:13px;line-height:2;color:var(--ink);transition:border-color .3s;}
+.w-credit .cr:hover,.w-credit .cr:focus-visible{border-color:var(--accent);}
+.w-credit .work-title{display:block;margin-bottom:10px;}
+.w-credit .cr u{text-underline-offset:4px;text-decoration-color:var(--accent);}
+/* カーソルを合わせたときのリンク先プレビュー（出版社のページをその場で読み込む） */
+.w-peek{position:absolute;left:436px;top:0;width:min(760px,calc(100% - 436px));height:min(66vh,560px);z-index:80;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.14);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;}
+.w-peek.on{opacity:1;visibility:visible;}
+.w-peek::before{content:'';position:absolute;right:100%;top:0;width:18px;height:100%;}
+.w-peek p{flex:0 0 auto;padding:8px 14px;border-bottom:1px solid var(--line);font-family:'Inter',var(--jp);font-size:11px;line-height:1.7;color:var(--mid);}
+.w-peek iframe{flex:1;width:100%;border:0;}
+@media(max-width:1180px){.w-peek{left:0;top:100%;width:100%;}.w-peek::before{display:none;}}
+@media(hover:none){.w-peek{display:none;}}
 .w-foot{display:flex;align-items:center;gap:16px;margin-top:14px;}
 .w-foot .work-title{flex:1;min-width:0;}
 .w-foot button{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;}
@@ -353,7 +365,6 @@ html[lang=en] .bio-en{font-size:13px;color:var(--mid);line-height:2;margin-top:0
   .work,.prod{scroll-margin-top:76px;}
   .w-track{height:64vw;margin-right:-20px;padding-right:20px;gap:12px;scroll-snap-type:x mandatory;}
   .w-item,.w-sheet{scroll-snap-align:start;}
-  .w-item .veil{font-size:11px;max-width:150px;}
   .w-item.ph{width:86vw;height:100%;aspect-ratio:auto;}
   .w-item.sc{padding:0 12px;}
   .w-item.sc img{height:auto;width:70vw;}
@@ -644,18 +655,14 @@ const PROJECTS = [
     images:['images/idmt-1.jpg','images/idmt-2.jpg','images/idmt-3_dg.jpg','images/idmt-4b_dg.jpg']
   },
   {
-    id:'omsaal', cat:'built', dg:'omsaal', idea:'街の潜在的な要素を、人工地盤と小屋で都市に結び直す。',
-    type:'HOUSE + MUSIC HALL / 音楽練習室兼用住宅', year:'2021–2024', place:'Inagi, Tokyo, Japan',
+    /* 前職の作品。画像・図面・住所・解説は載せず、クレジットと掲載誌へのリンクだけを出す */
+    id:'omsaal', cat:'built',
     title:'OM Saal // 人工地盤 // 小屋',
-    en:'OM Saal // Artificial Ground // Hut (MTM Project)',
-    desc:'【前職主担当作品】※本来の解説は、前職の主宰建築家による文章を正としてください。ここでの文章は、所員だった私の主観による補助的な解説です。<br><br>駅に近い工場跡地・駐車場だった角地に、五角形平面をもつピアノホール付住宅と、さまざまな用途に対応する張弦梁の小屋、それらを結ぶ人工地盤を計画した。人工地盤と小屋の下は駐車場と車の転回スペースとなり、地上を街に開いたまま、上部スペースに新しい地面をつくる。ピアノホールは厚さ270mmのRC壁によるボックス・イン・ボックスとし、平行な面をもたない五角形平面で音の定在波を抑えた。300mmの紙管型枠で打設したハーフボイドスラブ、1〜12段をRC・それより上を鉄骨とし、高強度EPS型枠で三次元曲面の段裏を打ち出した螺旋階段など、素材ごとの施工方法から形を決めている。小屋は静岡県産材の木造張弦梁屋根による約60㎡の無柱空間で、南面の大きなシャッターを開けると3つの建物がひとつにつながる。<br><br>一般的に協働させていただく組織（構造事務所、施工会社、設備会社〈電気・水道〉、市役所、消防署、建築確認事務所）の他に、テキスタイルデザイナー、発泡スチロール加工会社、製材所、市役所道路管理課など、様々な関係者との協働で成立したこの計画は、施主様の深いご理解とご協力によって竣工しました。関わっていただいた皆様にとって良い効果が生まれる一つの建築として、活用され続けることを祈っております。',
-    descEn:'[A project I led at my previous office] * The official description is the one written by the principal architect of that office; this text is a supplementary account from my own perspective as a staff member.<br><br>A house with a pentagonal piano hall, a timber string-beam hut and the artificial ground that links them, on a former factory lot near a station. Parking runs beneath the new ground; the piano hall is an RC box-in-box with no parallel walls; a spiral stair shifts from concrete to steel, its curved soffit cast in high-strength EPS formwork; and a large south shutter opens the column-free hut to join all three buildings. Published in Shinkenchiku, July 2024.<br><br>Beyond the usual partners (structural engineers, the contractor, electrical and plumbing contractors, the city office, the fire department and the building-certification office), the project was realised with a textile designer, an EPS fabricator, a sawmill and the city’s road management division, and was completed thanks to the client’s deep understanding and support. I hope it continues to be used as a building that brings good to everyone involved.',
-    thought:'建築を完成形として閉じるのではなく、街との関係を育みながら、街の発展と共に伴走していく器としてつくること。工場跡地という土地の記憶と、駅前の人の流れ、施主の音楽を、人工地盤という「新しい地面」で結び直した。',
-    data:[['Client','個人'],['Program','音楽練習室兼用住宅・人工地盤・倉庫'],['Structure','壁式RC造（一部木造・S造）'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3（2024.3.27 竣工）'],['Publication','新建築 2024年7月号 pp.126–135'],['Role','東京のアトリエ系設計事務所にて主担当'],['Photo','筆者撮影・修正']],
-    note:'本作品は、前職の設計事務所に在籍していた際に担当したプロジェクトです。ここに掲載している写真は、前職事務所および『新建築』の写真ではなく、私自身が撮影・修正したもので、作品の補足としてご覧いただけますと幸いです。正式な作品写真とクレジットにつきましては、前職事務所の発表および『新建築』2024年7月号をご参照ください。',
-    noteEn:'This project was carried out while I was at my previous architectural practice, where I was the architect in charge. The photographs shown here are not those of the practice or of Shinkenchiku; they were taken and edited by me and are offered as supplementary material. For the official photographs and credits, please refer to the practice’s own publications and Shinkenchiku, July 2024.',
-    images:['images/omsaal-1v.jpg','images/omsaal-2v.jpg','images/omsaal-3v.jpg','images/omsaal-4v.jpg'],
-    veil:true /* 画像は薄くした版のみ公開。許可文を中央に表示し、トップのスライドには出さない */
+    en:'OM Saal // Artificial Ground // Hut',
+    credit:{ url:'https://japan-architect.co.jp/shop/shinkenchiku/sk-202407/', site:'japan-architect.co.jp',
+      office:'石黒由紀建築設計事務所',
+      role:'私は在籍時に担当スタッフとして携わりました。', roleEn:'I worked on this project as a staff member in charge while at the practice.',
+      pub:'新建築 2024年7月号', pubEn:'Shinkenchiku, July 2024' }
   },
   {
     id:'psh', cat:'design', hero:true, dg:'psh', idea:'「角」をなくし、目と手で通じ合える見通しをつくる。',
@@ -740,7 +747,7 @@ const PROJECTS = [
 const CAPS = {
   'coming-soon':' ',
   'tsw-5_dg':'平面図','tsw-6_dg':'アクソメ（完成形）','tsw-7_dg':'構造ダイアグラム','tsw-8_dg':'概念図','tsw-9_dg':'展開図（着彩）','tsw-10':'棚のイメージ',
-  'omsaal-1v':'鳥瞰','omsaal-2v':'外観（2024年7月）','omsaal-3v':'外観（正面）','omsaal-4v':'外観（ワイド）',
+  
   'psh-1':'敷地（航空写真）','psh-7_dg':'平面図','psh-8_dg':'ダイアグラム',
   'pss-5_dg':'平面図（コンセプト）','pss-6_dg':'立面図（コンセプト）','pss-7_dg':'断面図（コンセプト）',
   'syc-1_dg':'概念図','syc-3_dg':'平面パース','syc-9_dg':'配置図・1階平面図','syc-10_dg':'2階平面図',
@@ -751,7 +758,7 @@ const CAPS = {
   'shs-2_dg':'ウッドシェルフ 立面図','shs-3_dg':'ウッドシェルフ 分解指示図','shs-8':'材料','shs-9_dg':'ウッドテーブル 側面図 2','shs-10_dg':'ウッドテーブル 側面図','shs-11_dg':'ウッドテーブル 平面図'
 };
 /* 横スクロールで大きすぎる画像の表示倍率（ファイル名 → 高さの比率）。余白は白 */
-const SCOPE={omsaal:3,tsw:3,pil:2,pss:2,psh:2,idmt:1,kyc:1,syc:1}; /* 担当範囲：1=基本設計 2=+実施設計 3=+現場監理 */
+const SCOPE={tsw:3,pil:2,pss:2,psh:2,idmt:1,kyc:1,syc:1}; /* 担当範囲：1=基本設計 2=+実施設計 3=+現場監理 */
 const IMG_SCALE_SP={'psh-8_dg':1}; /* スマホだけ別倍率にしたい図 */
 const IMG_SCALE={'psh-8_dg':.625,'psh-7_dg':.667,'tsw-5_dg':.5,'faith-13b_dg':.5,'faith-14b_dg':.64,'faith-15_dg':.5,'faith-17b_dg':.5,'faith-18_dg':.5,'faith-19_dg':.5,'faith-20_dg':.5};
 const capOf = (src,p) => { const k=(src||'').split('/').pop().replace(/\.\w+$/,''); if(!src) return ''; const en=typeof LANG!=='undefined'&&LANG==='en'; if(en&&CAPS_EN[k]) return CAPS_EN[k]; if(!en&&CAPS[k]) return CAPS[k]; if(/_dg$/.test(k)) return en?'Drawing':'図面'; return (p.cat==='built'||p.cat==='research'||p.id==='pil')?(en?'Photo':'写真'):(en?'Rendering':'パース'); };
@@ -773,9 +780,6 @@ const PRODUCTS = [
    日本語版は上の PROJECTS / CAPS / PRODUCTS をそのまま使用。EN ボタンで以下に切り替わります
    （英名・場所・descEn は PROJECTS 側の値を使用） */
 const PROJECTS_EN = {
-  omsaal:{ type:'HOUSE + MUSIC HALL', idea:'Reconnecting the latent elements of the town to the city through artificial ground and a hut.',
-    thought:'Not closing architecture off as a finished object, but making a vessel that grows its relationship with the town and accompanies its development. The memory of a former factory site, the flow of people near the station and the client’s music are tied together again by a “new ground”: the artificial deck.',
-    data:[['Client','Private'],['Program','House with music practice room, artificial ground, storage'],['Structure','RC wall structure (partly timber and steel)'],['Design','2021.1–2022.3'],['Construction','2023.4–2024.3 (completed 2024.3.27)'],['Publication','Shinkenchiku, July 2024, pp.126–135'],['Role','Project lead at an atelier practice in Tokyo'],['Photo','Taken and edited by the author']] },
   tsw:{ type:'WAREHOUSE', idea:'Assuming nothing is fixed, design a “template” that can be changed.',
     thought:'The protagonist is not people but the stockpile. Rather than acting directly on behaviour, the height of the skirting (the top of casters, trolleys, desks and loads carried in the arms) gives “hints” for arranging furniture and indirectly orders behaviour. Replaceable when damaged, the skirting also protects the building.',
     data:[['Client','DHS / MoIT, Bhutan'],['Design','IDD, DoID, MoIT (in charge: Yutaka Saito)'],['Program','Disaster stockpile warehouse and workshop'],['Status','Two buildings completed, July 2026'],['Cost','Babesa 9.56M Nu / Tsirang 9.78M Nu'],['Keywords','Symmetry / FL +1.5 m / double skin / skirting']] },
@@ -806,7 +810,7 @@ const PROJECTS_EN = {
 const CAPS_EN = {
   'coming-soon':' ',
   'tsw-5_dg':'Plan','tsw-6_dg':'Axonometric (completed)','tsw-7_dg':'Structural diagram','tsw-8_dg':'Concept diagram','tsw-9_dg':'Interior elevations (coloured)','tsw-10':'Shelf image',
-  'omsaal-1v':'Bird’s-eye view','omsaal-2v':'Exterior (July 2024)','omsaal-3v':'Exterior (front)','omsaal-4v':'Exterior (wide)',
+  
   'psh-1':'Site (aerial photo)','psh-7_dg':'Plan','psh-8_dg':'Diagram',
   'pss-5_dg':'Plan (concept)','pss-6_dg':'Elevation (concept)','pss-7_dg':'Section (concept)',
   'syc-1_dg':'Concept diagram','syc-3_dg':'Plan perspective','syc-9_dg':'Site plan / 1F plan','syc-10_dg':'2F plan',
@@ -886,13 +890,6 @@ function dgSVG(key){
       <rect x="40" y="200" width="540" height="80" fill="${a}" opacity=".18" stroke="none"/>
       ${[[110,250],[190,262],[300,246],[355,258],[460,250],[520,262]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${w}" stroke="none"/>`).join('')}
       <text x="48" y="196" font-family="DM Mono" font-size="11" fill="${a}" stroke="none">LIMINAL ZONE</text>`,'NORZIN LAM — COLONNADE');
-    case 'omsaal': return base(`
-      <path d="M150 260 L190 150 L290 140 L320 240 L230 300 Z" stroke="${k}" stroke-width="1.6"/>
-      <path d="M162 256 L198 160 L284 152 L310 238 L232 288 Z" stroke="${a}" stroke-width="1.2"/>
-      <line x1="320" y1="200" x2="470" y2="200" stroke="${w}" stroke-width="2"/>
-      <path d="M380 200 V120 H500 V200" stroke="${k}" stroke-width="1.6"/>
-      <path d="M380 120 Q440 150 500 120" stroke="${a}" stroke-dasharray="4 5"/>
-      <text x="330" y="222" font-family="DM Mono" font-size="11" fill="${w}" stroke="none">ARTIFICIAL GROUND</text>`,'OM SAAL — PENTAGON / GROUND / HUT');
     case 'faith': return base(`
       ${[[140,120],[260,90],[380,130],[180,230],[340,240]].map(([x,y])=>`<rect x="${x}" y="${y}" width="80" height="60" stroke="${k}" stroke-width="1.4"/><circle cx="${x+40}" cy="${y+30}" r="52" stroke="${a}" stroke-dasharray="3 5"/>`).join('')}
       <circle cx="300" cy="200" r="14" fill="${a}" opacity=".5" stroke="none"/>`,'RIGHT / APART — DISTANCE / GARMENT');
@@ -918,12 +915,27 @@ function fillFig(el, src, dg){
 /* ═══════════ 描画 ═══════════ */
 const scopeLabel = n => isEN()?['Schematic design','Design development','Construction supervision'].slice(0,n).join(' / '):['基本設計','実施設計','現場監理'].slice(0,n).join('・');
 const pad = n => String(n).padStart(2,'0');
-const VEIL = {ja:'閲覧には<wbr>許可が必要です', en:'Permission is required <wbr>to view'};
 const list = document.getElementById('works-list');
+/* 前職作品：クレジットのみのカード。カーソルを合わせると掲載誌のページを表示、クリック（スマホはタップ）で開く */
+function renderCredit(el,p){
+  const c=p.credit, E=isEN(), pub=E?c.pubEn:c.pub;
+  el.innerHTML=`<div class="w-credit"><a class="cr" href="${c.url}" target="_blank" rel="noopener"><span class="work-title">${pTitle(p)}</span>${E?'Design: ':'設計：'}${c.office}<br>${E?c.roleEn:c.role}<br>${E?'Published in: ':'掲載誌：'}<u>${pub}</u> →</a><div class="w-peek"><p>${pTitle(p)}　${c.office}<br>${pub}　${c.site}</p></div></div>`;
+  if(!matchMedia('(hover:hover)').matches) return;
+  const box=el.firstChild, a=box.querySelector('.cr'), peek=box.querySelector('.w-peek'); let t=0;
+  const show=()=>{ clearTimeout(t); t=setTimeout(()=>{
+    if(!peek.querySelector('iframe')){ const f=document.createElement('iframe'); f.src=c.url; f.title=pub; f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups'); peek.appendChild(f); }
+    if(innerWidth>1180){ const top=box.getBoundingClientRect().top; peek.style.top=Math.max(16,Math.min(top,innerHeight-peek.offsetHeight-16))-top+'px'; } else peek.style.top='';
+    peek.classList.add('on'); },150); };
+  const hide=()=>{ clearTimeout(t); t=setTimeout(()=>peek.classList.remove('on'),200); };
+  box.addEventListener('mouseenter',show); box.addEventListener('mouseleave',hide);
+  a.addEventListener('focus',()=>{ if(a.matches(':focus-visible')) show(); }); a.addEventListener('blur',()=>{ if(!box.matches(':hover')) hide(); });
+  a.addEventListener('keydown',e=>{ if(e.key==='Escape') hide(); });
+}
 function renderWork(el,p,i){
+  if(p.credit){ renderCredit(el,p); return; }
   const imgs=p.images||[], E=isEN();
   const fig=(src,k)=>{ const sc=IMG_SCALE[(src.split('/').pop()||'').replace(/\.\w+$/,'')];
-    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]?`;--sc-sp:${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]}`:''}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false">${p.veil?`<span class="veil">${VEIL[LANG]}</span>`:''}<figcaption>${capOf(src,p)}</figcaption></figure>`; };
+    return `<figure class="w-item${/_dg\./.test(src)?' dw':''}${sc?' sc':''}${sc>=.5?' half':''}"${sc?` style="--sc:${sc}${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]?`;--sc-sp:${IMG_SCALE_SP[(src.split('/').pop()||'').replace(/\.\w+$/,'')]}`:''}"`:''}><img src="${src}" alt="" ${k>0?'loading="lazy" ':''}decoding="async" draggable="false"><figcaption>${capOf(src,p)}</figcaption></figure>`; };
   const sheet = E ? `<section class="w-sheet"><div class="sh-h">DATA SHEET</div><dl>
     <dt>No.</dt><dd>${pad(i+1)}</dd>
     <dt>Type</dt><dd>${pv(p,'type')}</dd>
@@ -1017,7 +1029,7 @@ function jumpTo(t){
   setTimeout(()=>{ if(Math.abs(scrollY-off())>4) scrollTo({top:off(),behavior:'smooth'}); },1200);
 }
 // すべての作品（WORKS）とプロダクトの1枚目を順に表示。クリックでその作品・プロダクトの位置へ移動
-const heroItems = [...PROJECTS.filter(p=>!p.veil).map(p=>({p,title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
+const heroItems = [...PROJECTS.filter(p=>!p.credit).map(p=>({p,title:p.title,en:p.en,img:(p.images||[])[0]||'',dg:p.dg,target:'work-'+p.id})),
                    ...PRODUCTS.map(p=>({prod:p,title:p.title,en:p.en,img:p.imgs[0],dg:p.dg,target:'prod-'+p.dg}))];
 const heroCap = it => isEN() ? (it.p ? it.en : prodTitle(it.prod)+'　'+it.en) : it.title+'　'+it.en;
 const COPY = {ja:'かたちの奥にある、思考をお届けします', en:'Conveying the thought behind the form'};
