@@ -297,7 +297,7 @@ body.blueprint{--scope:#FFFFFF;}
 .w-peek{position:absolute;left:0;top:0;z-index:110;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;}
 .w-peek.on{opacity:1;visibility:visible;}
 .w-peek p{flex:0 0 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 14px;border-bottom:1px solid var(--line);font-family:'Inter',var(--jp);font-size:11px;white-space:nowrap;overflow:hidden;color:var(--mid);}
-.w-peek .pv{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;}
+.w-peek .pv{background:#eef0f1;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;}
 .w-peek .pi{position:relative;overflow:hidden;}
 .w-peek iframe{border:0;transform-origin:0 0;}
 .w-peek .pi a{position:absolute;inset:0;}
@@ -662,7 +662,7 @@ const PROJECTS = [
     en:'OM Saal // Artificial Ground // Hut',
     credit:{ url:'https://data.shinkenchiku.online/projects/articles/SK_2024_07_126-0', site:'data.shinkenchiku.online',
       view:{w:1024, h:2600, top:530, show:674}, /* プレビュー：幅wで読み込み、上からtopの位置（写真）をshowの高さだけ見せる。先方のレイアウトが変わったら調整 */
-      office:'石黒由紀建築設計事務所',
+      office:'石黒由紀建築設計事務所', officeEn:'Yuki Ishiguro Architects',
       role:'私は在籍時に担当スタッフとして携わりました。', roleEn:'I worked on this project as a staff member in charge while at the practice.',
       pub:'新建築 2024年7月号', pubEn:'Shinkenchiku, July 2024' }
   },
@@ -920,21 +920,23 @@ const pad = n => String(n).padStart(2,'0');
 const list = document.getElementById('works-list');
 /* 前職作品：クレジットのみのカード。カーソルを合わせると掲載誌のページを表示、クリック（スマホはタップ）で開く */
 function renderCredit(el,p){
-  const c=p.credit, E=isEN(), pub=E?c.pubEn:c.pub;
-  el.innerHTML=`<div class="w-credit"><a class="cr" href="${c.url}" target="_blank" rel="noopener"><span class="work-title">${pTitle(p)}</span>${E?'Design: ':'設計：'}${c.office}<br>${E?c.roleEn:c.role}<br>${E?'Published in: ':'掲載誌：'}<u>${pub}</u> →</a><div class="w-peek"><p><span>${pTitle(p)}　${c.office}</span><span>${pub}　${c.site}</span></p><div class="pv"><div class="pi"><a href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-label="${pub}"></a></div></div></div></div>`;
+  const c=p.credit, E=isEN(), pub=E?c.pubEn:c.pub, office=E?c.officeEn:c.office;
+  el.innerHTML=`<div class="w-credit"><a class="cr" href="${c.url}" target="_blank" rel="noopener"><span class="work-title">${pTitle(p)}</span>${E?'Design: ':'設計：'}${office}<br>${E?c.roleEn:c.role}<br>${E?'Published in: ':'掲載誌：'}<u>${pub}</u> →</a><div class="w-peek"><p><span>${pTitle(p)}　${office}</span><span>${pub}　${c.site}</span></p><div class="pv"><div class="pi"><a href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-label="${pub}"></a></div></div></div></div>`;
   if(!matchMedia('(hover:hover)').matches) return;
   const box=el.firstChild, a=box.querySelector('.cr'), peek=box.querySelector('.w-peek'); let t=0;
-  const show=()=>{ clearTimeout(t); t=setTimeout(()=>{
-    if(peek.classList.contains('on')) return;
-    const v=c.view, pv=peek.querySelector('.pv'), pi=peek.querySelector('.pi'), H=42; // 見出し＋枠線
+  // 写真1枚が丸ごと入る範囲で、できるだけ大きく。別サイトの中はスクロールできないので、縦長に読み込んで枠の側を写真の位置へ動かす
+  const place=()=>{
+    const v=c.view, pv=peek.querySelector('.pv'), pi=peek.querySelector('.pi'), H=42; // H=見出し＋枠線
     let f=pi.querySelector('iframe');
     if(!f){ f=document.createElement('iframe'); f.src=c.url; f.title=pub; f.tabIndex=-1; f.setAttribute('sandbox','allow-scripts allow-same-origin'); f.style.cssText=`width:${v.w}px;height:${v.h}px`; pi.prepend(f); }
-    // 写真1枚が丸ごと入る範囲で、できるだけ大きく。別サイトの中はスクロールできないので、縦長に読み込んで枠の側を写真の位置へ動かす
     const k=Math.min(box.clientWidth/v.w,(innerHeight-24-H)/v.show), h=Math.round(v.show*k)+H, top=box.getBoundingClientRect().top;
     peek.style.width=Math.round(v.w*k)+'px'; peek.style.height=h+'px';
     peek.style.top=Math.max(12,Math.min(top+box.offsetHeight/2-h/2,innerHeight-h-12))-top+'px';
     f.style.transform=`scale(${k})`; pi.style.width=v.w*k+'px'; pi.style.height=v.h*k+'px'; pv.scrollTop=v.top*k;
-    peek.classList.add('on'); },250); };
+  };
+  // 先方の画像が重いので、カードが画面に入った時点で見えないまま読み込み始める
+  const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); place(); } }); io.observe(a);
+  const show=()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!peek.classList.contains('on')){ place(); peek.classList.add('on'); } },250); };
   const hide=()=>{ clearTimeout(t); t=setTimeout(()=>peek.classList.remove('on'),200); };
   box.addEventListener('mouseenter',show); box.addEventListener('mouseleave',hide);
   a.addEventListener('focus',()=>{ if(a.matches(':focus-visible')) show(); }); a.addEventListener('blur',()=>{ if(!box.matches(':hover')) hide(); });
